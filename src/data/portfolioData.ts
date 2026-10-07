@@ -31,6 +31,33 @@ export const SHARED_EVIDENCE = {
       { label: 'Bekijk Live Website', url: '/' },
     ] as EvidenceLink[],
   },
+  sprint2Beleggingen: {
+    links: [
+      { label: 'Bekijk Beleggingswebsite', url: 'https://beleggingen-seven.vercel.app/' },
+    ] as EvidenceLink[],
+  },
+  sprint2Research: {
+    links: [
+      {
+        label: 'Bekijk Presentatie',
+        url: 'https://hogeschoolutrecht-my.sharepoint.com/:p:/g/personal/max_devries1_student_hu_nl/IQC9fvRDVLHcSZ_B3EFcb6jgAZL1_hw8CfFfFIooCMihXec?e=T2RXsF',
+      },
+      {
+        label: 'Bekijk Document',
+        url: 'https://hogeschoolutrecht-my.sharepoint.com/:w:/g/personal/max_devries1_student_hu_nl/IQAPLF_H3e_uSaUb5aI79EosAZR8BdvA8l43N2SD4g7uFDI?e=teCZoo',
+      },
+    ] as EvidenceLink[],
+  },
+  sprint2N8nWorkflow: {
+    links: [
+      { label: 'Bekijk n8n-workflow (screenshot)', url: '/images/bewijs/sprint2-n8n-workflow.png' },
+    ] as EvidenceLink[],
+  },
+  sprint2Chatbot: {
+    links: [
+      { label: 'Probeer de chatbot (rechtsonder)', url: '#hero-section' },
+    ] as EvidenceLink[],
+  },
   userPromptSjabloon: {
     links: [
       {
@@ -237,6 +264,18 @@ export const portfolioData: PortfolioData = {
       ],
       evidence: [
         {
+          id: 'ev-lu3-0',
+          title: 'Beveiliging & privacy van de DEGIRO-koppeling',
+          storyType: 'User',
+          format: 'Website',
+          status: 'Afgerond',
+          dateOrSprint: 'Sprint 2',
+          summary:
+            'Gecontroleerd of mijn n8n-server veilig genoeg is voor DEGIRO-data: n8n draait op mijn eigen server, zodat de data bij mij blijft, en de beleggingswebsite zit achter een wachtwoord.',
+          links: SHARED_EVIDENCE.sprint2Beleggingen.links,
+          tag: 'Privacy & veiligheid',
+        },
+        {
           id: 'ev-lu3-1',
           title: 'Voorbeeld: Ethische Impact Assessment (EU AI Act & AVG)',
           storyType: 'Research',
@@ -292,6 +331,35 @@ export const portfolioData: PortfolioData = {
           links: SHARED_EVIDENCE.userPortfolioSite.links,
           tag: 'AI-tool gebruik',
         },
+        {
+          id: 'ev-lu4-3',
+          title: 'Automatische DEGIRO-import met n8n en Gmail',
+          storyType: 'User',
+          format: 'Website',
+          status: 'Afgerond',
+          dateOrSprint: 'Sprint 2',
+          summary:
+            'n8n-workflow die een DEGIRO-bevestigingsmail via Gmail binnenhaalt, de gegevens eruit haalt en naar mijn beleggingswebsite stuurt.',
+          links: [
+            ...SHARED_EVIDENCE.sprint2N8nWorkflow.links,
+            ...SHARED_EVIDENCE.sprint2Beleggingen.links,
+          ],
+          tag: 'Workflow-automatisering',
+          image: '/images/bewijs/sprint2-n8n-workflow.png',
+          imageAlt: 'Screenshot van de n8n-workflow: Gmail-trigger, mail parsen, order herkend?, naar website sturen of melding bij fout',
+        },
+        {
+          id: 'ev-lu4-4',
+          title: 'AI-chatbot op de portfoliowebsite',
+          storyType: 'User',
+          format: 'Website',
+          status: 'Afgerond',
+          dateOrSprint: 'Sprint 2',
+          summary:
+            'AI-assistent op deze site die vragen beantwoordt over mijn leeruitkomsten, sprints en stories, met een server-side API-sleutel en een nette melding bij storing.',
+          links: SHARED_EVIDENCE.sprint2Chatbot.links,
+          tag: 'LLM-integratie',
+        },
       ],
     },
     {
@@ -334,6 +402,19 @@ export const portfolioData: PortfolioData = {
           summary:
             'Iedere sprint methodisch gepland en uitgevoerd volgens Scrum/Agile: heldere Research-, User- en Learning Stories met acceptatie- en kwaliteitscriteria, zichtbaar in de sprint-tijdlijn.',
           links: [{ label: 'Bekijk sprint-aanpak', url: '#sprints' }],
+          tag: 'Zelfsturing',
+        },
+        {
+          id: 'ev-lu5-3',
+          title: 'Deskresearch beleggingsapps & DEGIRO-koppeling',
+          storyType: 'Research',
+          format: 'Document',
+          formats: ['Presentatie', 'Document'],
+          status: 'Afgerond',
+          dateOrSprint: 'Sprint 2',
+          summary:
+            'Eerst uitgezocht wat er al bestaat (apps en portfolio-trackers) en hoe DEGIRO-data binnen te halen is, daarna zelf gekozen wat ik ging bouwen en dat stap voor stap gemaakt.',
+          links: SHARED_EVIDENCE.sprint2Research.links,
           tag: 'Zelfsturing',
         },
       ],
@@ -380,17 +461,17 @@ export const portfolioData: PortfolioData = {
   projects: [
     {
       id: 'proj-1',
-      title: 'Project 1',
+      title: 'Beleggingswebsite met automatische DEGIRO-import',
       status: 'In ontwikkeling',
       sprint: 'Sprint 1 - 2',
       description:
-        'Gepland voor sprint 1–2: een eerste AI-prototype rond een concreet procesknelpunt. Inhoud volgt zodra de bouw start.',
-      learningOutcomes: [],
-      techStack: [],
-      demoUrl: undefined,
+        'Een eigen beleggingswebsite met een overzicht van mijn transacties per aandeel. Uitgevoerde DEGIRO-orders komen automatisch binnen via Gmail en n8n, en de site zit achter een wachtwoord.',
+      learningOutcomes: ['LU3', 'LU4'],
+      techStack: ['n8n', 'Gmail', 'Vercel', 'AI-assistent'],
+      demoUrl: 'https://beleggingen-seven.vercel.app/',
       githubUrl: undefined,
       image: '/images/projecten/project-1.webp',
-      imageAlt: 'Screenshot van het prototype van Project 1',
+      imageAlt: 'Screenshot van de beleggingswebsite',
     },
     {
       id: 'proj-2',
@@ -428,7 +509,6 @@ export const portfolioData: PortfolioData = {
       title: 'Kick-off & Probleemverkenning',
       period: 'Week 1 - 2',
       theme: 'Prompting & diepgaand onderzoek, vibe coding: van idee naar portfoliowebsite',
-      isCurrent: true,
       researchStories: {
         linkedLUs: ['LU1', 'LU4'],
         stories: [
@@ -530,17 +610,98 @@ export const portfolioData: PortfolioData = {
       title: 'Architectuur & Datakaders',
       period: 'Week 3 - 4',
       theme: 'AI-ondersteund programmeren (IDE, GitHub) & LLM\'s integreren in eigen applicaties',
-      isUpcoming: true,
+      isCurrent: true,
       researchStories: {
-        linkedLUs: ['LU1', 'LU3'],
-        stories: [],
+        linkedLUs: ['LU5'],
+        stories: [
+          {
+            role: 'student Technische Bedrijfskunde',
+            goal: 'via deskresearch onderzoeken welke beleggingsapps en portfolio-trackers er zijn, wat ze niet kunnen en hoe ik transactiedata uit DEGIRO kan binnenhalen',
+            value: 'ik onderbouwd kan bepalen welke functies mijn eigen beleggingswebsite krijgt.',
+            status: 'Afgerond',
+            linkedLUs: ['LU5'],
+            evidenceLinks: SHARED_EVIDENCE.sprint2Research.links,
+            acceptanceCriteria: [
+              'Minimaal 4 bestaande apps of tools zijn vergeleken op wat ze wel en niet kunnen (o.a. AI, uitleg van eigen beslissingen, koppeling met broker).',
+              'De manieren om DEGIRO-data binnen te halen zijn vergeleken (bevestigingsmail via Gmail, CSV-export, onofficiële API) en er is één gekozen.',
+              'Het onderzoek eindigt met 3 functies die ik ga bouwen en waarom.',
+            ],
+            qualityCriteria: [
+              'Minimaal 5 betrouwbare bronnen gebruikt (bv. officiële documentatie en helpdesk), APA 7 verwijzingen.',
+              'Alle apps en opties zijn op dezelfde criteria beoordeeld.',
+              'Onderzoeksaanpak is kort beschreven.',
+            ],
+          },
+        ],
       },
       userStories: {
-        linkedLUs: ['LU2', 'LU4'],
-        stories: [],
+        linkedLUs: ['LU3', 'LU4'],
+        stories: [
+          {
+            role: 'belegger',
+            goal: 'een eerste versie van een beleggingswebsite met een overzicht van mijn transacties per aandeel',
+            value: 'ik op één plek zie wat ik heb gekocht en verkocht.',
+            status: 'Afgerond',
+            linkedLUs: ['LU4', 'LU3'],
+            evidenceLinks: SHARED_EVIDENCE.sprint2Beleggingen.links,
+            acceptanceCriteria: [
+              'De website is online en toont een startpagina met bovenaan: totale waarde, resultaat (winst/verlies) en aantal aandelen; ingelegd bedrag alleen als de data dat toelaat.',
+              'De startpagina toont een verdeling per aandeel (grafiek), een waardeverloop-grafiek over tijd en de laatste transacties.',
+              'Het transactieoverzicht toont per transactie datum, aandeel, kopen/verkopen, aantal en prijs; kopen groen, verkopen rood.',
+              'Je kunt filteren op aandeel, zoeken op naam en sorteren op datum (nieuwste eerst).',
+              'De website werkt op mobiel en desktop.',
+              'Voor v1: demodata of een paar eigen transacties (CSV). Pagina per aandeel, beleggingsdagboek, chatbot en automatische import volgen later.',
+            ],
+            qualityCriteria: [
+              'De site is afgeschermd (inlog) of toont alleen demodata (AVG).',
+              'Tekst en contrast voldoen aan WCAG 2.2 AA.',
+              'Opbouw is navolgbaar via GitHub/Vercel.',
+              'Rustige, moderne uitstraling: veel wit, weinig kleuren, duidelijke lettergroottes. Dark mode is een bonus, geen vereiste voor v1.',
+            ],
+          },
+          {
+            role: 'belegger',
+            goal: 'dat mijn uitgevoerde DEGIRO-orders automatisch via Gmail en n8n op mijn website komen',
+            value: 'ik geen handwerk heb.',
+            status: 'Afgerond',
+            linkedLUs: ['LU4', 'LU3'],
+            evidenceLinks: [
+              ...SHARED_EVIDENCE.sprint2N8nWorkflow.links,
+              ...SHARED_EVIDENCE.sprint2Beleggingen.links,
+            ],
+            acceptanceCriteria: [
+              'Een nieuwe bevestigingsmail van DEGIRO verschijnt automatisch als transactie op de website.',
+              'Dezelfde mail wordt nooit twee keer verwerkt.',
+              'Een mail die niet herkend wordt, geeft een melding en breekt niets.',
+            ],
+            qualityCriteria: [
+              'n8n leest alleen mails van de DEGIRO-afzender (minimale toegang tot mijn mailbox).',
+              'Er staan geen sleutels of persoonsgegevens in de workflow-export of op het openbare portfolio.',
+              'Getest met minimaal 3 mails, waaronder 1 die niet herkend wordt.',
+            ],
+          },
+          {
+            role: 'bezoeker van mijn portfolio-website (bv. docent of assessor)',
+            goal: 'vragen stellen aan een AI-assistent over mijn leeruitkomsten, sprints en stories',
+            value: 'ik sneller vind wat ik zoek.',
+            status: 'Afgerond',
+            linkedLUs: ['LU4'],
+            evidenceLinks: SHARED_EVIDENCE.sprint2Chatbot.links,
+            acceptanceCriteria: [
+              'De chatbot staat op mijn portfolio-website en beantwoordt vragen over mijn leeruitkomsten, sprints en stories (bv. "welk bewijs is er voor LU4?") op basis van de inhoud van de site.',
+              'Bij een vraag waar de site het antwoord niet op heeft, zegt de bot dat hij het niet weet en verzint niets.',
+              'Bij een storing toont de bot een nette melding.',
+            ],
+            qualityCriteria: [
+              'De bot meldt dat het AI is en dat antwoorden fout kunnen zijn.',
+              'API-sleutel staat alleen server-side (OWASP API Security Top 10) en de bot gebruikt alleen publieke portfolio-inhoud, geen privégegevens.',
+              'Getest met minimaal 5 vragen, waaronder 1 buiten het onderwerp en 1 waarvan het antwoord niet in de site staat.',
+            ],
+          },
+        ],
       },
       learningStories: {
-        linkedLUs: ['LU4', 'LU5'],
+        linkedLUs: ['LU5'],
         stories: [],
       },
     },
