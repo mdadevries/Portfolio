@@ -58,6 +58,12 @@ export const SHARED_EVIDENCE = {
       { label: 'Probeer de chatbot (rechtsonder)', url: '#hero-section' },
     ] as EvidenceLink[],
   },
+  sprint3Research: {
+    links: [
+      { label: 'Bekijk Presentatie', url: '/bewijs/sprint3-AI-in-het-rapportageproces.pptx' },
+      { label: 'Bekijk Document', url: '/bewijs/sprint3-AI-rapportageproces.docx' },
+    ] as EvidenceLink[],
+  },
   userPromptSjabloon: {
     links: [
       {
@@ -198,6 +204,19 @@ export const portfolioData: PortfolioData = {
           image: '/images/bewijs/lu1-ai-n8n-power-automate.webp',
           imageAlt: 'Eerste slide van de presentatie over AI-functionaliteiten in n8n en Power Automate',
         },
+        {
+          id: "ev-lu1-3",
+          title: "Onderzoek: Impact van AI op het rapportageproces van een vermogensbeheerder",
+          storyType: "Research",
+          format: "Document",
+          formats: ["Presentatie", "Document"],
+          status: "In uitvoering",
+          dateOrSprint: 'Sprint 3',
+          summary:
+            "Rapportageproces in 8 stappen, per stap bepaald of AI het overneemt, helpt of dat een mens het blijft doen. Onderbouwd met het AFM-onderzoek onder 323 vermogensbeheerders (2026) en gecheckt met een tweede bron.",
+          links: SHARED_EVIDENCE.sprint3Research.links,
+          tag: "Deskresearch",
+        },
       ],
     },
     {
@@ -286,6 +305,18 @@ export const portfolioData: PortfolioData = {
             'Toetsingskader opgesteld voor geautomatiseerde besluitvorming in klantorders en facturatieprocessen.',
           tag: 'Compliance',
         },
+        {
+          id: "ev-lu3-2",
+          title: "Risico's, privacy en menselijke controle bij weekrapport en Scout",
+          storyType: "User",
+          format: "Website",
+          status: "Afgerond",
+          dateOrSprint: 'Sprint 3',
+          summary:
+            "Weekrapport: de AI krijgt alleen namen en percentages, de cijfers komen uit code, het rapport meldt dat de tekst door AI is geschreven en geeft geen koop- of verkoopadvies (Wft, AVG). Scout: de AI maakt alleen concepten, een mens houdt de controle, en prompt injection is getest (OWASP).",
+          links: SHARED_EVIDENCE.sprint2Beleggingen.links,
+          tag: "Privacy & veiligheid",
+        },
       ],
     },
     {
@@ -360,6 +391,29 @@ export const portfolioData: PortfolioData = {
           links: SHARED_EVIDENCE.sprint2Chatbot.links,
           tag: 'LLM-integratie',
         },
+        {
+          id: "ev-lu4-5",
+          title: "Actuele koersen in euro's en wekelijks AI-weekrapport",
+          storyType: "User",
+          format: "Website",
+          status: "Afgerond",
+          dateOrSprint: 'Sprint 3',
+          summary:
+            "Koersen uit meerdere bronnen (Twelve Data, Finnhub, justETF, ECB-wisselkoers) met een reservebron. Elke zondagavond schrijft een n8n-workflow met Gemini een kort weekrapport voor mijn mail en de site.",
+          links: SHARED_EVIDENCE.sprint2Beleggingen.links,
+          tag: "Workflow-automatisering",
+        },
+        {
+          id: "ev-lu4-6",
+          title: "Scout: automatische leadbeoordeling in n8n",
+          storyType: "User",
+          format: "Document",
+          status: "Afgerond",
+          dateOrSprint: 'Sprint 3',
+          summary:
+            "n8n-workflow die 36 projectaanvragen beoordeelt met vaste labels (GA, TWIJFEL, NIET), een vast JSON-formaat en lage temperatuur. Bij GA staat een conceptmail klaar in Gmail.",
+          tag: "LLM-integratie",
+        },
       ],
     },
     {
@@ -416,6 +470,18 @@ export const portfolioData: PortfolioData = {
             'Eerst uitgezocht wat er al bestaat (apps en portfolio-trackers) en hoe DEGIRO-data binnen te halen is, daarna zelf gekozen wat ik ging bouwen en dat stap voor stap gemaakt.',
           links: SHARED_EVIDENCE.sprint2Research.links,
           tag: 'Zelfsturing',
+        },
+        {
+          id: "ev-lu5-4",
+          title: "Zelfstandig bouwen, testen en bijsturen",
+          storyType: "User",
+          format: "Website",
+          status: "Afgerond",
+          dateOrSprint: 'Sprint 3',
+          summary:
+            "Zelf bepaald wat ik bouwde, in kleine stappen met een test na elke stap. Werkte een koersbron niet, dan zocht ik een andere en maakte een reserve. Scope bewaakt: wat niet nodig was (presentatiemodus) heb ik laten vallen.",
+          links: SHARED_EVIDENCE.sprint2Beleggingen.links,
+          tag: "Zelfsturing",
         },
       ],
     },
@@ -610,7 +676,6 @@ export const portfolioData: PortfolioData = {
       title: 'Architectuur & Datakaders',
       period: 'Week 3 - 4',
       theme: 'AI-ondersteund programmeren (IDE, GitHub) & LLM\'s integreren in eigen applicaties',
-      isCurrent: true,
       researchStories: {
         linkedLUs: ['LU5'],
         stories: [
@@ -710,17 +775,94 @@ export const portfolioData: PortfolioData = {
       title: 'Prototype Iteratie 1 (POC)',
       period: 'Week 5 - 6',
       theme: 'Procesautomatisering met no-code workflows & machine learning/neurale netwerken',
-      isUpcoming: true,
+      isCurrent: true,
       researchStories: {
         linkedLUs: ['LU1', 'LU3'],
-        stories: [],
+        stories: [
+          {
+            role: "toekomstig procesmanager",
+            goal: "weten welke impact AI heeft op het rapportageproces van een vermogensbeheerder",
+            value: "ik onderbouwd kan beoordelen welke taken AI kan overnemen en welke mensenwerk blijven.",
+            status: "In uitvoering",
+            linkedLUs: ["LU1", "LU3"],
+            evidenceLinks: SHARED_EVIDENCE.sprint3Research.links,
+            acceptanceCriteria: [
+              "Het rapportageproces staat in stappen: wat er gebeurt en wie het doet.",
+              "Bij elke stap staat of AI het overneemt, helpt of dat een mens het moet doen, met een korte reden.",
+              "Een tabel vergelijkt mijn AI-weekrapport met een rapport dat ik zelf maak: hoeveel tijd het kost en hoeveel fouten erin zitten.",
+              "Een conclusie van maximaal 1 A4: kansen, risico's en wat mensenwerk blijft.",
+            ],
+            qualityCriteria: [
+              "Minimaal 3 betrouwbare bronnen, netjes vermeld (APA 7), waaronder het AI-rapport van AFM en DNB (2024).",
+              "Wat de AI heeft gevonden, is gecheckt met een tweede AI-tool of een andere bron.",
+              "De conclusie is goed te volgen en eindigt in een duidelijk oordeel.",
+            ],
+          },
+        ],
       },
       userStories: {
-        linkedLUs: ['LU2', 'LU4'],
-        stories: [],
+        linkedLUs: ['LU3', 'LU4', 'LU5'],
+        stories: [
+          {
+            role: "belegger",
+            goal: "de actuele waarde van mijn aandelen en ETF's in euro's zien",
+            value: "ik weet hoeveel mijn portefeuille nu echt waard is.",
+            status: "Afgerond",
+            linkedLUs: ["LU4", "LU5"],
+            evidenceLinks: SHARED_EVIDENCE.sprint2Beleggingen.links,
+            acceptanceCriteria: [
+              "Elke positie toont de huidige koers. Lukt dat niet, dan staat er dat het de laatste aankoopprijs is.",
+              "Koersen in dollars zijn omgerekend naar euro's (wisselkoers van de ECB).",
+              "De site laat zien wanneer de koersen voor het laatst zijn bijgewerkt. Elke werkdag na beurssluiting gebeurt dat vanzelf.",
+              "Per aandeel is er een grafiek met mijn koop- en verkoopmomenten.",
+            ],
+            qualityCriteria: [
+              "Je ziet altijd hoe actueel de gegevens zijn (principe van Nielsen: laat zien wat het systeem doet).",
+              "De site blijft binnen de gratis limiet van de koersbron (8 per minuut, 800 per dag).",
+              "Alles is goed te lezen, ook op mijn telefoon (toegankelijkheidsregels WCAG).",
+            ],
+          },
+          {
+            role: "belegger",
+            goal: "elke week een kort AI-rapport over mijn portefeuille in mijn mail en op mijn website",
+            value: "ik zonder zelf te zoeken weet wat er die week veranderde.",
+            status: "Afgerond",
+            linkedLUs: ["LU4", "LU3"],
+            evidenceLinks: SHARED_EVIDENCE.sprint2Beleggingen.links,
+            acceptanceCriteria: [
+              "Elke zondagavond staat het rapport in mijn mail en op het tabblad Weekrapport.",
+              "Het rapport laat zien wat er die week het meest steeg en daalde, hoe mijn geld verdeeld is en wat er per positie veranderde.",
+              "Ontbreekt er data, dan staat dat in het rapport. Ontbreekt er veel, dan toont het rapport geen weekpercentage.",
+              "Gaat er iets mis, dan krijg ik een foutmelding per mail.",
+            ],
+            qualityCriteria: [
+              "Het rapport geeft geen advies om te kopen of te verkopen en doet geen voorspellingen (anders is het beleggingsadvies, Wft).",
+              "De AI krijgt alleen namen en percentages, geen bedragen of aantallen (privacy, AVG).",
+              "De cijfers komen uit code, niet van de AI. Het rapport zegt dat de tekst door AI is geschreven (EU-richtlijnen voor betrouwbare AI).",
+            ],
+          },
+          {
+            role: "medewerker van Scout",
+            goal: "dat binnenkomende projectaanvragen automatisch worden beoordeeld en afgehandeld",
+            value: "ik minder tijd kwijt ben aan handmatig beoordelen en de beoordeling niet per persoon verschilt.",
+            status: "Afgerond",
+            linkedLUs: ["LU4", "LU3"],
+            acceptanceCriteria: [
+              "Alle 36 leads zijn verwerkt. Elke lead krijgt één label (GA, TWIJFEL of NIET) met een uitleg van 1 of 2 zinnen.",
+              "Bij GA staat een conceptmail klaar in Gmail (niet verstuurd). Bij TWIJFEL gaat een mail naar de accountmanager. Bij NIET wordt de lead alleen opgeslagen.",
+              "Tabblad Uitvoer heeft 36 regels met label, uitleg en wat er daarna gebeurt. De lijst met leads is niet veranderd.",
+              "De workflow draait in n8n en kan met één klik opnieuw, zonder dubbele regels.",
+            ],
+            qualityCriteria: [
+              "De AI kiest alleen uit de vaste labels en antwoordt altijd in hetzelfde vaste formaat (JSON). Temperatuur: 0 voor het label, 0,7 voor de mail.",
+              "De AI mag niets zelf versturen: mails blijven concept (anders krijgt de AI te veel rechten, OWASP LLM06).",
+              "Ik heb getest of iemand de AI kan misleiden met een slimme tekst in een aanvraag (prompt injection), met L-024 en L-025. Ik beschrijf 2 maatregelen en wat die kosten (OWASP LLM01).",
+            ],
+          },
+        ],
       },
       learningStories: {
-        linkedLUs: ['LU4', 'LU5'],
+        linkedLUs: ['LU5'],
         stories: [],
       },
     },
