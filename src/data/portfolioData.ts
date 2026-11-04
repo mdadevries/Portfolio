@@ -64,6 +64,12 @@ export const SHARED_EVIDENCE = {
       { label: 'Bekijk Document', url: '/bewijs/sprint3-AI-rapportageproces.docx' },
     ] as EvidenceLink[],
   },
+  sprint4Research: {
+    links: [
+      { label: 'Bekijk Presentatie', url: '/bewijs/sprint4-bedrijfsdata-in-claude.pdf' },
+      { label: 'Bekijk Document', url: '/bewijs/sprint4-research-story-bedrijfsdata-in-claude.pdf' },
+    ] as EvidenceLink[],
+  },
   userPromptSjabloon: {
     links: [
       {
@@ -261,6 +267,17 @@ export const portfolioData: PortfolioData = {
             'Videopresentatie waarin de doorlooptijdreductie van de procesflow live wordt gedemonstreerd.',
           tag: 'Screencast',
         },
+        {
+          id: "ev-lu2-3",
+          title: "RedPharma: digitaal verpakkingsprotocol met elektronische handtekening",
+          storyType: "User",
+          format: "Website",
+          status: "In uitvoering",
+          dateOrSprint: 'Sprint 4',
+          summary:
+            "Eisen van RedPharma vastgelegd (45 eisen, met status en bewijs) en een app gebouwd waarin productiemedewerkers het verpakkingsprotocol van de tube op een tablet invullen en tekenen. Gebouwd met Claude en alleen met nepdata. Ik presenteer de app op 4 november op school.",
+          tag: "Prototype",
+        },
       ],
     },
     {
@@ -316,6 +333,32 @@ export const portfolioData: PortfolioData = {
             "Weekrapport: de AI krijgt alleen namen en percentages, de cijfers komen uit code, het rapport meldt dat de tekst door AI is geschreven en geeft geen koop- of verkoopadvies (Wft, AVG). Scout: de AI maakt alleen concepten, een mens houdt de controle, en prompt injection is getest (OWASP).",
           links: SHARED_EVIDENCE.sprint2Beleggingen.links,
           tag: "Privacy & veiligheid",
+        },
+        {
+          id: "ev-lu3-3",
+          title: "Onderzoek: Bedrijfsdata in Claude, wat mag er wel en niet in een AI-tool?",
+          storyType: "Research",
+          format: "Document",
+          formats: ["Presentatie", "Document"],
+          status: "Afgerond",
+          dateOrSprint: 'Sprint 4',
+          summary:
+            "Accounttypes van Claude vergeleken (Free/Pro/Max, Team, Enterprise en API) op training, bewaartermijn en verwerkersovereenkomst. Bedrijfsdata ingedeeld in groen, oranje en rood en getoetst aan de AVG. Wat bronnen niet bevestigen staat als \"te verifiëren\". Toegepast op mijn eigen opdracht.",
+          links: SHARED_EVIDENCE.sprint4Research.links,
+          tag: "Privacy & veiligheid",
+          image: "/images/bewijs/sprint4-bedrijfsdata-in-claude.webp",
+          imageAlt: "Eerste slide van de presentatie over bedrijfsdata in Claude",
+        },
+        {
+          id: "ev-lu3-4",
+          title: "Menselijke controle en audit trail in de RedPharma-app",
+          storyType: "User",
+          format: "Website",
+          status: "Afgerond",
+          dateOrSprint: 'Sprint 4',
+          summary:
+            "De app beslist niets zelf: alleen een mens tekent, controleert en geeft vrij. Wie een stap heeft uitgevoerd, mag die niet zelf controleren. QA beoordeelt afwijkingen. Een correctie kan alleen met een reden, de oude waarde blijft zichtbaar en de audit trail kan niemand aanpassen.",
+          tag: "Human-in-the-loop",
         },
       ],
     },
@@ -414,6 +457,17 @@ export const portfolioData: PortfolioData = {
             "n8n-workflow die 36 projectaanvragen beoordeelt met vaste labels (GA, TWIJFEL, NIET), een vast JSON-formaat en lage temperatuur. Bij GA staat een conceptmail klaar in Gmail.",
           tag: "LLM-integratie",
         },
+        {
+          id: "ev-lu4-7",
+          title: "Bouwen met Claude, GitHub en Vercel: de RedPharma-app",
+          storyType: "User",
+          format: "Website",
+          status: "Afgerond",
+          dateOrSprint: 'Sprint 4',
+          summary:
+            "Claude als bouwpartner: opdracht geven, controleren, testen en fouten laten oplossen, zonder VS Code. De app (Next.js met een Postgres-database) staat online via Vercel en Neon, met 58 automatische testen. De opbouw is te volgen in GitHub.",
+          tag: "AI-tool gebruik",
+        },
       ],
     },
     {
@@ -481,6 +535,17 @@ export const portfolioData: PortfolioData = {
           summary:
             "Zelf bepaald wat ik bouwde, in kleine stappen met een test na elke stap. Werkte een koersbron niet, dan zocht ik een andere en maakte een reserve. Scope bewaakt: wat niet nodig was (presentatiemodus) heb ik laten vallen.",
           links: SHARED_EVIDENCE.sprint2Beleggingen.links,
+          tag: "Zelfsturing",
+        },
+        {
+          id: "ev-lu5-5",
+          title: "RedPharma: eisen vastleggen, keuzes onderbouwen en afbakenen",
+          storyType: "User",
+          format: "Document",
+          status: "In uitvoering",
+          dateOrSprint: 'Sprint 4',
+          summary:
+            "Zelf de opdracht opgepakt: 45 eisen in een lijst, 27 keuzes met de reden erbij en 19 vragen voor RedPharma over wat ik niet zelf kan beslissen. Afgebakend wat nu klaar is en wat later komt. Uren bijgehouden.",
           tag: "Zelfsturing",
         },
       ],
@@ -775,7 +840,6 @@ export const portfolioData: PortfolioData = {
       title: 'Prototype Iteratie 1 (POC)',
       period: 'Week 5 - 6',
       theme: 'Procesautomatisering met no-code workflows & machine learning/neurale netwerken',
-      isCurrent: true,
       researchStories: {
         linkedLUs: ['LU1', 'LU3'],
         stories: [
@@ -871,14 +935,95 @@ export const portfolioData: PortfolioData = {
       title: 'Midterm Review & Verdieping',
       period: 'Week 7 - 8',
       theme: 'Geavanceerde AI-workflows (n8n, agents) & AI-oplossingen specificeren en afbakenen',
-      isUpcoming: true,
+      isCurrent: true,
       researchStories: {
-        linkedLUs: ['LU1', 'LU3'],
-        stories: [],
+        linkedLUs: ['LU3'],
+        stories: [
+          {
+            role: "student",
+            goal: "weten welke bedrijfsdata ik wel en niet in Claude mag zetten",
+            value: "ik onderbouwd kan kiezen welke data ik gebruik in mijn minoropdracht en later in de praktijk.",
+            status: "Afgerond",
+            linkedLUs: ["LU3"],
+            evidenceLinks: SHARED_EVIDENCE.sprint4Research.links,
+            acceptanceCriteria: [
+              "Minimaal 3 accounttypes zijn vergeleken (Free/Pro/Max, Team/Enterprise, API) op training, bewaartermijn en verwerkersovereenkomst.",
+              "Bedrijfsdata is ingedeeld in groen, oranje en rood, met minimaal 3 voorbeelden per kleur.",
+              "Er is een conclusie: welke data wel en niet in Claude, per accounttype.",
+              "De conclusie is toegepast op mijn eigen opdracht, met concrete vervolgstappen.",
+            ],
+            qualityCriteria: [
+              "Elke bewering over dataverwerking is herleidbaar naar een officiële Anthropic-bron, met de datum waarop ik het controleerde (3 nov 2026).",
+              "De indeling past bij de AVG: wat is een persoonsgegeven (art. 4) en wanneer is een verwerkersovereenkomst nodig (art. 28).",
+              "Bronnen van derden die elkaar tegenspreken of niet officieel bevestigd zijn, staan als \"te verifiëren\" in het onderzoek.",
+            ],
+          },
+        ],
       },
       userStories: {
-        linkedLUs: ['LU2', 'LU4'],
-        stories: [],
+        linkedLUs: ['LU2', 'LU3', 'LU4', 'LU5'],
+        stories: [
+          {
+            role: "productiemedewerker van RedPharma",
+            goal: "het verpakkingsprotocol van de tube op een tablet invullen en ondertekenen",
+            value: "ik niet meer op papier hoef te werken en altijd te zien is wie welke stap heeft getekend.",
+            status: "Afgerond",
+            linkedLUs: ["LU2", "LU4"],
+            evidenceNote:
+              "Besloten opdracht van een bedrijf, daarom geen openbare link. Er is alleen nepdata gebruikt. De app laat ik zien tijdens de presentatie op school (4 november).",
+            acceptanceCriteria: [
+              "Het tube-protocol (M7.5-3) staat digitaal in de app, met dezelfde stappen als het Word-protocol.",
+              "Ik meld me aan met naam en wachtwoord en teken elke stap met mijn naam en een eigen code van 4 cijfers.",
+              "Bij stappen die een tweede persoon moet controleren, kan ik mijn eigen werk niet zelf controleren.",
+              "Aan het eind kan ik het protocol als PDF opslaan.",
+            ],
+            qualityCriteria: [
+              "Er is alleen nepdata gebruikt. De echte merge-lijst staat niet in de app en niet in Claude (zie de research story over bedrijfsdata).",
+              "De app is makkelijk te gebruiken op een tablet: grote knoppen, en status in kleur, icoon én tekst.",
+              "De opbouw is te volgen via GitHub en Vercel, en de automatische testen slagen.",
+            ],
+          },
+          {
+            role: "QA-medewerker van RedPharma",
+            goal: "afwijkingen en correcties kunnen beoordelen en het protocol zelf vrijgeven",
+            value: "de mens de laatste keuze houdt en alles terug te vinden is.",
+            status: "Afgerond",
+            linkedLUs: ["LU3", "LU2"],
+            evidenceNote:
+              "Besloten opdracht van een bedrijf, daarom geen openbare link. De werking is te zien in de demo met nepdata tijdens de presentatie op school (4 november).",
+            acceptanceCriteria: [
+              "Een afwijkende keuze moet eerst door QA worden beoordeeld.",
+              "Een correctie kan alleen met een reden. De oude waarde blijft zichtbaar.",
+              "De audit trail laat zien wie wat wanneer deed en kan door niemand worden aangepast.",
+              "QA geeft het protocol vrij met een wachtwoord.",
+            ],
+            qualityCriteria: [
+              "De app beslist niets zelf: alleen een mens tekent, controleert en geeft vrij.",
+              "Er wordt niets overschreven of verwijderd: alles wat gewijzigd is, blijft terug te vinden.",
+              "De regels komen uit de eisen van RedPharma (DQ-formulier en URS).",
+            ],
+          },
+          {
+            role: "student",
+            goal: "de eisen van RedPharma vastleggen en duidelijk afbakenen wat de app wel en nog niet kan",
+            value: "RedPharma en mijn docent snel zien wat er klaar is en wat nog moet.",
+            status: "In uitvoering",
+            linkedLUs: ["LU2", "LU5"],
+            evidenceNote:
+              "Bewijs volgt na de presentatie op school op 4 november.",
+            acceptanceCriteria: [
+              "Alle 45 eisen (URS) staan in een lijst met status en bewijs.",
+              "Er is een lijst met vragen voor RedPharma en een lijst met mijn keuzes, met de reden erbij.",
+              "Er staat duidelijk wat nog niet gebouwd is (bijvoorbeeld het uploaden van de merge-lijst en de beheerschermen).",
+              "Op 4 november laat ik de app zien in de presentatiemodus.",
+            ],
+            qualityCriteria: [
+              "De lijsten zijn te begrijpen voor iemand zonder IT-achtergrond.",
+              "De demo gebruikt alleen nepdata en slaat niets op.",
+              "Ik werk zelfstandig aan de opdracht en houd mijn uren bij.",
+            ],
+          },
+        ],
       },
       learningStories: {
         linkedLUs: ['LU4', 'LU5'],
