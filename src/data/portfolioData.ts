@@ -278,6 +278,17 @@ export const portfolioData: PortfolioData = {
             "Eisen van RedPharma vastgelegd (45 eisen, met status en bewijs) en een app gebouwd waarin productiemedewerkers het verpakkingsprotocol van de tube op een tablet invullen en tekenen. Gebouwd met Claude en alleen met nepdata. Ik presenteer de app op 4 november op school.",
           tag: "Prototype",
         },
+        {
+          id: "ev-lu2-4",
+          title: "RedPharma: merge-lijst automatisch inlezen en tablet kiezen",
+          storyType: "User",
+          format: "Website",
+          status: "Afgerond",
+          dateOrSprint: 'Sprint 5',
+          summary:
+            "De app leest nu zelf de merge-lijst in, zodat QA niets hoeft over te typen. De app past de lijst nooit aan en alleen QA kan een batch starten. Daarna staan de gegevens vast. Ik heb ook uitgezocht welke tablet het beste past op de werkvloer en daar een keuze voor gemaakt met een reden. Alles is getest met nepdata.",
+          tag: "Prototype",
+        },
       ],
     },
     {
@@ -359,6 +370,17 @@ export const portfolioData: PortfolioData = {
           summary:
             "De app beslist niets zelf: alleen een mens tekent, controleert en geeft vrij. Wie een stap heeft uitgevoerd, mag die niet zelf controleren. QA beoordeelt afwijkingen. Een correctie kan alleen met een reden, de oude waarde blijft zichtbaar en de audit trail kan niemand aanpassen.",
           tag: "Human-in-the-loop",
+        },
+        {
+          id: "ev-lu3-5",
+          title: "Onbedoelde effecten van mijn RedPharma-app",
+          storyType: "Research",
+          format: "Document",
+          status: "In uitvoering",
+          dateOrSprint: 'Sprint 5',
+          summary:
+            "Nagedacht over wat er onbedoeld mis kan gaan met mijn app en wie daar last van kan hebben, zoals collega's die niet zo handig zijn met computers. Ik kies één regel die dit voorkomt en zet die bij de eisen. De app beslist niets zelf en ik werk alleen met nepdata.",
+          tag: "Onbedoelde effecten",
         },
       ],
     },
@@ -466,6 +488,17 @@ export const portfolioData: PortfolioData = {
           dateOrSprint: 'Sprint 4',
           summary:
             "Claude als bouwpartner: opdracht geven, controleren, testen en fouten laten oplossen, zonder VS Code. De app (Next.js met een Postgres-database) staat online via Vercel en Neon, met 58 automatische testen. De opbouw is te volgen in GitHub.",
+          tag: "AI-tool gebruik",
+        },
+        {
+          id: "ev-lu4-8",
+          title: "Tabletkeuze voor de werkvloer van RedPharma",
+          storyType: "Research",
+          format: "Document",
+          status: "Afgerond",
+          dateOrSprint: 'Sprint 5',
+          summary:
+            "Claude onderzoek laten doen naar welke tablet past op de werkvloer, met bronnen. Waar bronnen elkaar tegenspreken staat dat erbij. Eerste keuze is de Samsung Galaxy Tab Active5 Pro, met de Zebra ET401 als reserve.",
           tag: "AI-tool gebruik",
         },
       ],
@@ -935,7 +968,6 @@ export const portfolioData: PortfolioData = {
       title: 'Midterm Review & Verdieping',
       period: 'Week 7 - 8',
       theme: 'Geavanceerde AI-workflows (n8n, agents) & AI-oplossingen specificeren en afbakenen',
-      isCurrent: true,
       researchStories: {
         linkedLUs: ['LU3'],
         stories: [
@@ -1035,14 +1067,84 @@ export const portfolioData: PortfolioData = {
       title: 'Start Tweede Oplossing & Opschaling',
       period: 'Week 9 - 10',
       theme: 'Verantwoord AI-gebruik: ethiek en duurzaamheid & posterpresentatie',
-      isUpcoming: true,
+      isCurrent: true,
       researchStories: {
-        linkedLUs: ['LU1', 'LU3'],
-        stories: [],
+        linkedLUs: ['LU3', 'LU4'],
+        stories: [
+          {
+            role: "student",
+            goal: "weten wat er onbedoeld mis kan gaan met mijn RedPharma-app",
+            value: "ik de app daarop kan aanpassen.",
+            status: "In uitvoering",
+            linkedLUs: ["LU3"],
+            evidenceNote: "Besloten opdracht van een bedrijf, daarom geen openbare link.",
+            acceptanceCriteria: [
+              "Ik beschrijf wat de app moet doen en voor wie.",
+              "Ik noem minimaal 5 dingen die onbedoeld mis kunnen gaan en wie dat raakt.",
+              "Ik kies één regel die dit voorkomt en zet die bij de eisen.",
+            ],
+            qualityCriteria: [
+              "Ik gebruik de les over bedoelde en onbedoelde effecten als bron.",
+              "Ik bespreek het met een medestudent.",
+            ],
+          },
+          {
+            role: "student",
+            goal: "weten welke tablet het beste past op de werkvloer van RedPharma",
+            value: "ik een goede keuze kan maken voor de app.",
+            status: "Afgerond",
+            linkedLUs: ["LU4", "LU2"],
+            evidenceNote: "Besloten opdracht van een bedrijf, daarom geen openbare link.",
+            acceptanceCriteria: [
+              "Ik beschrijf waar de tablet aan moet voldoen, zoals stevig, schoon te maken en een camera voor foto's.",
+              "Ik vergelijk minimaal twee tablets.",
+              "Ik kies één tablet en leg uit waarom.",
+            ],
+            qualityCriteria: [
+              "Ik gebruik bronnen, zoals de regels voor computersystemen in de farmacie.",
+              "Waar bronnen elkaar tegenspreken, zet ik dat erbij.",
+            ],
+          },
+        ],
       },
       userStories: {
         linkedLUs: ['LU2', 'LU4'],
-        stories: [],
+        stories: [
+          {
+            role: "QA-medewerker van RedPharma",
+            goal: "dat batches uit de merge-lijst vanzelf in de app staan",
+            value: "ik niets hoef over te typen.",
+            status: "Afgerond",
+            linkedLUs: ["LU2", "LU4"],
+            evidenceNote: "Besloten opdracht van een bedrijf, daarom geen openbare link. Er is alleen nepdata gebruikt.",
+            acceptanceCriteria: [
+              "De app leest de lijst zelf en past hem nooit aan.",
+              "Ik zie per rij of die klaar is om te starten.",
+              "Alleen QA kan een batch starten.",
+            ],
+            qualityCriteria: [
+              "Er is alleen nepdata gebruikt.",
+              "De automatische testen slagen.",
+            ],
+          },
+          {
+            role: "QA-medewerker van RedPharma",
+            goal: "een melding krijgen als een protocol klaar is",
+            value: "ik niet zelf hoef te zoeken.",
+            status: "In uitvoering",
+            linkedLUs: ["LU4", "LU5"],
+            evidenceNote: "Besloten opdracht van een bedrijf, daarom geen openbare link.",
+            acceptanceCriteria: [
+              "Ik krijg een melding zodra een protocol klaar is.",
+              "In de melding staan het protocol en de batchcode.",
+              "Als de melding mislukt, gaat de app niet kapot.",
+            ],
+            qualityCriteria: [
+              "De koppeling is beveiligd en er staat geen wachtwoord in de code.",
+              "Ik test alleen met nepdata.",
+            ],
+          },
+        ],
       },
       learningStories: {
         linkedLUs: ['LU4', 'LU5'],
