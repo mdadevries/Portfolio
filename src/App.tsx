@@ -6,6 +6,7 @@ import { AboutSection } from './components/AboutSection.tsx';
 import { LearningOutcomesSection } from './components/LearningOutcomesSection.tsx';
 import { ResearchSection } from './components/ResearchSection.tsx';
 import { ProjectsSection } from './components/ProjectsSection.tsx';
+import { DocumentatieSection } from './components/DocumentatieSection.tsx';
 import { SprintsSection } from './components/SprintsSection.tsx';
 import { ContactSection } from './components/ContactSection.tsx';
 import { Footer } from './components/Footer.tsx';
@@ -40,6 +41,9 @@ export default function App() {
 
         {/* 6. Projecten (#projecten) */}
         <ProjectsSection />
+
+        {/* 6a. Documentatie: uitleg en processchema's per project (#documentatie) */}
+        <DocumentatieSection />
 
         {/* 6b. Scrum-methodiek, direct als introductie op de sprint-tijdlijn */}
         <MethodologySection />

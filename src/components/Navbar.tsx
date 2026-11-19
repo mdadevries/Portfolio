@@ -10,6 +10,7 @@ import {
   Code2,
   Calendar,
   MessageSquare,
+  FolderOpen,
 } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData.ts';
 import { ThemeToggle } from './ThemeToggle.tsx';
@@ -27,6 +28,7 @@ export const Navbar: React.FC = () => {
       const sections = [
         'contact',
         'sprints',
+        'documentatie',
         'projecten',
         'onderzoek',
         'leeruitkomsten',
@@ -56,6 +58,7 @@ export const Navbar: React.FC = () => {
     { label: 'Leeruitkomsten', href: '#leeruitkomsten', id: 'leeruitkomsten', icon: Target },
     { label: 'Onderzoek', href: '#onderzoek', id: 'onderzoek', icon: BookOpen },
     { label: 'Projecten', href: '#projecten', id: 'projecten', icon: Code2 },
+    { label: 'Documentatie', href: '#documentatie', id: 'documentatie', icon: FolderOpen },
     { label: 'Sprint-tijdlijn', href: '#sprints', id: 'sprints', icon: Calendar },
     { label: 'Contact', href: '#contact', id: 'contact', icon: MessageSquare },
   ];
@@ -89,11 +92,11 @@ export const Navbar: React.FC = () => {
             </div>
           </div>
           <div className="flex flex-col">
-            <span className="font-bold text-sm tracking-tight text-[rgb(var(--text-primary))] flex items-center gap-1.5">
+            <span className="font-bold text-sm tracking-tight text-[rgb(var(--text-primary))] flex items-center gap-1.5 whitespace-nowrap">
               {portfolioData.student.fullName}
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
             </span>
-            <span className="text-[11px] text-[rgb(var(--text-tertiary))]">Minor Futureproof met AI!</span>
+            <span className="text-[11px] text-[rgb(var(--text-tertiary))] whitespace-nowrap lg:hidden xl:inline">Minor Futureproof met AI!</span>
           </div>
         </a>
 
@@ -111,13 +114,13 @@ export const Navbar: React.FC = () => {
                 id={`nav-link-${link.id}`}
                 href={link.href}
                 onClick={() => handleLinkClick(link.id)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl transition-all duration-200 relative ${
+                className={`inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 text-xs font-semibold rounded-xl whitespace-nowrap transition-all duration-200 relative ${
                   isActive
                     ? 'bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 border border-cyan-500/40 shadow-sm shadow-cyan-500/15'
                     : 'text-[rgb(var(--text-tertiary))] hover:text-[rgb(var(--text-primary))] hover:bg-[rgb(var(--surface-hover))]/60 border border-transparent'
                 }`}
               >
-                <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-cyan-700 dark:text-cyan-400' : 'text-[rgb(var(--text-muted))]'}`} />
+                <Icon className={`hidden xl:block w-3.5 h-3.5 ${isActive ? 'text-cyan-700 dark:text-cyan-400' : 'text-[rgb(var(--text-muted))]'}`} />
                 <span>{link.label}</span>
                 {isActive && (
                   <span className="w-1 h-1 rounded-full bg-cyan-400 ml-0.5 animate-pulse" />

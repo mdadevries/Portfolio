@@ -185,3 +185,19 @@ export interface PortfolioData {
   sprints: SprintData[];
   contact: ContactData;
 }
+
+export interface DocumentItem {
+  id: string;
+  title: string;
+  /** Soort document, bijvoorbeeld 'Processchema's' of 'Handleiding'. */
+  category: string;
+  /** Bij welk project het document hoort. */
+  project: string;
+  summary: string;
+  /** Datum van de laatste bijwerking, bijvoorbeeld '19 november 2026'. */
+  updated: string;
+  /** Korte onderwerpen die in het document staan. */
+  topics: string[];
+  /** Pad naar de pagina in public/documentatie/. */
+  href: string;
+}
