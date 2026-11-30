@@ -212,7 +212,7 @@ export const portfolioData: PortfolioData = {
           storyType: "Research",
           format: "Document",
           formats: ["Presentatie", "Document"],
-          status: "In uitvoering",
+          status: "Afgerond",
           dateOrSprint: 'Sprint 3',
           summary:
             "Rapportageproces in 8 stappen, per stap bepaald of AI het overneemt, helpt of dat een mens het blijft doen. Onderbouwd met het AFM-onderzoek onder 323 vermogensbeheerders (2026) en gecheckt met een tweede bron.",
@@ -271,7 +271,7 @@ export const portfolioData: PortfolioData = {
           title: "RedPharma: digitaal verpakkingsprotocol met elektronische handtekening",
           storyType: "User",
           format: "Website",
-          status: "In uitvoering",
+          status: "Afgerond",
           dateOrSprint: 'Sprint 4',
           summary:
             "Eisen van RedPharma vastgelegd (45 eisen, met status en bewijs) en een app gebouwd waarin productiemedewerkers het verpakkingsprotocol van de tube op een tablet invullen en tekenen. Gebouwd met Claude en alleen met nepdata. Ik presenteer de app op 4 november op school.",
@@ -377,7 +377,7 @@ export const portfolioData: PortfolioData = {
           title: "Onbedoelde effecten van mijn RedPharma-app",
           storyType: "Research",
           format: "Document",
-          status: "In uitvoering",
+          status: "Afgerond",
           dateOrSprint: 'Sprint 5',
           summary:
             "Nagedacht over wat er onbedoeld mis kan gaan met mijn app en wie daar last van kan hebben, zoals collega's die niet zo handig zijn met computers. Ik kies één regel die dit voorkomt en zet die bij de eisen. De app beslist niets zelf en ik werk alleen met nepdata.",
@@ -421,7 +421,7 @@ export const portfolioData: PortfolioData = {
           title: 'Portfoliowebsite gebouwd met AI Studio',
           storyType: 'User',
           format: 'Website',
-          status: 'In uitvoering',
+          status: 'Afgerond',
           dateOrSprint: 'Sprint 1',
           summary:
             'Deze portfoliowebsite zelf: gebouwd met AI Studio/vibe coding en doorontwikkeld met AI-ondersteuning, met per leeruitkomst een herkenbare sectie en navolgbare opbouw via GitHub/Vercel.',
@@ -565,7 +565,7 @@ export const portfolioData: PortfolioData = {
           title: "RedPharma: eisen vastleggen, keuzes onderbouwen en afbakenen",
           storyType: "User",
           format: "Document",
-          status: "In uitvoering",
+          status: "Afgerond",
           dateOrSprint: 'Sprint 4',
           summary:
             "Zelf de opdracht opgepakt: 45 eisen in een lijst, 27 keuzes met de reden erbij en 19 vragen voor RedPharma over wat ik niet zelf kan beslissen. Afgebakend wat nu klaar is en wat later komt. Uren bijgehouden.",
@@ -576,7 +576,7 @@ export const portfolioData: PortfolioData = {
           title: 'RedPharma: zelf keuzes maken en vastleggen waarom',
           storyType: 'User',
           format: 'Document',
-          status: 'In uitvoering',
+          status: 'Afgerond',
           dateOrSprint: 'Sprint 5',
           summary:
             'Ik maak de keuzes zelf en schrijf op waarom, zodat ik later nog weet waarom iets zo is. Ik houd mijn uren bij. Het lastigste punt: de app moet straks op de eigen server van RedPharma draaien. Daar ben ik in deze sprint nog niet aan toegekomen.',
@@ -587,7 +587,7 @@ export const portfolioData: PortfolioData = {
           title: 'Sprint-logboek met planning, zelfevaluatie en reflectie',
           storyType: 'Learning',
           format: 'Document',
-          status: 'In uitvoering',
+          status: 'Afgerond',
           dateOrSprint: 'Sprint 1 t/m 5',
           summary:
             'Per sprint houd ik in een Excel-logboek bij welke stories ik plan, hoe ik mezelf per leeruitkomst inschat en wat ik heb geleerd. Het logboek lever ik elke sprint in via Canvas.',
@@ -727,7 +727,7 @@ export const portfolioData: PortfolioData = {
             role: 'student',
             goal: 'met AI Studio/Lovable een eigen portfoliowebsite bouwen',
             value: 'ik daar mijn bewijs per leeruitkomst op kan verzamelen.',
-            status: 'In uitvoering',
+            status: 'Afgerond',
             linkedLUs: ['LU4', 'LU5'],
             evidenceLinks: SHARED_EVIDENCE.userPortfolioSite.links,
             acceptanceCriteria: [
@@ -767,7 +767,7 @@ export const portfolioData: PortfolioData = {
             role: 'student',
             goal: 'eerste leerervaringen en methodische reflectie vormgeven',
             value: 'ik doelgericht kan bijsturen in de opvolgende sprints.',
-            status: 'In uitvoering',
+            status: 'Afgerond',
             linkedLUs: ['LU5'],
             evidenceNote:
               'Mijn zelfevaluatie en reflectie staan in mijn sprint-logboek, dat ik via Canvas inlever.',
@@ -886,7 +886,7 @@ export const portfolioData: PortfolioData = {
             role: "toekomstig procesmanager",
             goal: "weten welke impact AI heeft op het rapportageproces van een vermogensbeheerder",
             value: "ik onderbouwd kan beoordelen welke taken AI kan overnemen en welke mensenwerk blijven.",
-            status: "In uitvoering",
+            status: "Afgerond",
             linkedLUs: ["LU1", "LU3"],
             evidenceLinks: SHARED_EVIDENCE.sprint3Research.links,
             acceptanceCriteria: [
@@ -1045,7 +1045,7 @@ export const portfolioData: PortfolioData = {
             role: "student",
             goal: "de eisen van RedPharma vastleggen en duidelijk afbakenen wat de app wel en nog niet kan",
             value: "RedPharma en mijn docent snel zien wat er klaar is en wat nog moet.",
-            status: "In uitvoering",
+            status: "Afgerond",
             linkedLUs: ["LU2", "LU5"],
             evidenceNote:
               "Bewijs volgt na de presentatie op school op 4 november.",
@@ -1073,7 +1073,6 @@ export const portfolioData: PortfolioData = {
       title: 'RedPharma: merge-lijst en tabletkeuze',
       period: 'Week 9 - 10',
       theme: 'Verantwoord AI-gebruik: ethiek en duurzaamheid & posterpresentatie',
-      isCurrent: true,
       researchStories: {
         linkedLUs: ['LU3', 'LU4'],
         stories: [
@@ -1081,7 +1080,7 @@ export const portfolioData: PortfolioData = {
             role: "student",
             goal: "weten wat er onbedoeld mis kan gaan met mijn RedPharma-app",
             value: "ik de app daarop kan aanpassen.",
-            status: "In uitvoering",
+            status: "Afgerond",
             linkedLUs: ["LU3"],
             evidenceNote: "Besloten opdracht van een bedrijf, daarom geen openbare link.",
             acceptanceCriteria: [
@@ -1137,7 +1136,7 @@ export const portfolioData: PortfolioData = {
             role: "QA-medewerker van RedPharma",
             goal: "een melding krijgen als een protocol klaar is",
             value: "ik niet zelf hoef te zoeken.",
-            status: "In uitvoering",
+            status: "Afgerond",
             linkedLUs: ["LU4", "LU5"],
             evidenceNote: "Besloten opdracht van een bedrijf, daarom geen openbare link.",
             acceptanceCriteria: [
@@ -1162,7 +1161,7 @@ export const portfolioData: PortfolioData = {
       title: 'Nog te plannen',
       period: 'Week 11 - 12',
       theme: 'AI-agents en multi-agent systemen & design thinking voor AI-oplossingen',
-      isUpcoming: true,
+      isCurrent: true,
       researchStories: {
         linkedLUs: ['LU1', 'LU3'],
         stories: [],

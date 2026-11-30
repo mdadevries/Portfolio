@@ -7,6 +7,12 @@ export const HeroSection: React.FC = () => {
   const { hero, sprints, projects } = portfolioData;
   const huidigeSprint = sprints.find((s) => s.isCurrent);
   const hoofdproject = projects.find((p) => p.status === 'In ontwikkeling');
+  const sprintGepland = huidigeSprint
+    ? huidigeSprint.researchStories.stories.length +
+        huidigeSprint.userStories.stories.length +
+        huidigeSprint.learningStories.stories.length >
+      0
+    : false;
 
   return (
     <section id="hero-section" className="pt-32 pb-16 md:pt-40 md:pb-24">
@@ -38,7 +44,7 @@ export const HeroSection: React.FC = () => {
           <dl className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--border))] sm:grid-cols-3 max-w-4xl">
             {huidigeSprint && (
               <div className="bg-[rgb(var(--surface))] p-5">
-                <dt className="text-xs text-[rgb(var(--text-muted))]">Nu bezig met</dt>
+                <dt className="text-xs text-[rgb(var(--text-muted))]">{sprintGepland ? 'Nu bezig met' : 'Volgende sprint'}</dt>
                 <dd className="mt-1 text-sm font-semibold text-[rgb(var(--text-primary))]">
                   Sprint {huidigeSprint.sprintNumber} van {sprints.length}
                 </dd>

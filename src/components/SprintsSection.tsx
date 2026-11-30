@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronDown, ExternalLink } from 'lucide-react';
+import { ChevronDown, ExternalLink, Lock } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData.ts';
 import { SprintData, SprintStory, StoryStatus } from '../types.ts';
-import { Section, SectionHeader, Card, LuTag } from './ui.tsx';
+import { Section, SectionHeader, Card, LuTag, StatusBadge } from './ui.tsx';
 
 const STORY_STATUS_OPTIONS: StoryStatus[] = ['Nog te doen', 'In uitvoering', 'Afgerond'];
 
@@ -12,7 +12,8 @@ const STORY_STATUS_STYLES: Record<StoryStatus, string> = {
   'Nog te doen': 'text-[rgb(var(--text-tertiary))] bg-[rgb(var(--bg))] border-[rgb(var(--border))]',
 };
 
-const STORY_STATUS_OVERRIDES_KEY = 'storyStatusOverrides';
+/** Het wachtwoord om statussen aan te passen blijft alleen in dit tabblad bewaard. */
+const WACHTWOORD_KEY = 'statusWachtwoord';
 
 type GroupKey = 'research' | 'user' | 'learning';
 
@@ -37,53 +38,17 @@ const GROUPS: { key: GroupKey; field: 'researchStories' | 'userStories' | 'learn
   },
 ];
 
-const readStatusOverride = (key: string): StoryStatus | null => {
-  if (typeof window === 'undefined') return null;
-  try {
-    const raw = localStorage.getItem(STORY_STATUS_OVERRIDES_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as Record<string, StoryStatus>;
-    return parsed[key] ?? null;
-  } catch {
-    return null;
-  }
-};
-
-const writeStatusOverride = (key: string, status: StoryStatus) => {
-  try {
-    const raw = localStorage.getItem(STORY_STATUS_OVERRIDES_KEY);
-    const parsed = raw ? (JSON.parse(raw) as Record<string, StoryStatus>) : {};
-    parsed[key] = status;
-    localStorage.setItem(STORY_STATUS_OVERRIDES_KEY, JSON.stringify(parsed));
-  } catch {
-    // localStorage niet beschikbaar: de status geldt dan alleen voor deze sessie
-  }
-};
-
 const StoryCard: React.FC<{
   story: SprintStory;
   storyKey: string;
+  /** Status van de server (alleen voor sprints die nog lopen of nog komen). */
   overrideStatus?: StoryStatus;
+  /** Mag de bezoeker de status aanpassen (ingelogd en sprint niet afgerond)? */
+  editable: boolean;
   onStatusChange: (key: string, status: StoryStatus) => void;
-}> = ({ story, storyKey, overrideStatus, onStatusChange }) => {
+}> = ({ story, storyKey, overrideStatus, editable, onStatusChange }) => {
   const [open, setOpen] = useState(false);
-  const [status, setStatus] = useState<StoryStatus>(
-    () => readStatusOverride(storyKey) || story.status || 'Nog te doen'
-  );
-
-  // Zodra de status van de server binnenkomt, is die leidend (geldt voor alle bezoekers)
-  useEffect(() => {
-    if (overrideStatus) {
-      setStatus(overrideStatus);
-      writeStatusOverride(storyKey, overrideStatus);
-    }
-  }, [overrideStatus, storyKey]);
-
-  const handleStatusChange = (newStatus: StoryStatus) => {
-    setStatus(newStatus);
-    writeStatusOverride(storyKey, newStatus);
-    onStatusChange(storyKey, newStatus);
-  };
+  const status: StoryStatus = overrideStatus || story.status || 'Nog te doen';
 
   const hasCriteria = Boolean(story.acceptanceCriteria?.length || story.qualityCriteria?.length);
 
@@ -95,18 +60,22 @@ const StoryCard: React.FC<{
             <LuTag key={lu} lu={lu} />
           ))}
         </div>
-        <select
-          value={status}
-          onChange={(e) => handleStatusChange(e.target.value as StoryStatus)}
-          aria-label="Status van deze story"
-          className={`shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-semibold cursor-pointer ${STORY_STATUS_STYLES[status]}`}
-        >
-          {STORY_STATUS_OPTIONS.map((o) => (
-            <option key={o} value={o} className="bg-[rgb(var(--surface))] text-[rgb(var(--text-primary))]">
-              {o}
-            </option>
-          ))}
-        </select>
+        {editable ? (
+          <select
+            value={status}
+            onChange={(e) => onStatusChange(storyKey, e.target.value as StoryStatus)}
+            aria-label="Status van deze story"
+            className={`shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-semibold cursor-pointer ${STORY_STATUS_STYLES[status]}`}
+          >
+            {STORY_STATUS_OPTIONS.map((o) => (
+              <option key={o} value={o} className="bg-[rgb(var(--surface))] text-[rgb(var(--text-primary))]">
+                {o}
+              </option>
+            ))}
+          </select>
+        ) : (
+          <StatusBadge status={status} />
+        )}
       </div>
 
       <p className="mt-3 text-sm leading-relaxed text-[rgb(var(--text-secondary))]">
@@ -186,8 +155,67 @@ const StoryCard: React.FC<{
 export const SprintsSection: React.FC = () => {
   const { sprints } = portfolioData;
   const currentIndex = sprints.findIndex((s) => s.isCurrent);
-  const [selected, setSelected] = useState<number>(currentIndex >= 0 ? currentIndex : 0);
+  // Open op de lopende sprint, of als die nog leeg is op de laatste sprint met stories
+  const [selected, setSelected] = useState<number>(() => {
+    const heeftStories = (s: SprintData) =>
+      s.researchStories.stories.length + s.userStories.stories.length + s.learningStories.stories.length > 0;
+    if (currentIndex >= 0 && heeftStories(sprints[currentIndex])) return currentIndex;
+    for (let i = sprints.length - 1; i >= 0; i--) if (heeftStories(sprints[i])) return i;
+    return 0;
+  });
   const [statusOverrides, setStatusOverrides] = useState<Record<string, StoryStatus>>({});
+  const [wachtwoord, setWachtwoord] = useState<string>(() => {
+    try {
+      return sessionStorage.getItem(WACHTWOORD_KEY) || '';
+    } catch {
+      return '';
+    }
+  });
+  const [loginOpen, setLoginOpen] = useState(false);
+  const [invoer, setInvoer] = useState('');
+  const [melding, setMelding] = useState('');
+  const [bezig, setBezig] = useState(false);
+
+  const uitloggen = (tekst = '') => {
+    setWachtwoord('');
+    setMelding(tekst);
+    try {
+      sessionStorage.removeItem(WACHTWOORD_KEY);
+    } catch {
+      // niets te doen
+    }
+  };
+
+  const inloggen = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!invoer) return;
+    setBezig(true);
+    setMelding('');
+    try {
+      const res = await fetch('/api/story-status', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${invoer}` },
+        body: JSON.stringify({ check: true }),
+      });
+      if (res.ok) {
+        setWachtwoord(invoer);
+        try {
+          sessionStorage.setItem(WACHTWOORD_KEY, invoer);
+        } catch {
+          // dan geldt het alleen tot je de pagina ververst
+        }
+        setInvoer('');
+        setLoginOpen(false);
+      } else {
+        const data = await res.json().catch(() => ({}));
+        setMelding(data.error || 'Inloggen lukt niet.');
+      }
+    } catch {
+      setMelding('De server is niet bereikbaar.');
+    } finally {
+      setBezig(false);
+    }
+  };
 
   // Haal de voor iedereen geldende statussen op bij het laden van de sectie
   useEffect(() => {
@@ -199,21 +227,43 @@ export const SprintsSection: React.FC = () => {
       });
   }, []);
 
-  const handleStatusChange = (key: string, status: StoryStatus) => {
+  const handleStatusChange = async (key: string, status: StoryStatus) => {
+    const vorige = statusOverrides[key];
     setStatusOverrides((prev) => ({ ...prev, [key]: status }));
-    fetch('/api/story-status', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ key, status }),
-    }).catch(() => {
-      // Opslaan mislukt: de wijziging geldt wel in deze browser
-    });
+    try {
+      const res = await fetch('/api/story-status', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${wachtwoord}` },
+        body: JSON.stringify({ key, status }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+    } catch (err) {
+      // Niet opgeslagen: oude status terugzetten
+      setStatusOverrides((prev) => {
+        const next = { ...prev };
+        if (vorige) next[key] = vorige;
+        else delete next[key];
+        return next;
+      });
+      if (String(err).includes('401')) uitloggen('Je bent uitgelogd. Log opnieuw in om statussen aan te passen.');
+      else setMelding('Opslaan is niet gelukt. Probeer het opnieuw.');
+    }
   };
 
   const sprint: SprintData = sprints[selected];
+  const storiesIn = (s: SprintData) => GROUPS.reduce((n, g) => n + s[g.field].stories.length, 0);
+  const isAfgerond = (idx: number) => currentIndex !== -1 && idx < currentIndex;
   const sprintState = (idx: number) =>
-    sprints[idx].isCurrent ? 'Bezig' : currentIndex !== -1 && idx < currentIndex ? 'Afgerond' : 'Gepland';
-  const totalStories = GROUPS.reduce((n, g) => n + sprint[g.field].stories.length, 0);
+    isAfgerond(idx)
+      ? 'Afgerond'
+      : sprints[idx].isCurrent
+      ? storiesIn(sprints[idx]) > 0
+        ? 'Bezig'
+        : 'Start binnenkort'
+      : 'Gepland';
+  const totalStories = storiesIn(sprint);
+  // Afgeronde sprints liggen vast: daar telt alleen de status uit de data.
+  const sprintLigtVast = isAfgerond(selected);
 
   return (
     <Section id="sprints">
@@ -255,7 +305,7 @@ export const SprintsSection: React.FC = () => {
               <span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[rgb(var(--text-muted))]">
                 <span
                   className={`w-1.5 h-1.5 rounded-full ${
-                    state === 'Afgerond' ? 'bg-emerald-500' : state === 'Bezig' ? 'bg-cyan-500' : 'bg-[rgb(var(--text-faint))]'
+                    state === 'Afgerond' ? 'bg-emerald-500' : state === 'Gepland' ? 'bg-[rgb(var(--text-faint))]' : 'bg-cyan-500'
                   }`}
                 />
                 {state}
@@ -301,7 +351,8 @@ export const SprintsSection: React.FC = () => {
                           key={key}
                           story={story}
                           storyKey={key}
-                          overrideStatus={statusOverrides[key]}
+                          overrideStatus={sprintLigtVast ? undefined : statusOverrides[key]}
+                          editable={Boolean(wachtwoord) && !sprintLigtVast}
                           onStatusChange={handleStatusChange}
                         />
                       );
@@ -312,6 +363,51 @@ export const SprintsSection: React.FC = () => {
             })}
           </div>
         )}
+      </div>
+
+      {/* Alleen voor Max: statussen aanpassen na inloggen */}
+      <div className="mt-10 pt-6 border-t border-[rgb(var(--border))] text-sm">
+        {wachtwoord ? (
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[rgb(var(--text-tertiary))]">
+            <span>Je kunt nu de status aanpassen van stories in sprints die nog lopen.</span>
+            <button type="button" onClick={() => uitloggen()} className="font-semibold text-cyan-700 dark:text-cyan-400 hover:underline underline-offset-4">
+              Uitloggen
+            </button>
+          </p>
+        ) : loginOpen ? (
+          <form onSubmit={inloggen} className="flex flex-wrap items-center gap-2">
+            <label htmlFor="status-wachtwoord" className="sr-only">Wachtwoord</label>
+            <input
+              id="status-wachtwoord"
+              type="password"
+              autoComplete="current-password"
+              value={invoer}
+              onChange={(e) => setInvoer(e.target.value)}
+              placeholder="Wachtwoord"
+              className="w-56 rounded-lg border border-[rgb(var(--border))] bg-[rgb(var(--surface))] px-3 py-1.5 text-sm text-[rgb(var(--text-primary))]"
+            />
+            <button
+              type="submit"
+              disabled={bezig || !invoer}
+              className="rounded-lg bg-cyan-700 px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50 dark:bg-cyan-500 dark:text-slate-950"
+            >
+              {bezig ? 'Bezig…' : 'Inloggen'}
+            </button>
+            <button type="button" onClick={() => { setLoginOpen(false); setMelding(''); }} className="px-2 py-1.5 text-sm text-[rgb(var(--text-muted))]">
+              Annuleren
+            </button>
+          </form>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setLoginOpen(true)}
+            className="inline-flex items-center gap-1.5 text-xs text-[rgb(var(--text-muted))] hover:text-[rgb(var(--text-secondary))]"
+          >
+            <Lock className="w-3.5 h-3.5" />
+            Status aanpassen (alleen voor Max)
+          </button>
+        )}
+        {melding && <p role="status" className="mt-2 text-sm text-amber-700 dark:text-amber-300">{melding}</p>}
       </div>
     </Section>
   );
