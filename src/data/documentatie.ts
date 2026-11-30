@@ -4,6 +4,17 @@ import { DocumentItem } from '../types.ts';
 // public/documentatie/ en voeg hier een regel toe (nieuwste bovenaan).
 export const documenten: DocumentItem[] = [
   {
+    id: 'redpharma-validatie',
+    title: 'Valideren: DQ, IQ, OQ en PQ',
+    category: 'Uitleg',
+    project: 'RedPharma e-protocollen',
+    summary:
+      'Wat valideren is, waarom het moet en hoe RedPharma het aanpakt. Per stap (ontwerp, installatie, werking, praktijk) wat het betekent voor mijn app, met een voorbeeld-testscript en waar ik nu sta.',
+    updated: '30 november 2026',
+    topics: ['Waarom', 'DQ', 'IQ', 'OQ', 'PQ', 'Testscript', 'Planning'],
+    href: '/documentatie/redpharma-validatie.html',
+  },
+  {
     id: 'redpharma-naar-de-server',
     title: 'Van Vercel naar de server van RedPharma',
     category: 'Stappenplan',

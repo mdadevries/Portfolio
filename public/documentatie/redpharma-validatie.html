@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Valideren: DQ, IQ, OQ en PQ · Documentatie · Max de Vries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>
+(function(){try{var s=localStorage.getItem('theme');var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d);}catch(e){}})();
+</script>
+<style>
+/* Documentpagina binnen het portfolio van Max: zelfde letters, kleuren en licht/donker-schakelaar als de site. */
+:root{
+  --bg:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --head:#f8fafc; --accent:#0e7490;
+  --it:#e0ecfb; --max:#ddf3f4; --samen:#ebe7fb;
+  --ok:#047857; --warn:#b45309;
+  --font-body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-display:"Space Grotesk","Plus Jakarta Sans",system-ui,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+html.dark{
+  --bg:#0A1A33; --ink:#e2e8f0; --muted:#94a3b8; --line:#1E3A68; --head:#0F2447; --accent:#22d3ee;
+  --it:#163563; --max:#0f3b4a; --samen:#2b2c5e;
+  --ok:#6ee7b7; --warn:#fcd34d;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6}
+a{color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{max-width:880px;margin:0 auto;padding:36px 20px 72px}
+h1,h2,h3{text-wrap:balance;line-height:1.2;font-family:var(--font-display);letter-spacing:-.02em}
+h1{font-size:clamp(28px,4.4vw,40px);margin:0 0 8px}
+.meta{color:var(--muted);font-size:14px;margin:0 0 20px}
+h2{font-size:24px;margin:56px 0 12px;padding-top:14px;border-top:2px solid var(--accent)}
+h3{font-size:17px;margin:28px 0 6px}
+p{margin:0 0 10px;max-width:70ch}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:3px 0}
+code,.mono{font-family:var(--font-mono);font-size:.88em}
+.muted{color:var(--muted)}
+.toc{border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:24px 0 0;background:var(--head)}
+.toc b{display:block;margin-bottom:4px}
+.toc ol{margin:0;columns:2;column-gap:32px}
+@media (max-width:560px){.toc ol{columns:1}}
+.tablewrap{overflow-x:auto;margin:8px 0 16px;border:1px solid var(--line);border-radius:12px}
+.tablewrap table{border-style:hidden}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--head);font-weight:600}
+table.wide{min-width:640px}
+td.nr{width:40px;text-align:center;font-weight:600}
+.letop{border-left:3px solid var(--accent);padding:4px 0 4px 14px;margin:14px 0 18px}
+.letop p{margin:0}
+.letop b{display:block}
+
+/* Kort antwoord */
+.kort{display:grid;gap:12px;margin:24px 0 0}
+@media (min-width:700px){.kort{grid-template-columns:repeat(3,1fr)}}
+.kort div{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kort b{display:block;font-size:14px;margin-bottom:4px}
+.kort p{font-size:14px;margin:0;color:var(--muted)}
+
+/* Rollen */
+.who{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap;border:1px solid var(--line)}
+.who.it{background:var(--it)} .who.max{background:var(--max)} .who.samen{background:var(--samen)}
+
+/* Stappenplan */
+.fase{margin:26px 0 6px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:stap}
+.steps>li{position:relative;margin:0;padding:0 0 18px 52px;counter-increment:stap}
+.steps>li::before{content:counter(stap);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;border:2px solid var(--accent);display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--bg)}
+.steps>li::after{content:"";position:absolute;left:16px;top:36px;bottom:2px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps .t{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-weight:600;padding-top:5px}
+.steps p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.steps.v{counter-reset:stap 4}
+.steps.w{counter-reset:stap 11}
+
+/* Opties */
+.opties{display:grid;gap:12px;margin:10px 0 14px}
+@media (min-width:700px){.opties.twee{grid-template-columns:1fr 1fr}}
+.optie{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.optie.best{border:2px solid var(--accent)}
+.optie b{display:block;margin-bottom:4px}
+.optie p{margin:0;font-size:15px;color:var(--muted)}
+.optie .lbl{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px}
+
+.checks{list-style:none;padding:0}
+.checks li{position:relative;padding-left:30px;margin:8px 0}
+.checks li::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border:2px solid var(--muted);border-radius:5px}
+.vragen{list-style:none;padding:0;counter-reset:v}
+.vragen li{counter-increment:v;position:relative;padding-left:32px;margin:10px 0}
+.vragen li::before{content:counter(v);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:6px;background:var(--head);border:1px solid var(--line);font-size:13px;font-weight:700;display:grid;place-items:center}
+.vragen .muted{font-size:14px}
+
+.diagram{margin:14px 0 8px;overflow-x:auto}
+.diagram svg{display:block;width:100%;min-width:600px;height:auto}
+.d .box{fill:var(--bg);stroke:var(--ink);stroke-width:1.3}
+.d .srv{fill:var(--head);stroke:var(--accent);stroke-width:2;stroke-dasharray:7 5}
+.d .t{font-family:var(--font-body);font-size:15px;font-weight:600;fill:var(--ink)}
+.d .s{font-family:var(--font-body);font-size:13px;fill:var(--muted)}
+.d .lab{font-family:var(--font-body);font-size:13px;font-weight:700;fill:var(--accent)}
+.d .ln{fill:none;stroke:var(--ink);stroke-width:1.4}
+.d .dash{stroke-dasharray:5 4;stroke:var(--muted)}
+
+.prio td:first-child{width:26%}
+.ok{color:var(--ok);font-weight:600}
+.warn{color:var(--warn);font-weight:600}
+
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:600;color:var(--ink);padding:6px 12px 6px 8px;border-radius:12px;border:1px solid var(--line)}
+.back:hover{border-color:var(--accent)}
+.crumb{font-size:13px;color:var(--muted);display:none}
+@media (min-width:640px){.crumb{display:block}}
+.themebtn{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:12px;border:1px solid var(--line);background:var(--head);color:var(--ink);cursor:pointer}
+.themebtn svg{width:18px;height:18px}
+.themebtn .sun{display:none} html.dark .themebtn .sun{display:block} html.dark .themebtn .moon{display:none}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--head);color:var(--muted);margin-bottom:14px}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+@media print{.topbar{display:none}h2{break-after:avoid}table,.diagram,.steps>li{break-inside:avoid}}
+/* Extra voor deze pagina */
+.fasen{display:grid;gap:10px;margin:14px 0 8px}
+@media (min-width:760px){.fasen{grid-template-columns:repeat(5,1fr)}}
+.fs{position:relative;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.fs.nu{border:2px solid var(--accent);background:var(--head)}
+.fs .k{font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--accent);line-height:1}
+.fs b{display:block;margin:6px 0 2px;font-size:14px}
+.fs p{margin:0;font-size:13px;color:var(--muted)}
+.fs .st{display:inline-block;margin-top:8px;font-size:12px;font-weight:700}
+.st.klaar{color:var(--ok)} .st.bezig{color:var(--accent)} .st.straks{color:var(--muted)}
+.vb{border:1px dashed var(--line);border-radius:14px;padding:12px 16px;margin:10px 0 16px;background:var(--head)}
+.vb p{margin:0;font-size:15px}
+dl.begrip{margin:8px 0 0}
+dl.begrip dt{font-weight:700;margin-top:12px}
+dl.begrip dd{margin:2px 0 0;color:var(--muted)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L9,5 L0,9 z" style="fill:var(--ink)"/></marker>
+    <marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M10,1 L1,5 L10,9 z" style="fill:var(--ink)"/></marker>
+    <marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L9,5 L0,9 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+<header class="topbar">
+  <div class="in">
+    <a class="back" href="/#documentatie"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Terug naar portfolio</a>
+    <span class="crumb">Documentatie / RedPharma</span>
+    <button class="themebtn" type="button" id="themebtn" aria-label="Wissel tussen licht en donker">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+<span class="kicker"><i></i>Documentatie · RedPharma e-protocollen</span>
+
+<h1>Valideren: DQ, IQ, OQ en PQ</h1>
+<p class="meta">Wat het is, waarom het moet en hoe het werkt voor mijn app · stand 30 november 2026 · op basis van het validatieprotocol, de DQ en de IQ van RedPharma</p>
+
+<p>Voordat RedPharma mijn app echt mag gebruiken, moet op papier bewezen zijn dat hij doet wat hij moet doen. Dat heet <b>valideren</b>. Het gebeurt in vaste stappen, en bij elke stap hoort een document dat door de juiste mensen wordt afgetekend. Op deze pagina staat wat die stappen zijn, hoe RedPharma ze aanpakt en wat ze betekenen voor mijn app. Zo weet ik wat ik doe en waarom, in plaats van losse documenten bij elkaar te zoeken.</p>
+
+<div class="kort">
+  <div><b>Wat het is</b><p>Gedocumenteerd bewijs dat een systeem goed is ontworpen, goed is geïnstalleerd, goed werkt en geschikt is voor het echte werk.</p></div>
+  <div><b>Waarom het moet</b><p>De app vervangt batchrecords. Die bepalen of een batch zalf de deur uit mag. Dan eisen de regels voor geneesmiddelen bewijs.</p></div>
+  <div><b>Waar ik nu sta</b><p>Het ontwerp (DQ) is klaar. De installatie (IQ) is opgesteld en moet nog op de server worden uitgevoerd. Daarna volgen de testen (OQ/PQ).</p></div>
+</div>
+
+<nav class="toc" aria-label="Inhoud">
+  <b>Inhoud</b>
+  <ol>
+    <li><a href="#waarom">Waarom valideren?</a></li>
+    <li><a href="#stappen">De stappen in één beeld</a></li>
+    <li><a href="#per-stap">Elke stap uitgelegd</a></li>
+    <li><a href="#aanpak">Zo pakt RedPharma het aan</a></li>
+    <li><a href="#mijn-app">Toegepast op mijn app</a></li>
+    <li><a href="#testscript">Hoe een testscript eruitziet</a></li>
+    <li><a href="#traceability">Van eis naar test</a></li>
+    <li><a href="#planning">Waar ik sta en wat er nog komt</a></li>
+    <li><a href="#begrippen">Begrippen</a></li>
+  </ol>
+</nav>
+
+<h2 id="waarom">1. Waarom valideren?</h2>
+<p>RedPharma maakt geneesmiddelen. Daarvoor gelden strenge regels (GMP). Voor software die bij de productie wordt gebruikt, zeggen de regels: je moet kunnen aantonen dat het systeem betrouwbaar is. Niet "het werkt bij mij", maar vooraf opgeschreven eisen, testen en handtekeningen.</p>
+<ul>
+  <li><b>De app raakt de vrijgave van een batch.</b> Wat er in het batchrecord staat, bepaalt of een batch verkocht mag worden. Een fout kan dus bij de patiënt terechtkomen.</li>
+  <li><b>De handtekening moet kloppen.</b> Een elektronische paraaf moet net zo betrouwbaar zijn als een paraaf met pen. Daarover gaan de regels Annex 11 (Europa) en 21 CFR Part 11 (Amerika).</li>
+  <li><b>Mijn app is maatwerk.</b> Volgens GAMP 5, de richtlijn die RedPharma volgt, is dat <b>categorie 5</b>: de hoogste. Er is nog geen ervaring mee, dus er moet grondiger getest worden dan bij standaardsoftware.</li>
+</ul>
+
+<h2 id="stappen">2. De stappen in één beeld</h2>
+<p>Elke stap beantwoordt één vraag. Pas als een stap is afgetekend, begint de volgende.</p>
+<div class="fasen">
+  <div class="fs"><span class="k">DQ</span><b>Ontwerp</b><p>Is dit het juiste systeem voor wat we nodig hebben?</p><span class="st klaar">Klaar</span></div>
+  <div class="fs nu"><span class="k">IQ</span><b>Installatie</b><p>Staat het systeem goed op de server?</p><span class="st bezig">Nu bezig</span></div>
+  <div class="fs"><span class="k">OQ</span><b>Werking</b><p>Doet elke functie wat hij moet doen, ook bij fouten?</p><span class="st straks">Hierna</span></div>
+  <div class="fs"><span class="k">PQ</span><b>Praktijk</b><p>Werkt het in het echte werk, van begin tot eind?</p><span class="st straks">Hierna</span></div>
+  <div class="fs"><span class="k">VR</span><b>Rapport en vrijgave</b><p>Alles gedaan? Dan mag het in gebruik.</p><span class="st straks">Laatste stap</span></div>
+</div>
+<div class="vb"><p><b>Vergelijking:</b> een nieuwe koffiemachine op kantoor. <b>DQ</b>: is dit de goede machine voor ons? <b>IQ</b>: staat hij goed aangesloten, is het het juiste model? <b>OQ</b>: werkt elke knop, en stopt hij als het water op is? <b>PQ</b>: zet hij een hele ochtend goede koffie voor het hele team?</p></div>
+
+<h2 id="per-stap">3. Elke stap uitgelegd</h2>
+<div class="tablewrap">
+<table class="wide">
+  <thead><tr><th>Stap</th><th>Wat je doet</th><th>Bij mijn app</th></tr></thead>
+  <tbody>
+    <tr><td><b>DQ</b><br><span class="muted">Ontwerpkwalificatie</span></td><td>De eisen opschrijven (de URS) en controleren of het ontwerp daaraan voldoet.</td><td>45 eisen, U001 t/m U045, opgesteld door QA van RedPharma. Mijn Eisenpakket houdt per eis bij hoe de app eraan voldoet.</td></tr>
+    <tr><td><b>IQ</b><br><span class="muted">Installatiekwalificatie</span></td><td>Controleren dat het systeem goed is geïnstalleerd: juiste versie, juiste onderdelen, juiste instellingen. Hier test je nog niet of het goed werkt.</td><td>Staat de goede versie op de server? Draait de database? Staan de demo-knoppen uit? Zit er geen nepdata in? Is er een back-up? Klopt de tijd van de server?</td></tr>
+    <tr><td><b>OQ</b><br><span class="muted">Operationele kwalificatie</span></td><td>Elke functie los testen volgens een vooraf geschreven script, ook wat er gebeurt als iemand iets fout doet.</td><td>Na 3 foute wachtwoorden geblokkeerd. Scherm vergrendelt na 15 minuten. Wie een stap uitvoert, mag hem niet controleren. De audit trail kan niemand wijzigen.</td></tr>
+    <tr><td><b>PQ</b><br><span class="muted">Performance-kwalificatie</span></td><td>Het echte proces naspelen, met de echte rollen, op de echte plek.</td><td>Een complete batch van het tube-protocol: QA start, productie vult in en tekent, 2e controle, QC, QA beoordeelt en geeft vrij. Op de tablet in de inpakruimte.</td></tr>
+    <tr><td><b>Rapport</b><br><span class="muted">Validatierapport</span></td><td>Samenvatten wat er is gedaan, welke afwijkingen er waren en hoe die zijn opgelost. Daarna vrijgave en overdracht.</td><td>Daarna kan de app gebruikt worden. Elke latere wijziging gaat via change control: vooraf bepalen wat opnieuw getest moet worden.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="letop"><p><b>Het verschil tussen OQ en PQ in één zin</b>OQ test de onderdelen los ("werkt de blokkade na 3 foute wachtwoorden?"), PQ test het geheel in het echte werk ("kan het team een hele batch afwerken?").</p></div>
+
+<h2 id="aanpak">4. Zo pakt RedPharma het aan</h2>
+<ul>
+  <li><b>Zelfde aanpak als bij hun ERP-systeem.</b> RedPharma heeft eerder hun bedrijfssysteem (Blending) gevalideerd. Die aanpak houden ze zoveel mogelijk aan. Hun documenten zijn mijn voorbeeld, maar mijn versie is veel kleiner, want mijn app is veel kleiner.</li>
+  <li><b>Vaste formulieren.</b> Voor DQ, IQ en OQ gebruiken ze hun eigen kwalificatieformulieren. Mijn IQ staat dus in hun IQ-formulier, met hun opmaak en aftekenblok.</li>
+  <li><b>OQ en PQ in één document.</b> Met testscripts: eerst schrijven, dan uitvoeren en invullen, dan een korte rapportage.</li>
+  <li><b>Samen uitvoeren.</b> De IQ doe ik samen met de projectleider van RedPharma. QA reviewt. Iemand mag nooit zijn eigen werk beoordelen.</li>
+  <li><b>De server valt erbuiten.</b> Hardware, netwerk en beveiliging van de server regelt hun IT-partner. In de IQ controleren we alleen wat de eisen daarvan nodig hebben.</li>
+  <li><b>Ik tel als medewerker.</b> Normaal beoordeel je ook de leverancier van software. Omdat ik het in opdracht bouw, word ik gezien als iemand van RedPharma.</li>
+</ul>
+
+<h2 id="mijn-app">5. Toegepast op mijn app</h2>
+<h3>IQ: wat ik heb opgesteld</h3>
+<p>Het IQ-document heeft 21 controles, elk gekoppeld aan eisen (U-nummers). Daarbij twee bijlagen:</p>
+<ul>
+  <li><b>Installatiechecklist</b>: per stap wat je op de server intypt, wat je moet zien, en ruimte voor de gevonden waarde, J/N en paraaf.</li>
+  <li><b>Vaste instellingen</b>: de waarden die op de server moeten staan, zoals 15 minuten vergrendelen, 3 pogingen, en alle demo-functies uit.</li>
+</ul>
+<p>Voordat de IQ op de server kan, moeten nog een paar dingen gebeuren:</p>
+<ul class="checks">
+  <li><b>Databasekeuze.</b> Mijn app gebruikt PostgreSQL. Op de server staat SQL Server. Besluiten met IT welke kant we op gaan.</li>
+  <li><b>Installeren zonder nepdata.</b> Een aparte installatiestap die alleen het goedgekeurde protocol en de eerste beheerder aanmaakt.</li>
+  <li><b>Draaien op de server.</b> Hoe de app als dienst draait, het adres binnen het netwerk en het https-certificaat.</li>
+  <li><b>Merge-lijst.</b> Waar het bestand staat, en de app alleen leesrecht geven.</li>
+  <li><b>Rollenlijst.</b> Welke medewerker krijgt welke rol.</li>
+  <li><b>Instellingen bevestigen.</b> QA bevestigt de vaste waarden.</li>
+</ul>
+
+<h3>OQ: wat er getest gaat worden</h3>
+<p>Alle eisen over hoe de app werkt, zoals inloggen, rollen, paraferen, volgorde van stappen, correcties, audit trail, vrijgave en uitdraai. Ook de negatieve kant: wat gebeurt er als iemand iets doet wat niet mag?</p>
+<p>Mijn voordeel: de app heeft al 102 automatische testen, elk met het U-nummer in de naam. Die laten al zien dat veel regels werken. In de OQ kunnen ze als bewijs dienen. Met de hand test je dan vooral wat op het scherm en op de tablet gebeurt.</p>
+
+<h3>PQ: het echte werk</h3>
+<p>Een paar complete batches van het tube-protocol, met echte medewerkers in hun eigen rol, op de tablet in de inpakruimte. Daarbij ook terugzetten van een back-up, en kijken of de uitdraai als PDF compleet is.</p>
+
+<h2 id="testscript">6. Hoe een testscript eruitziet</h2>
+<p>Een testscript is een recept: wat doe je, wat moet je zien, wat zag je echt. Wie test, vult het in en tekent. Een voorbeeld voor de eis dat een account na 3 foute wachtwoorden wordt geblokkeerd (U008):</p>
+<div class="tablewrap">
+<table class="wide">
+  <thead><tr><th>Stap</th><th>Actie</th><th>Verwacht resultaat</th><th>Werkelijk resultaat</th><th>J/N</th><th>Paraaf, datum</th></tr></thead>
+  <tbody>
+    <tr><td class="nr">1</td><td>Meld aan met testaccount en een fout wachtwoord</td><td>Melding "wachtwoord onjuist"</td><td></td><td></td><td></td></tr>
+    <tr><td class="nr">2</td><td>Herhaal nog twee keer met een fout wachtwoord</td><td>Na de 3e keer: "account geblokkeerd"</td><td></td><td></td><td></td></tr>
+    <tr><td class="nr">3</td><td>Meld aan met het goede wachtwoord</td><td>Aanmelden lukt niet, account blijft geblokkeerd</td><td></td><td></td><td></td></tr>
+    <tr><td class="nr">4</td><td>Beheerder geeft account vrij; meld opnieuw aan</td><td>Aanmelden lukt; vrijgave staat in het logboek</td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+</div>
+<p class="muted">Klopt een resultaat niet, dan is dat een afwijking. Die wordt vastgelegd, onderzocht en opgelost volgens de afwijkingsprocedure van RedPharma, en daarna wordt opnieuw getest.</p>
+
+<h2 id="traceability">7. Van eis naar test</h2>
+<p>Elke eis moet ergens getest zijn, en dat moet je kunnen terugvinden. Dat heet een <b>traceability matrix</b>: een tabel van eis naar test en resultaat. Mijn Eisenpakket doet dit al grotendeels. Een paar voorbeelden:</p>
+<div class="tablewrap">
+<table class="wide">
+  <thead><tr><th>Eis</th><th>In gewone woorden</th><th>IQ</th><th>OQ/PQ</th></tr></thead>
+  <tbody>
+    <tr><td>U002</td><td>Batches komen uit de merge-lijst en zijn uniek</td><td>App kan de lijst lezen, alleen leesrecht</td><td>Batch starten, dubbele rij weigeren</td></tr>
+    <tr><td>U008</td><td>Blokkeren na 3 foute wachtwoorden</td><td>Instelling staat op 3</td><td>Testscript hierboven</td></tr>
+    <tr><td>U012</td><td>Audit trail niet te wijzigen</td><td>Beveiliging in de database aanwezig</td><td>Proberen te wijzigen, moet mislukken</td></tr>
+    <tr><td>U013</td><td>Datum en tijd van parafen betrouwbaar</td><td>Servertijd synchroniseert automatisch</td><td>Tijd bij paraaf klopt met de klok</td></tr>
+    <tr><td>U038</td><td>Back-up van alle data</td><td>Database zit in de back-up</td><td>Back-up terugzetten lukt</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="planning">8. Waar ik sta en wat er nog komt</h2>
+<ol class="steps">
+  <li><div class="t">DQ en eisen opgesteld <span class="who samen">RedPharma</span> <span class="ok">Klaar</span></div><p>45 eisen (URS) en de ontwerpreview.</p></li>
+  <li><div class="t">Validatieprotocol <span class="who samen">RedPharma</span> <span class="ok">Klaar (concept)</span></div><p>Het plan: wat er gevalideerd wordt, door wie, en welke documenten er komen.</p></li>
+  <li><div class="t">IQ-document opgesteld <span class="who max">Max</span> <span class="ok">30 november</span></div><p>21 controles, installatiechecklist en vaste instellingen.</p></li>
+  <li><div class="t">IQ reviewen <span class="who samen">RedPharma</span></div><p>Projectleider en QA lezen het na en vullen de ontbrekende versienummers in.</p></li>
+  <li><div class="t">Server klaarmaken en databasekeuze <span class="who it">IT</span> <span class="who max">Max</span></div><p>De open punten uit de IQ oplossen, zoals de database en het installeren zonder nepdata.</p></li>
+  <li><div class="t">IQ uitvoeren op de server <span class="who max">Max</span> <span class="who samen">RedPharma</span></div><p>De checklist afwerken, bewijs verzamelen, aftekenen.</p></li>
+  <li><div class="t">OQ/PQ-testscripts schrijven <span class="who max">Max</span></div><p>Per eis een script, met de automatische testen als extra bewijs. Laten goedkeuren vóór het testen.</p></li>
+  <li><div class="t">OQ/PQ uitvoeren en rapporteren <span class="who samen">Samen</span></div><p>Testen, afwijkingen oplossen, korte rapportage.</p></li>
+  <li><div class="t">Validatierapport, training en vrijgave <span class="who samen">RedPharma</span></div><p>Gebruikers getraind, systeem op de lijst van geautomatiseerde systemen, vrijgave door QA en overdracht.</p></li>
+</ol>
+
+<h2 id="begrippen">9. Begrippen</h2>
+<dl class="begrip">
+  <dt>Validatie (CSV)</dt><dd>Computersysteemvalidatie: gedocumenteerd bewijs dat software doet wat hij moet doen.</dd>
+  <dt>Kwalificatie</dt><dd>Eén stap binnen de validatie (DQ, IQ, OQ of PQ).</dd>
+  <dt>URS</dt><dd>De lijst met eisen van de gebruiker. Bij mij U001 t/m U045.</dd>
+  <dt>GAMP 5</dt><dd>Richtlijn voor het valideren van software in de farmacie. Deelt software in categorieën in; maatwerk is categorie 5.</dd>
+  <dt>Annex 11 en 21 CFR Part 11</dt><dd>De Europese en Amerikaanse regels voor computersystemen, elektronische records en elektronische handtekeningen.</dd>
+  <dt>Audit trail</dt><dd>Het logboek van alles wat er in de app gebeurt: wie, wat, wanneer. Mag niemand kunnen wijzigen.</dd>
+  <dt>Testscript</dt><dd>Een vooraf geschreven test met stappen, verwacht resultaat, werkelijk resultaat en handtekening.</dd>
+  <dt>Traceability matrix</dt><dd>Tabel die laat zien waar elke eis is getest.</dd>
+  <dt>Afwijking</dt><dd>Een test die niet het verwachte resultaat geeft. Wordt vastgelegd en opgelost voordat je verder gaat.</dd>
+  <dt>Change control</dt><dd>Na de vrijgave mag niets zomaar veranderen. Elke wijziging wordt vooraf beoordeeld, en zo nodig opnieuw getest.</dd>
+</dl>
+
+<p class="muted" style="margin-top:32px">Zie ook: <a href="/documentatie/redpharma-naar-de-server.html">Van Vercel naar de server van RedPharma</a> en <a href="/documentatie/redpharma-e-protocollen.html">Zo werken de e-protocollen</a>.</p>
+
+</main>
+<script>
+document.getElementById('themebtn').addEventListener('click',function(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('theme',d?'dark':'light');}catch(e){}});
+</script>
+</body>
+</html>
