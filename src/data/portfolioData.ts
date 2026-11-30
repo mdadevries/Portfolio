@@ -597,41 +597,6 @@ export const portfolioData: PortfolioData = {
     },
   ],
 
-  research: {
-    title:
-      'Hoe kan een procesmanager binnen een productie- of dienstverlenende organisatie generatieve en agentische AI verantwoord inzetten om operationele processen te optimaliseren, zonder in te boeten aan controle, transparantie en medewerkersbetrokkenheid?',
-    subtitle:
-      'Mijn onderzoek in de minor: hoe zet je AI in om processen te verbeteren, en hoe houd je daarbij de controle?',
-    field: 'Procesmanagement & Technische Bedrijfskunde',
-    status: 'Onderzoek in voorbereiding',
-    summary:
-      'Ik onderzoek hoe AI verantwoord kan helpen in productie- en handelsbedrijven uit het MKB. Ik vergelijk gewone automatisering (zoals Power Automate) met AI-agents die zelf stappen zetten. Daarbij let ik op drie dingen: kun je terugzien wat er gebeurd is, wordt alles vastgelegd en houdt een mens de controle.',
-    subQuestions: [
-      {
-        number: 'Deelvraag 1',
-        question:
-          'Welke taken en verantwoordelijkheden van een procesmanager veranderen het meest door de opkomst van generatieve en agentische AI, en welke kennis en vaardigheden zijn daarvoor nodig?',
-        purpose: 'Literatuur- en procesanalyse (LU1)',
-      },
-      {
-        number: 'Deelvraag 2',
-        question:
-          'Aan welke ethische en technische randvoorwaarden — zoals transparantie, uitlegbaarheid en menselijke controle — moet een AI-ondersteund procesmanagementsysteem voldoen om verantwoord te kunnen worden ingezet?',
-        purpose: 'Ethisch en technisch kader (LU3 & LU4)',
-      },
-      {
-        number: 'Deelvraag 3',
-        question:
-          'Wat is de meetbare impact, in tijd, kosten en kwaliteit, van een AI-gedreven proof-of-concept op een concreet bedrijfsproces, vergeleken met de huidige (handmatige of RPA-gebaseerde) werkwijze?',
-        purpose: 'Praktijkvalidatie en ROI (LU2)',
-      },
-    ],
-    expectedOutcome:
-      'Een onderzoeksrapport met een beslismodel dat procesmanagers kunnen gebruiken, en een getest prototype.',
-    publicationDate: 'Verwachte oplevering: na Sprint 6 (week 12, 2026)',
-    reportUrl: undefined, // Wordt actief zodra rapport gepubliceerd is
-  },
-
   projects: [
     {
       id: 'proj-redpharma',

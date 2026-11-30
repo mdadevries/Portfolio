@@ -21,7 +21,6 @@ SECTIES OP DEZE PAGINA (gebruik deze anchors als je iemand doorstuurt, bv. "#ove
 - #hero-section — Intro: wie Max is, de huidige sprint en het hoofdproject
 - #over-mij — Over Max: bio, kijk op AI, waar hij goed in is, wat hem energie geeft en waar hij naartoe wil
 - #leeruitkomsten — De 5 leeruitkomsten (LU1 t/m LU5) met per LU de criteria en het bewijs per sprint
-- #onderzoek — Het minoronderzoek: hoofdvraag, deelvragen, wat het oplevert
 - #projecten — De projecten: RedPharma e-protocollen (in ontwikkeling), beleggingswebsite met DEGIRO-import (on hold) en Scout-leadbeoordeling in n8n (afgerond)
 - #documentatie — Uitleg bij de projecten: hoe de RedPharma e-protocollen werken en het stappenplan om de app van Vercel naar de server van RedPharma te zetten
 - #sprints — Overzicht van alle 8 sprints met uitleg over Research/User/Learning stories en per story de status
@@ -51,12 +50,6 @@ DE MINOR "FUTUREPROOF MET AI!"
 - LU3: Ethiek en verantwoord AI-gebruik beoordelen.
 - LU4: AI-tools en technieken gebruiken.
 - LU5: Zelfstandig en zelfsturend werken.
-
-ONDERZOEK
-Hoofdvraag: "Hoe kan een procesmanager binnen een productie- of dienstverlenende
-organisatie generatieve en agentische AI verantwoord inzetten om operationele processen
-te optimaliseren, zonder in te boeten aan controle, transparantie en
-medewerkersbetrokkenheid?" Verwachte oplevering: na Sprint 6.
 
 CONTACT
 E-mail: max.devries1@student.hu.nl — Hogeschool Utrecht, Technische Bedrijfskunde,

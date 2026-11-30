@@ -6,7 +6,6 @@ import { ThemeToggle } from './ThemeToggle.tsx';
 const NAV_LINKS = [
   { label: 'Over mij', id: 'over-mij' },
   { label: 'Leeruitkomsten', id: 'leeruitkomsten' },
-  { label: 'Onderzoek', id: 'onderzoek' },
   { label: 'Projecten', id: 'projecten' },
   { label: 'Documentatie', id: 'documentatie' },
   { label: 'Sprints', id: 'sprints' },
@@ -43,7 +42,7 @@ export const Navbar: React.FC = () => {
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
         <a id="nav-logo-link" href="#" className="flex items-center gap-2.5 shrink-0">
-          <span className="w-8 h-8 rounded-lg bg-cyan-700 dark:bg-cyan-500 text-white dark:text-slate-950 text-xs font-bold flex items-center justify-center">
+          <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-600 text-white text-xs font-bold flex items-center justify-center shadow-md shadow-cyan-500/25">
             {portfolioData.student.initials}
           </span>
           <span className="text-sm font-bold text-[rgb(var(--text-primary))]">{portfolioData.student.fullName}</span>
@@ -56,10 +55,10 @@ export const Navbar: React.FC = () => {
               id={`nav-link-${link.id}`}
               href={`#${link.id}`}
               aria-current={active === link.id ? 'true' : undefined}
-              className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+              className={`px-3 py-1.5 rounded-xl text-sm font-medium transition-colors ${
                 active === link.id
-                  ? 'text-cyan-700 dark:text-cyan-300'
-                  : 'text-[rgb(var(--text-tertiary))] hover:text-[rgb(var(--text-primary))]'
+                  ? 'bg-cyan-500/10 text-cyan-700 dark:text-cyan-300'
+                  : 'text-[rgb(var(--text-tertiary))] hover:text-[rgb(var(--text-primary))] hover:bg-[rgb(var(--surface-hover))]'
               }`}
             >
               {link.label}

@@ -3,7 +3,6 @@ import { Navbar } from './components/Navbar.tsx';
 import { HeroSection } from './components/HeroSection.tsx';
 import { AboutSection } from './components/AboutSection.tsx';
 import { LearningOutcomesSection } from './components/LearningOutcomesSection.tsx';
-import { ResearchSection } from './components/ResearchSection.tsx';
 import { ProjectsSection } from './components/ProjectsSection.tsx';
 import { DocumentatieSection } from './components/DocumentatieSection.tsx';
 import { SprintsSection } from './components/SprintsSection.tsx';
@@ -34,9 +33,6 @@ export default function App() {
 
         {/* 4. Leeruitkomsten (#leeruitkomsten) */}
         <LearningOutcomesSection />
-
-        {/* 5. Onderzoek (#onderzoek) */}
-        <ResearchSection />
 
         {/* 6. Projecten (#projecten) */}
         <ProjectsSection />

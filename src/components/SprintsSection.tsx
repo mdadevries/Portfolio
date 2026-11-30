@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronDown, ExternalLink, Lock } from 'lucide-react';
+import { ChevronDown, ExternalLink, Lock, CalendarRange, Search, Code2, BookOpen, CheckCircle2 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData.ts';
 import { SprintData, SprintStory, StoryStatus } from '../types.ts';
-import { Section, SectionHeader, Card, LuTag, StatusBadge } from './ui.tsx';
+import { Section, SectionHeader, Card, LuTag, StatusBadge, IconBadge, IconColor, TextLink } from './ui.tsx';
 
 const STORY_STATUS_OPTIONS: StoryStatus[] = ['Nog te doen', 'In uitvoering', 'Afgerond'];
 
@@ -17,23 +18,29 @@ const WACHTWOORD_KEY = 'statusWachtwoord';
 
 type GroupKey = 'research' | 'user' | 'learning';
 
-const GROUPS: { key: GroupKey; field: 'researchStories' | 'userStories' | 'learningStories'; title: string; uitleg: string }[] = [
+const GROUPS: { key: GroupKey; field: 'researchStories' | 'userStories' | 'learningStories'; title: string; uitleg: string; icon: LucideIcon; color: IconColor }[] = [
   {
     key: 'research',
     field: 'researchStories',
     title: 'Research stories',
+    icon: Search,
+    color: 'indigo',
     uitleg: 'Iets uitzoeken, zodat ik een onderbouwde keuze kan maken.',
   },
   {
     key: 'user',
     field: 'userStories',
     title: 'User stories',
+    icon: Code2,
+    color: 'cyan',
     uitleg: 'Iets bouwen dat een gebruiker echt helpt.',
   },
   {
     key: 'learning',
     field: 'learningStories',
     title: 'Learning stories',
+    icon: BookOpen,
+    color: 'amber',
     uitleg: 'Iets leren en laten zien dat ik het kan toepassen.',
   },
 ];
@@ -53,7 +60,7 @@ const StoryCard: React.FC<{
   const hasCriteria = Boolean(story.acceptanceCriteria?.length || story.qualityCriteria?.length);
 
   return (
-    <Card className="p-5 flex flex-col">
+    <Card className="p-5 sm:p-6 flex flex-col" hover>
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-wrap gap-1">
           {(story.linkedLUs || []).map((lu) => (
@@ -126,21 +133,11 @@ const StoryCard: React.FC<{
       <div className="mt-auto pt-4">
         {story.evidenceLinks?.length ? (
           <div className="flex flex-wrap gap-x-4 gap-y-1.5 pt-3 border-t border-[rgb(var(--border))]">
-            {story.evidenceLinks.map((link) => {
-              const external = /^https?:\/\//.test(link.url) || /\.(pdf|pptx|docx|png|webp)$/.test(link.url);
-              return (
-                <a
-                  key={link.url + link.label}
-                  href={link.url}
-                  target={external ? '_blank' : undefined}
-                  rel={external ? 'noopener noreferrer' : undefined}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-700 dark:text-cyan-400 hover:underline underline-offset-4"
-                >
-                  {link.label}
-                  {external && <ExternalLink className="w-3 h-3" />}
-                </a>
-              );
-            })}
+            {story.evidenceLinks.map((link) => (
+              <TextLink key={link.url + link.label} href={link.url} icon={ExternalLink} small>
+                {link.label}
+              </TextLink>
+            ))}
           </div>
         ) : (
           <p className="pt-3 border-t border-[rgb(var(--border))] text-xs text-[rgb(var(--text-muted))]">
@@ -266,9 +263,10 @@ export const SprintsSection: React.FC = () => {
   const sprintLigtVast = isAfgerond(selected);
 
   return (
-    <Section id="sprints">
+    <Section id="sprints" muted>
       <SectionHeader
         label="Sprints"
+        icon={CalendarRange}
         title="Sprint-overzicht"
         intro="De minor duurt 16 weken, verdeeld over 8 sprints van 2 weken. Per sprint plan ik stories met acceptatie- en kwaliteitscriteria."
       />
@@ -276,10 +274,13 @@ export const SprintsSection: React.FC = () => {
       {/* Uitleg van de drie soorten stories */}
       <dl className="grid gap-4 sm:grid-cols-3 mb-10">
         {GROUPS.map((g) => (
-          <div key={g.key} className="border-l-2 border-cyan-600/40 dark:border-cyan-400/40 pl-4">
-            <dt className="text-sm font-semibold text-[rgb(var(--text-primary))]">{g.title}</dt>
-            <dd className="mt-0.5 text-sm text-[rgb(var(--text-tertiary))]">{g.uitleg}</dd>
-          </div>
+          <Card key={g.key} className="p-4 flex items-start gap-3">
+            <IconBadge icon={g.icon} color={g.color} size="sm" />
+            <div>
+              <dt className="text-sm font-semibold text-[rgb(var(--text-primary))]">{g.title}</dt>
+              <dd className="mt-0.5 text-sm text-[rgb(var(--text-tertiary))]">{g.uitleg}</dd>
+            </div>
+          </Card>
         ))}
       </dl>
 
@@ -295,17 +296,20 @@ export const SprintsSection: React.FC = () => {
               aria-selected={active}
               id={`sprint-timeline-btn-${s.sprintNumber}`}
               onClick={() => setSelected(idx)}
-              className={`shrink-0 min-w-[92px] rounded-xl border px-3 py-2.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-cyan-500 ${
+              className={`shrink-0 min-w-[104px] rounded-2xl border px-3.5 py-2.5 text-left transition-all focus-visible:outline-2 focus-visible:outline-cyan-500 ${
                 active
-                  ? 'border-cyan-600 bg-[rgb(var(--surface))] ring-1 ring-cyan-600 dark:border-cyan-400 dark:ring-cyan-400'
-                  : 'border-[rgb(var(--border))] bg-[rgb(var(--surface))] hover:border-[rgb(var(--border-hover))]'
+                  ? 'border-transparent bg-gradient-to-br from-cyan-500 to-indigo-600 shadow-lg shadow-cyan-500/25'
+                  : 'border-[rgb(var(--border))] bg-[rgb(var(--surface))] hover:border-cyan-500/40'
               } ${state === 'Gepland' && !active ? 'opacity-70' : ''}`}
             >
-              <span className="block text-sm font-bold text-[rgb(var(--text-primary))]">Sprint {s.sprintNumber}</span>
-              <span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[rgb(var(--text-muted))]">
+              <span className={`flex items-center gap-1.5 text-sm font-bold ${active ? 'text-white' : 'text-[rgb(var(--text-primary))]'}`}>
+                Sprint {s.sprintNumber}
+                {state === 'Afgerond' && <CheckCircle2 className={`w-3.5 h-3.5 ${active ? 'text-white' : 'text-emerald-500'}`} />}
+              </span>
+              <span className={`mt-0.5 flex items-center gap-1.5 text-[11px] ${active ? 'text-white/85' : 'text-[rgb(var(--text-muted))]'}`}>
                 <span
                   className={`w-1.5 h-1.5 rounded-full ${
-                    state === 'Afgerond' ? 'bg-emerald-500' : state === 'Gepland' ? 'bg-[rgb(var(--text-faint))]' : 'bg-cyan-500'
+                    active ? 'bg-white' : state === 'Afgerond' ? 'bg-emerald-500' : state === 'Gepland' ? 'bg-[rgb(var(--text-faint))]' : 'bg-cyan-500'
                   }`}
                 />
                 {state}
@@ -340,7 +344,8 @@ export const SprintsSection: React.FC = () => {
               if (stories.length === 0) return null;
               return (
                 <div key={g.key}>
-                  <h4 className="mb-3 text-sm font-semibold text-[rgb(var(--text-secondary))]">
+                  <h4 className="mb-4 flex items-center gap-2.5 text-sm font-semibold text-[rgb(var(--text-secondary))]">
+                    <IconBadge icon={g.icon} color={g.color} size="sm" />
                     {g.title} <span className="font-normal text-[rgb(var(--text-muted))]">({stories.length})</span>
                   </h4>
                   <div className="grid gap-4 md:grid-cols-2">
@@ -389,7 +394,7 @@ export const SprintsSection: React.FC = () => {
             <button
               type="submit"
               disabled={bezig || !invoer}
-              className="rounded-lg bg-cyan-700 px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50 dark:bg-cyan-500 dark:text-slate-950"
+              className="rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 px-4 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
             >
               {bezig ? 'Bezig…' : 'Inloggen'}
             </button>

@@ -50,24 +50,6 @@ export interface LearningOutcome {
   evidence: EvidenceItem[];
 }
 
-export interface ResearchPlan {
-  title: string;
-  subtitle: string;
-  field: string;
-  status: string;
-  summary: string;
-  subQuestions: {
-    number: string;
-    question: string;
-    purpose: string;
-  }[];
-  expectedOutcome: string;
-  publicationDate: string;
-  reportUrl?: string;
-  diagramImage?: string;
-  diagramImageAlt?: string;
-}
-
 export interface ProjectItem {
   id: string;
   title: string;
@@ -184,7 +166,6 @@ export interface PortfolioData {
   };
   about: AboutData;
   learningOutcomes: LearningOutcome[];
-  research: ResearchPlan;
   projects: ProjectItem[];
   sprints: SprintData[];
   contact: ContactData;
