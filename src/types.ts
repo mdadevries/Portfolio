@@ -71,13 +71,17 @@ export interface ResearchPlan {
 export interface ProjectItem {
   id: string;
   title: string;
-  status: 'In ontwikkeling' | 'Gepland' | 'Afgerond';
+  status: 'In ontwikkeling' | 'Gepland' | 'Afgerond' | 'On hold';
   sprint: string;
   description: string;
   learningOutcomes: string[];
   techStack: string[];
   demoUrl?: string;
   githubUrl?: string;
+  /** Link naar uitleg of documentatie over het project (bijvoorbeeld '#documentatie'). */
+  docsUrl?: string;
+  /** Korte opmerking onder het project, bijvoorbeeld waarom er geen openbare link is. */
+  note?: string;
   image?: string;
   imageAlt?: string;
 }

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Van Vercel naar de server van RedPharma · Documentatie · Max de Vries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>
+(function(){try{var s=localStorage.getItem('theme');var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d);}catch(e){}})();
+</script>
+<style>
+/* Documentpagina binnen het portfolio van Max: zelfde letters, kleuren en licht/donker-schakelaar als de site. */
+:root{
+  --bg:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --head:#f8fafc; --accent:#0e7490;
+  --it:#e0ecfb; --max:#ddf3f4; --samen:#ebe7fb;
+  --ok:#047857; --warn:#b45309;
+  --font-body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-display:"Space Grotesk","Plus Jakarta Sans",system-ui,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+html.dark{
+  --bg:#0A1A33; --ink:#e2e8f0; --muted:#94a3b8; --line:#1E3A68; --head:#0F2447; --accent:#22d3ee;
+  --it:#163563; --max:#0f3b4a; --samen:#2b2c5e;
+  --ok:#6ee7b7; --warn:#fcd34d;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6}
+a{color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{max-width:880px;margin:0 auto;padding:36px 20px 72px}
+h1,h2,h3{text-wrap:balance;line-height:1.2;font-family:var(--font-display);letter-spacing:-.02em}
+h1{font-size:clamp(28px,4.4vw,40px);margin:0 0 8px}
+.meta{color:var(--muted);font-size:14px;margin:0 0 20px}
+h2{font-size:24px;margin:56px 0 12px;padding-top:14px;border-top:2px solid var(--accent)}
+h3{font-size:17px;margin:28px 0 6px}
+p{margin:0 0 10px;max-width:70ch}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:3px 0}
+code,.mono{font-family:var(--font-mono);font-size:.88em}
+.muted{color:var(--muted)}
+.toc{border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:24px 0 0;background:var(--head)}
+.toc b{display:block;margin-bottom:4px}
+.toc ol{margin:0;columns:2;column-gap:32px}
+@media (max-width:560px){.toc ol{columns:1}}
+.tablewrap{overflow-x:auto;margin:8px 0 16px;border:1px solid var(--line);border-radius:12px}
+.tablewrap table{border-style:hidden}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--head);font-weight:600}
+table.wide{min-width:640px}
+td.nr{width:40px;text-align:center;font-weight:600}
+.letop{border-left:3px solid var(--accent);padding:4px 0 4px 14px;margin:14px 0 18px}
+.letop p{margin:0}
+.letop b{display:block}
+
+/* Kort antwoord */
+.kort{display:grid;gap:12px;margin:24px 0 0}
+@media (min-width:700px){.kort{grid-template-columns:repeat(3,1fr)}}
+.kort div{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kort b{display:block;font-size:14px;margin-bottom:4px}
+.kort p{font-size:14px;margin:0;color:var(--muted)}
+
+/* Rollen */
+.who{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap;border:1px solid var(--line)}
+.who.it{background:var(--it)} .who.max{background:var(--max)} .who.samen{background:var(--samen)}
+
+/* Stappenplan */
+.fase{margin:26px 0 6px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:stap}
+.steps>li{position:relative;margin:0;padding:0 0 18px 52px;counter-increment:stap}
+.steps>li::before{content:counter(stap);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;border:2px solid var(--accent);display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--bg)}
+.steps>li::after{content:"";position:absolute;left:16px;top:36px;bottom:2px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps .t{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-weight:600;padding-top:5px}
+.steps p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.steps.v{counter-reset:stap 4}
+.steps.w{counter-reset:stap 11}
+
+/* Opties */
+.opties{display:grid;gap:12px;margin:10px 0 14px}
+@media (min-width:700px){.opties.twee{grid-template-columns:1fr 1fr}}
+.optie{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.optie.best{border:2px solid var(--accent)}
+.optie b{display:block;margin-bottom:4px}
+.optie p{margin:0;font-size:15px;color:var(--muted)}
+.optie .lbl{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px}
+
+.checks{list-style:none;padding:0}
+.checks li{position:relative;padding-left:30px;margin:8px 0}
+.checks li::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border:2px solid var(--muted);border-radius:5px}
+.vragen{list-style:none;padding:0;counter-reset:v}
+.vragen li{counter-increment:v;position:relative;padding-left:32px;margin:10px 0}
+.vragen li::before{content:counter(v);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:6px;background:var(--head);border:1px solid var(--line);font-size:13px;font-weight:700;display:grid;place-items:center}
+.vragen .muted{font-size:14px}
+
+.diagram{margin:14px 0 8px;overflow-x:auto}
+.diagram svg{display:block;width:100%;min-width:600px;height:auto}
+.d .box{fill:var(--bg);stroke:var(--ink);stroke-width:1.3}
+.d .srv{fill:var(--head);stroke:var(--accent);stroke-width:2;stroke-dasharray:7 5}
+.d .t{font-family:var(--font-body);font-size:15px;font-weight:600;fill:var(--ink)}
+.d .s{font-family:var(--font-body);font-size:13px;fill:var(--muted)}
+.d .lab{font-family:var(--font-body);font-size:13px;font-weight:700;fill:var(--accent)}
+.d .ln{fill:none;stroke:var(--ink);stroke-width:1.4}
+.d .dash{stroke-dasharray:5 4;stroke:var(--muted)}
+
+.prio td:first-child{width:26%}
+.ok{color:var(--ok);font-weight:600}
+.warn{color:var(--warn);font-weight:600}
+
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:600;color:var(--ink);padding:6px 12px 6px 8px;border-radius:12px;border:1px solid var(--line)}
+.back:hover{border-color:var(--accent)}
+.crumb{font-size:13px;color:var(--muted);display:none}
+@media (min-width:640px){.crumb{display:block}}
+.themebtn{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:12px;border:1px solid var(--line);background:var(--head);color:var(--ink);cursor:pointer}
+.themebtn svg{width:18px;height:18px}
+.themebtn .sun{display:none} html.dark .themebtn .sun{display:block} html.dark .themebtn .moon{display:none}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--head);color:var(--muted);margin-bottom:14px}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+@media print{.topbar{display:none}h2{break-after:avoid}table,.diagram,.steps>li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L9,5 L0,9 z" style="fill:var(--ink)"/></marker>
+    <marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M10,1 L1,5 L10,9 z" style="fill:var(--ink)"/></marker>
+    <marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L9,5 L0,9 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+<header class="topbar">
+  <div class="in">
+    <a class="back" href="/#documentatie"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Terug naar portfolio</a>
+    <span class="crumb">Documentatie / RedPharma</span>
+    <button class="themebtn" type="button" id="themebtn" aria-label="Wissel tussen licht en donker">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+<span class="kicker"><i></i>Documentatie · RedPharma e-protocollen</span>
+
+<h1>Van Vercel naar de server van RedPharma</h1>
+<p class="meta">Stappenplan voor de overstap · stand 30 november 2026 · op basis van de README van de app en een eerste controle van de code (geen volledige controle)</p>
+
+<p>Het prototype van de e-protocollen staat nu online via Vercel, met een database op internet en alleen nepdata. Om echt gebruikt te worden, moet de app op de eigen Windows-server van RedPharma komen. Op deze pagina staat wat er dan verandert, welke keuzes er nog gemaakt moeten worden, wie wat doet en wat er voor de veiligheid nog moet gebeuren.</p>
+
+<div class="kort">
+  <div><b>Wat het wordt</b><p>Een gewoon programma op de server van RedPharma, met een database ernaast. De tablets openen het in de browser. Op de tablets hoeft niets geïnstalleerd te worden.</p></div>
+  <div><b>Waar de data blijft</b><p>Alle gegevens blijven op de server van RedPharma, onder beheer van hun eigen IT. Niet op internet en niet bij mij.</p></div>
+  <div><b>Hoe ver het is</b><p>De basis is veilig opgezet. Er moeten nog vier dingen gebeuren voordat de app echt in gebruik kan. Die staan bovenaan in deel 7.</p></div>
+</div>
+
+<nav class="toc" aria-label="Inhoud">
+  <b>Inhoud</b>
+  <ol>
+    <li><a href="#nu-en-straks">Wat verandert er?</a></li>
+    <li><a href="#opzet">Hoe het straks in elkaar zit</a></li>
+    <li><a href="#keuzes">De keuzes die nog open staan</a></li>
+    <li><a href="#stappen">Stappenplan: wie doet wat</a></li>
+    <li><a href="#vragen">Vragen voor IT</a></li>
+    <li><a href="#veilig">Veiligheid: wat al goed is</a></li>
+    <li><a href="#nog-doen">Veiligheid: wat nog moet</a></li>
+    <li><a href="#checklist">Checklist voor IT</a></li>
+  </ol>
+</nav>
+
+<h2 id="nu-en-straks">1. Wat verandert er?</h2>
+<p>De code, de schermen en de regels van de app blijven hetzelfde. Wat verandert, is waar de app draait, wie erbij kan en een aantal instellingen.</p>
+<div class="tablewrap">
+<table class="wide">
+  <thead><tr><th>Onderwerp</th><th>Nu: prototype op Vercel</th><th>Straks: server van RedPharma</th></tr></thead>
+  <tbody>
+    <tr><td>Waar de app draait</td><td>Vercel, op internet</td><td>De Windows-server van RedPharma, als Windows-service, zodat hij na een herstart vanzelf weer opstart</td></tr>
+    <tr><td>Database</td><td>Een database op internet (Neon)</td><td>Postgres op de server of bij RedPharma (zie keuze A en B)</td></tr>
+    <tr><td>Gegevens</td><td>Alleen nepdata</td><td>Echte batchrecords van RedPharma</td></tr>
+    <tr><td>Wie erbij kan</td><td>Iedereen met de link, na inloggen</td><td>Alleen vanaf het bedrijfsnetwerk of de VPN</td></tr>
+    <tr><td>Adres</td><td>Een vercel.app-adres</td><td>Een eigen beveiligd adres (<code>https</code>) binnen het netwerk</td></tr>
+    <tr><td>Merge-lijst</td><td>Een demolijst met nepdata</td><td>Het echte Excel-bestand op de server, alleen met leesrecht</td></tr>
+    <tr><td>Demo-knoppen</td><td>Aan</td><td>Uit: <code>DEMO_LIJST</code>, <code>DEMO_RESET</code> en <code>DEMO_PRESENTATIE</code> op <code>uit</code></td></tr>
+    <tr><td>Accounts</td><td>Demo-accounts met een bekend wachtwoord</td><td>Echte accounts. De eerste beheerder kiest zelf een wachtwoord</td></tr>
+    <tr><td>Instellingen en wachtwoorden</td><td>In Vercel</td><td>In het bestand <code>.env</code> op de server, ingevuld door IT</td></tr>
+    <tr><td>Nieuwe versie online zetten</td><td>Gaat vanzelf na een wijziging op GitHub</td><td>Met de hand, samen met IT. Hoe precies, moet nog worden afgesproken</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="opzet">2. Hoe het straks in elkaar zit</h2>
+<div class="diagram"><svg class="d" viewBox="0 0 760 300" role="img" aria-label="Opzet: de tablet praat via https met de app op de server; de app gebruikt de database en leest de merge-lijst" xmlns="http://www.w3.org/2000/svg">
+  <title>Opzet op de server van RedPharma</title>
+  <rect class="srv" x="250" y="14" width="496" height="272" rx="18"/>
+  <text class="lab" x="272" y="42">Server van RedPharma (Windows)</text>
+
+  <rect class="box" x="14" y="112" width="160" height="72" rx="10"/>
+  <text class="t" x="94" y="142" text-anchor="middle">Tablet</text>
+  <text class="s" x="94" y="163" text-anchor="middle">app in de browser</text>
+
+  <rect class="box" x="290" y="112" width="170" height="72" rx="10"/>
+  <text class="t" x="375" y="142" text-anchor="middle">App</text>
+  <text class="s" x="375" y="163" text-anchor="middle">Node.js, Windows-service</text>
+
+  <rect class="box" x="550" y="66" width="170" height="72" rx="10"/>
+  <text class="t" x="635" y="96" text-anchor="middle">Database</text>
+  <text class="s" x="635" y="117" text-anchor="middle">Postgres</text>
+
+  <rect class="box" x="550" y="190" width="170" height="72" rx="10"/>
+  <text class="t" x="635" y="220" text-anchor="middle">Merge-lijst</text>
+  <text class="s" x="635" y="241" text-anchor="middle">Excel-bestand</text>
+
+  <line class="ln" x1="176" y1="148" x2="288" y2="148" marker-end="url(#ah)" marker-start="url(#ahs)"/>
+  <text class="s" x="213" y="138" text-anchor="middle">https</text>
+
+  <polyline class="ln" points="462,136 505,136 505,102 548,102" marker-end="url(#ah)" marker-start="url(#ahs)"/>
+  <text class="s" x="498" y="100" text-anchor="end">opslaan en lezen</text>
+
+  <polyline class="ln dash" points="548,226 505,226 505,162 462,162" marker-end="url(#ahm)"/>
+  <text class="s" x="498" y="210" text-anchor="end">alleen lezen</text>
+</svg></div>
+<p>De tablet praat alleen met de app, via een beveiligd adres. De app slaat alles op in de database en leest de merge-lijst, maar schrijft er nooit in. Alles binnen de gestippelde rand staat op de server van RedPharma en is alleen bereikbaar vanaf hun netwerk of de VPN.</p>
+
+<h2 id="keuzes">3. De keuzes die nog open staan</h2>
+
+<h3>Keuze 1: welke database?</h3>
+<p>Gebruik niet je eigen database. De batchrecords zijn bedrijfsinformatie en, met de handtekeningen erin, ook bewijs bij audits. Die horen op de server van RedPharma, onder beheer van hun eigen IT. De database op internet die het prototype nu gebruikt, mag alleen nepdata bevatten.</p>
+<div class="opties">
+  <div class="optie best"><span class="lbl">Beste keuze</span><b>A. Een Postgres die RedPharma al heeft</b><p>IT maakt een nieuwe database en gebruiker aan op hun bestaande Postgres. Zij kennen die al en maken er al back-ups van.</p></div>
+  <div class="optie"><span class="lbl">Als A niet kan</span><b>B. Een nieuwe Postgres op dezelfde Windows-server</b><p>IT installeert Postgres naast de app. Prima, maar iets meer werk voor hun IT.</p></div>
+  <div class="optie"><span class="lbl">Alleen als niets anders kan</span><b>C. SQL Server, als ze dat hebben</b><p>Daarvoor moet de app omgebouwd worden. Dat is veel werk en daarna moet alles opnieuw getest worden.</p></div>
+</div>
+<div class="letop"><p><b>Eerst navragen</b>Ik dacht dat RedPharma SQL Server gebruikt, omdat ze met Microsoft 365 werken. Microsoft 365 zegt daar alleen niets over. Vraag het dus eerst na bij IT (vraag 1 hieronder). Deze keuze komt ook in mijn keuzelogboek.</p></div>
+
+<h3>Keuze 2: hoe komt de code op de server?</h3>
+<div class="opties twee">
+  <div class="optie best"><span class="lbl">Als het kan</span><b>De server haalt de code zelf op</b><p>De server downloadt de code van GitHub en de onderdelen van npmjs.com. Een nieuwe versie zetten is dan makkelijk. Dit kan alleen als de server bij <code>github.com</code> en <code>npmjs.com</code> kan.</p></div>
+  <div class="optie"><span class="lbl">Anders</span><b>Een kant-en-klare map overzetten</b><p>De app wordt op een andere computer klaargemaakt. Daarna zet ik de map via het externe bureaublad op de server. Dit werkt ook als de server niet bij internet kan.</p></div>
+</div>
+
+<h3>Keuze 3: wat gebeurt er met het prototype op Vercel?</h3>
+<p>Het prototype kan blijven staan als demo voor school en presentaties, zolang er alleen nepdata in staat. Echte gegevens van RedPharma komen daar nooit in. Is de demo niet meer nodig, dan kan het prototype uit.</p>
+
+<h2 id="stappen">4. Stappenplan: wie doet wat</h2>
+<p>Ik hoef niet alles zelf te doen. Een goede verdeling is ook veiliger: zo komen de wachtwoorden van de database nooit bij mij terecht.</p>
+<p style="display:flex;flex-wrap:wrap;gap:8px"><span class="who it">RedPharma IT</span><span class="who max">Max</span><span class="who samen">Samen</span></p>
+
+<p class="fase">Voorbereiden</p>
+<ol class="steps">
+  <li><div class="t">Vragen aan IT stellen <span class="who max">Max</span></div><p>Met de lijst in deel 5. De antwoorden bepalen keuze 1 en keuze 2.</p></li>
+  <li><div class="t">Startopdracht bouwen zonder demo-accounts <span class="who max">Max beslist, Claude bouwt</span></div><p>Een aparte opdracht voor de eerste start, waarbij de eerste beheerder zelf een wachtwoord kiest. Zonder nepdata en zonder het bekende demowachtwoord.</p></li>
+  <li><div class="t">Twee onderdelen met bekende zwakke plekken bijwerken <span class="who max">Max geeft akkoord, Claude werkt bij</span></div><p>Next.js en PostCSS bijwerken naar een nieuwere versie. Daarna alle automatische testen opnieuw draaien.</p></li>
+  <li><div class="t">Keuzes vastleggen <span class="who max">Max</span></div><p>Database en manier van overzetten kiezen en met de reden in het keuzelogboek zetten.</p></li>
+</ol>
+
+<p class="fase">Installeren op de server</p>
+<ol class="steps v">
+  <li><div class="t">Node.js en de database installeren <span class="who it">RedPharma IT</span></div><p>Op de Windows-server, of de bestaande Postgres gebruiken (keuze A).</p></li>
+  <li><div class="t">Database en database-gebruiker aanmaken <span class="who it">RedPharma IT</span></div><p>Met een eigen, sterk wachtwoord. De app krijgt een gebruiker die minder mag dan de beheerder van de database.</p></li>
+  <li><div class="t">Beveiligd adres regelen en alleen intern bereikbaar maken <span class="who it">RedPharma IT</span></div><p>Een <code>https</code>-adres met een geldig certificaat. De app is niet bereikbaar vanaf internet, alleen vanaf het bedrijfsnetwerk of de VPN.</p></li>
+  <li><div class="t">De code van de app op de server zetten <span class="who samen">Max, met IT erbij</span></div><p>Op de manier van keuze 2. Zonder nepdata en zonder demo-accounts.</p></li>
+  <li><div class="t">Het instellingenbestand <code>.env</code> invullen <span class="who it">IT, Max kijkt mee</span></div><p>Het databasewachtwoord typt IT zelf in. De drie demo-instellingen gaan op <code>uit</code>.</p></li>
+  <li><div class="t">De app starten als Windows-service <span class="who it">RedPharma IT</span></div><p>Zodat de app na een herstart van de server vanzelf weer opstart.</p></li>
+  <li><div class="t">De merge-lijst koppelen met alleen leesrecht <span class="who it">RedPharma IT</span></div><p>De app krijgt alleen leesrecht op dat ene Excel-bestand.</p></li>
+</ol>
+
+<p class="fase">Testen en in gebruik nemen</p>
+<ol class="steps w">
+  <li><div class="t">Testlijst uit de installatiehandleiding doorlopen <span class="who samen">Max en IT samen</span></div><p>Inloggen, een batch starten, tekenen, vrijgeven en de PDF maken. En controleren dat de demo-knoppen echt weg zijn.</p></li>
+  <li><div class="t">Back-up maken en terugzetten oefenen <span class="who it">RedPharma IT</span></div><p>Alles staat in de database. Pas als terugzetten één keer gelukt is, weet je dat de back-up werkt.</p></li>
+  <li><div class="t">Beveiligingstest laten doen, of besluiten dat het niet nodig is <span class="who it">RedPharma</span></div><p>Door hun IT of een externe partij.</p></li>
+  <li><div class="t">Accounts aanmaken en starten met de gebruikerstest <span class="who samen">Samen</span></div><p>Beheer maakt de accounts voor de medewerkers aan. Daarna de gebruikerstest met 3 tot 5 productiemedewerkers.</p></li>
+</ol>
+
+<h2 id="vragen">5. Vragen voor IT</h2>
+<p>Deze vragen stel ik vóór de installatie. Bij een aantal hoort een bespreekpunt (BP) uit de bespreeklijst.</p>
+<ol class="vragen">
+  <li>Hebben jullie al een Postgres-database? Zo niet: kan Postgres op deze Windows-server, of werken jullie alleen met SQL Server?<br><span class="muted">Bepaalt keuze 1.</span></li>
+  <li>Kan de server bij <code>github.com</code> en <code>npmjs.com</code>?<br><span class="muted">Bepaalt keuze 2.</span></li>
+  <li>Kunnen jullie een beveiligd adres (<code>https</code>) met een geldig certificaat regelen, alleen bereikbaar binnen het netwerk en via de VPN?</li>
+  <li>Waar staat de merge-lijst, en kan de app daar alleen leesrecht op krijgen?<br><span class="muted">BP 26.</span></li>
+  <li>Wie maakt de back-ups van de database, en kunnen we één keer samen oefenen met terugzetten?</li>
+  <li>Hoe zetten we later een nieuwe versie van de app op de server, en wie doet dat?</li>
+  <li>Welke browser gebruiken de tablets?<br><span class="muted">BP 21, nodig voor de PDF-uitdraai.</span></li>
+</ol>
+
+<h2 id="veilig">6. Veiligheid: wat al goed is</h2>
+<p class="muted">Nagekeken in de README en in de delen van de code die geopend zijn. Een volledige controle van alle code is het niet.</p>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Onderwerp</th><th>Wat de app doet</th></tr></thead>
+  <tbody>
+    <tr><td>Wachtwoorden en codes</td><td>Staan nooit leesbaar in de database, alleen in versleutelde vorm. Ook IT kan ze niet teruglezen.</td></tr>
+    <tr><td>Inloggen bij Beheer</td><td>Met een willekeurige sleutel in de browser. In de database staat alleen een afgeleide versie ervan. Na 15 minuten niets doen moet je opnieuw inloggen.</td></tr>
+    <tr><td>Foute pogingen</td><td>Drie foute wachtwoorden blokkeren het account. Drie foute codes stoppen de sessie.</td></tr>
+    <tr><td>Wie mag wat</td><td>Elke stap hoort bij een rol: productie, tweede controle, QC, QA of beheer. Wie een stap uitvoerde, mag hem niet zelf controleren.</td></tr>
+    <tr><td>Handtekeningen en logboek</td><td>De database zelf weigert wijzigen of verwijderen. Een correctie kan alleen met een reden en de oude waarde blijft zichtbaar.</td></tr>
+    <tr><td>Foto's</td><td>Krijgen bij het opslaan een controlegetal (SHA-256), zodat een wijziging opvalt. Ze kunnen niet worden aangepast.</td></tr>
+    <tr><td>Merge-lijst</td><td>De app leest alleen. Hij schrijft er nooit in en verwijdert niets.</td></tr>
+    <tr><td>Demo-knoppen</td><td>Met drie instellingen op <code>uit</code> zijn de knoppen om te wissen en te demonstreren weg, en weigert de server ze ook.</td></tr>
+    <tr><td>Inlogcookie</td><td>Het inlogcookie van Beheer werkt alleen op een beveiligd (<code>https</code>) adres.</td></tr>
+    <tr><td>Weinig prijsgeven</td><td>De app laat niet zien met welke software hij draait (<code>X-Powered-By</code> staat uit).</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="nog-doen">7. Veiligheid: wat nog moet</h2>
+<p>De eerlijke lijst van wat nog niet goed of nog niet gecontroleerd is. Bovenaan staat wat het eerst moet. Punt 1 tot en met 4 moeten klaar zijn voordat de app in gebruik gaat.</p>
+<div class="tablewrap">
+<table class="wide prio">
+  <thead><tr><th>Wat</th><th>Waarom het ertoe doet</th><th>Wie</th></tr></thead>
+  <tbody>
+    <tr><td><b>1. Eerste start zonder demo-accounts</b></td><td>Nu komt de eerste beheerder alleen in de database via de nepdata, met een bekend demowachtwoord. Op een echte server zou iedereen die dat wachtwoord kent kunnen inloggen. Er moet een aparte startopdracht komen waarbij de eerste beheerder zelf een wachtwoord kiest.</td><td><span class="who max">Max beslist, Claude bouwt</span></td></tr>
+    <tr><td><b>2. Twee onderdelen bijwerken</b></td><td>Een controle van de gebruikte onderdelen (<code>npm audit</code>) vond bekende zwakke plekken in Next.js (drie van gemiddeld belang) en PostCSS (hoog). Ze gaan over afbeeldingen, een speciale variant van de server en het doorsturen van antwoorden. Waarschijnlijk gebruikt de app die delen niet, maar dat is niet nagelopen. Bijwerken is het veiligst. Daarna moeten alle testen opnieuw draaien.</td><td><span class="who max">Claude, na akkoord van Max</span></td></tr>
+    <tr><td><b>3. Beveiligd adres en intern netwerk</b></td><td>Zonder <code>https</code> kan iemand op het netwerk meekijken en werkt inloggen bij Beheer niet. De app mag niet vanaf internet bereikbaar zijn, alleen vanaf het bedrijfsnetwerk of de VPN.</td><td><span class="who it">RedPharma IT</span></td></tr>
+    <tr><td><b>4. Rechten op de database</b></td><td>De database weigert wijzigingen in het logboek. Maar wie volledige beheerrechten op de database heeft, kan die beveiliging zelf uitzetten. Houd die groep klein. De app moet draaien met een gebruiker die minder mag dan de beheerder. Dat is nog niet uitgeprobeerd.</td><td><span class="who samen">IT, Max test mee</span></td></tr>
+    <tr><td><b>5. Back-up en herstel</b></td><td>Alles staat in de database. Zonder back-up is het bij een storing weg. De back-up bevat bedrijfsgegevens en moet dus ook goed bewaard worden.</td><td><span class="who it">RedPharma IT</span></td></tr>
+    <tr><td><b>6. Geheimen goed bewaren</b></td><td>Het bestand <code>.env</code> bevat het databasewachtwoord. Alleen het account van de app en IT mogen het lezen. Het staat niet in GitHub.</td><td><span class="who it">RedPharma IT</span></td></tr>
+    <tr><td><b>7. Windows en Node.js bijwerken</b></td><td>Oude versies hebben bekende gaten.</td><td><span class="who it">RedPharma IT</span></td></tr>
+    <tr><td><b>8. Onafhankelijke beveiligingstest</b></td><td>De code is niet uitgebreid getest op aanvallen. Voor echt gebruik in een farmabedrijf is een controle door iemand anders verstandig: hun IT of een externe partij.</td><td><span class="who it">RedPharma</span></td></tr>
+    <tr><td><b>9. Is een code van 4 cijfers sterk genoeg?</b></td><td>Staat al als vraag in de bespreeklijst. Drie foute pogingen stoppen de sessie, en de code werkt alleen samen met je naam in een ingelogde sessie.</td><td><span class="who it">RedPharma, BP-vraag</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="checklist">8. Checklist voor IT</h2>
+<p>Dit kan IT afvinken voordat de app in gebruik gaat.</p>
+<ul class="checks">
+  <li>De app is alleen bereikbaar vanaf het interne netwerk of de VPN, niet vanaf internet.</li>
+  <li>Het webadres begint met <code>https</code> en heeft een geldig certificaat.</li>
+  <li>De drie demo-instellingen staan op <code>uit</code> (<code>DEMO_LIJST</code>, <code>DEMO_RESET</code>, <code>DEMO_PRESENTATIE</code>).</li>
+  <li>Er staan geen demo-accounts in de database en het demowachtwoord werkt nergens.</li>
+  <li>De app draait onder een eigen Windows-account met zo min mogelijk rechten.</li>
+  <li>De app heeft alleen leesrecht op het ene Excel-bestand met de merge-lijst.</li>
+  <li>De database heeft een eigen gebruiker voor de app, met een sterk wachtwoord.</li>
+  <li>Maar een paar mensen hebben volledige beheerrechten op de database.</li>
+  <li>Het bestand <code>.env</code> kan alleen door het account van de app en door IT worden gelezen.</li>
+  <li>Er is een back-up van de database en terugzetten is één keer gelukt.</li>
+  <li>Windows, Node.js en Postgres zijn bijgewerkt.</li>
+  <li>De twee onderdelen met bekende zwakke plekken (Next.js, PostCSS) zijn bijgewerkt.</li>
+  <li>Er is een beveiligingstest gedaan, of er is besloten dat die niet nodig is.</li>
+</ul>
+
+<p class="muted" style="margin-top:32px">Zie ook: <a href="/documentatie/redpharma-e-protocollen.html">Zo werken de e-protocollen</a>, voor hoe de app werkt per rol.</p>
+
+</main>
+<script>
+document.getElementById('themebtn').addEventListener('click',function(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('theme',d?'dark':'light');}catch(e){}});
+</script>
+</body>
+</html>

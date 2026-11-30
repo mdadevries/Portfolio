@@ -4,13 +4,24 @@ import { DocumentItem } from '../types.ts';
 // public/documentatie/ en voeg hier een regel toe (nieuwste bovenaan).
 export const documenten: DocumentItem[] = [
   {
+    id: 'redpharma-naar-de-server',
+    title: 'Van Vercel naar de server van RedPharma',
+    category: 'Stappenplan',
+    project: 'RedPharma e-protocollen',
+    summary:
+      'Hoe het prototype van Vercel naar de eigen Windows-server van RedPharma gaat. Wat er verandert, welke keuzes er zijn, wie wat doet en wat er voor de veiligheid nog moet gebeuren.',
+    updated: '30 november 2026',
+    topics: ['Nu en straks', 'Keuzes', 'Stappenplan', 'Vragen aan IT', 'Veiligheid', 'Checklist'],
+    href: '/documentatie/redpharma-naar-de-server.html',
+  },
+  {
     id: 'redpharma-e-protocollen',
     title: 'Zo werken de e-protocollen',
     category: "Processchema's",
     project: 'RedPharma e-protocollen',
     summary:
-      'Hoe een batch door de app loopt, van een nieuwe rij in de merge-lijst tot de vrijgave door QA. Met een swimlane per rol en een stroomschema voor QA, productie, beheer en de koppeling met de merge-lijst.',
-    updated: '19 november 2026',
+      'Hoe een batch door de app loopt, van een nieuwe rij in de merge-lijst tot de vrijgave door QA. Met een schema per rol en een stroomschema voor QA, productie, beheer en de koppeling met de merge-lijst.',
+    updated: '30 november 2026',
     topics: ['Verloop per rol', 'QA', 'Productie', 'Beheer', 'Merge-lijst', 'Wie mag wat'],
     href: '/documentatie/redpharma-e-protocollen.html',
   },

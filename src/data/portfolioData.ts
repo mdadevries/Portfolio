@@ -92,20 +92,20 @@ export const portfolioData: PortfolioData = {
   },
 
   hero: {
-    eyebrow: 'Hogeschool Utrecht • Minor Futureproof met AI! (2026)',
-    title: 'AI in Procesmanagement: Onderzoeken, Bouwen & Verantwoorden',
+    eyebrow: 'Minor Futureproof met AI · Hogeschool Utrecht · 2026',
+    title: 'AI in procesmanagement: onderzoeken, bouwen en verantwoorden',
     subtitle:
-      'Welkom op mijn centrale portfolio. Als student Technische Bedrijfskunde onderzoek en ontwikkel ik gedurende 16 intensieve weken hoe generatieve en agentische AI bedrijfsprocessen kan transformeren — getoetst aan de 5 officiële leeruitkomsten (LU1 t/m LU5).',
+      'Ik ben Max, student Technische Bedrijfskunde. Hier staat wat ik in de minor doe: wat ik onderzoek, wat ik bouw en per leeruitkomst het bewijs. Ik werk in 8 sprints van 2 weken.',
     tags: ['Technische Bedrijfskunde', '8 sprints · 16 weken'],
-    profileImage: '/images/max.jpg',
+    profileImage: undefined,
     profileImageAlt: 'Portretfoto van Max de Vries',
   },
 
   about: {
     bioParagraphs: [
-      'Hoi! Ik ben Max de Vries, student Technische Bedrijfskunde aan de Hogeschool Utrecht. Vanuit mijn studie heb ik een sterke fascinatie voor procesoptimalisatie, ketensamenwerking en datagedreven besluitvorming. Eerder heb ik al praktische ervaring opgedaan met het automatiseren van repeterende workflows met tools zoals Microsoft Power Automate en n8n.',
-      'Tijdens mijn stage heb ik waardevolle praktijkervaring opgedaan met procesoptimalisatie, ook specifiek met AI: ik heb gewerkt aan het **bouwen én inzetten van AI-agents** om processen te automatiseren.',
-      'Die ervaring sluit direct aan op de minor "Futureproof met AI!". In 16 weken overbrug ik de kloof tussen theoretische AI-mogelijkheden en operationele proceswaarde — van methodische verantwoording tot werkende proof-of-concepts.',
+      'Hoi! Ik ben Max de Vries, student Technische Bedrijfskunde aan de Hogeschool Utrecht. Ik vind het interessant om te zien waar een proces vastloopt en hoe het beter kan, en om keuzes te maken op basis van data. Ik heb al eerder terugkerend werk geautomatiseerd met Microsoft Power Automate en n8n.',
+      'Tijdens mijn stage heb ik ook met AI gewerkt: ik heb **AI-agents gebouwd en ingezet** om processen te automatiseren.',
+      'In de minor "Futureproof met AI" ga ik daarmee verder. Ik onderzoek wat AI verandert aan het werk van een procesmanager en bouw zelf oplossingen die echt gebruikt worden. Mijn grootste project is een app voor RedPharma, waarmee de papieren verpakkingsprotocollen digitaal worden.',
     ],
     quote:
       '“Echte procesinnovatie ontstaat niet door simpelweg AI aan te zetten, maar door de mens, data en besluitvorming doelgericht opnieuw met elkaar te verbinden.”',
@@ -113,49 +113,49 @@ export const portfolioData: PortfolioData = {
       'AI is voor mij een soort digitale assistent voor de procesmanager. Het kan rommelige data omzetten in duidelijke informatie en simpele controles automatisch uitvoeren. Daardoor krijgen mensen meer tijd voor de dingen die er echt toe doen: processen verbeteren en slimme keuzes maken. Wel moet er altijd iemand verantwoordelijk blijven en moet duidelijk zijn hoe en waarom AI iets doet.',
     talents: [
       {
-        title: 'Procesontleding & Modellering',
+        title: 'Processen in kaart brengen',
         description:
           'Ik zie snel waar een bedrijfsproces vastloopt en kan dat overzichtelijk in een schema zetten.',
         tag: 'Bedrijfskunde',
       },
       {
-        title: 'Workflow Automatisering',
+        title: 'Workflows automatiseren',
         description:
           "Ik heb ervaring met het bouwen van automatische workflows in Power Automate en n8n, en het koppelen van verschillende programma's aan elkaar.",
         tag: 'Technologie',
       },
       {
-        title: 'Analytisch & Pragmatisch',
+        title: 'Analytisch en praktisch',
         description:
-          'Ik schakel snel tussen het grote plaatje van een organisatie en concrete, werkbare oplossingen op de werkvloer.',
-        tag: 'Executie',
+          'Ik kan het grote plaatje van een organisatie zien en dat vertalen naar een oplossing die op de werkvloer werkt.',
+        tag: 'Aanpak',
       },
     ],
     passions: [
       {
-        title: 'Technologische Innovaties',
+        title: 'Nieuwe technologie',
         description:
-          'Volgen van de allernieuwste AI-doorbraken, agent frameworks en hun praktische toepasbaarheid binnen het MKB en enterprise-omgevingen.',
-        tag: 'AI Trends',
+          'Bijhouden wat er nieuw is in AI en uitzoeken wat je er in een gewoon bedrijf echt mee kunt.',
+        tag: 'AI',
       },
       {
-        title: 'Continu Verbeteren (Lean)',
+        title: 'Continu verbeteren (Lean)',
         description:
-          'Het elimineren van verspillingen, versnellen van doorlooptijden en meetbaar maken van operationele impact.',
-        tag: 'Optimalisatie',
+          'Verspilling uit een proces halen, zodat het sneller gaat en je kunt meten wat het oplevert.',
+        tag: 'Lean',
       },
       {
-        title: 'Vrienden & Gezelligheid',
+        title: 'Vrienden en familie',
         description:
           'Tijd doorbrengen met vrienden en familie en samen dingen ondernemen geeft mij naast mijn studie energie.',
         tag: 'Sociaal',
       },
     ],
     ambitions: {
-      title: 'Dromen & Toekomstambitie',
-      targetRole: 'AI & Digital Process Manager',
+      title: 'Waar ik naartoe wil',
+      targetRole: 'Procesmanager',
       description:
-        'Na mijn afstuderen wil ik aan de slag als procesmanager of business consultant op het snijvlak van Technische Bedrijfskunde en Kunstmatige Intelligentie. Mijn doel is om organisaties te begeleiden in de transitie naar "AI-augmented operations": het herontwerpen van kernprocessen met behulp van intelligente agents, waarbij efficiëntie hand in hand gaat met werkplezier en ethisch verantwoorde implementaties.',
+        'Na mijn studie wil ik aan de slag als procesmanager of business consultant, op het snijvlak van bedrijfskunde en AI. Ik wil bedrijven helpen hun processen slimmer in te richten met AI, op een manier die werkt voor de mensen op de werkvloer en waarbij een mens de controle houdt.',
     },
   },
 
@@ -189,11 +189,9 @@ export const portfolioData: PortfolioData = {
           status: 'Afgerond',
           dateOrSprint: 'Sprint 1',
           summary:
-            'Grondig deskresearch naar de impact van generatieve en agentische AI op de kerntaken, competenties en operationele verantwoordelijkheden van de moderne procesmanager.',
+            "Deskresearch naar wat generatieve en agentische AI verandert aan de kerntaken van een procesmanager, met per taak de kansen en de risico's.",
           links: SHARED_EVIDENCE.researchKerntaken.links,
           tag: 'Deskresearch',
-          image: '/images/bewijs/lu1-kerntaken-procesmanager.webp',
-          imageAlt: 'Eerste slide van de presentatie over veranderende kerntaken van de procesmanager',
         },
         {
           id: 'ev-lu1-2',
@@ -204,11 +202,9 @@ export const portfolioData: PortfolioData = {
           status: 'Afgerond',
           dateOrSprint: 'Sprint 1',
           summary:
-            'Deskresearch naar de beschikbare AI-functionaliteiten binnen n8n en Microsoft Power Automate, inclusief processtap-analyse en vergelijkende conclusie.',
+            'Deskresearch naar de AI-functies in n8n en Microsoft Power Automate: welke processtap je ermee kunt verbeteren en welke tool het beste past. Conclusie: n8n.',
           links: SHARED_EVIDENCE.researchN8nPowerAutomate.links,
           tag: 'Deskresearch',
-          image: '/images/bewijs/lu1-ai-n8n-power-automate.webp',
-          imageAlt: 'Eerste slide van de presentatie over AI-functionaliteiten in n8n en Power Automate',
         },
         {
           id: "ev-lu1-3",
@@ -222,6 +218,19 @@ export const portfolioData: PortfolioData = {
             "Rapportageproces in 8 stappen, per stap bepaald of AI het overneemt, helpt of dat een mens het blijft doen. Onderbouwd met het AFM-onderzoek onder 323 vermogensbeheerders (2026) en gecheckt met een tweede bron.",
           links: SHARED_EVIDENCE.sprint3Research.links,
           tag: "Deskresearch",
+        },
+        {
+          id: 'ev-lu1-4',
+          title: 'Onderzoek: welke bedrijfsdata mag een procesmanager in een AI-tool zetten?',
+          storyType: 'Research',
+          format: 'Document',
+          formats: ['Presentatie', 'Document'],
+          status: 'Afgerond',
+          dateOrSprint: 'Sprint 4',
+          summary:
+            'Als procesmanager moet je weten welke data je wel en niet in een AI-tool kunt zetten. Ik heb de accounttypes van Claude vergeleken, bedrijfsdata ingedeeld in groen, oranje en rood en dat toegepast op de RedPharma-opdracht.',
+          links: SHARED_EVIDENCE.sprint4Research.links,
+          tag: 'Deskresearch',
         },
       ],
     },
@@ -247,25 +256,15 @@ export const portfolioData: PortfolioData = {
       evidence: [
         {
           id: 'ev-lu2-1',
-          title: 'Voorbeeld: Intelligente Document Parser & Classificatie Tool',
+          title: 'Promptsjabloon voor procesanalyse, getest op een echt proces',
           storyType: 'User',
-          format: 'GitHub Repo',
-          status: 'In uitvoering',
-          dateOrSprint: 'Sprint 2-3',
+          format: 'Document',
+          status: 'Afgerond',
+          dateOrSprint: 'Sprint 1',
           summary:
-            'Prototype dat ongestructureerde inkooporders en facturen automatisch interpreteert en mapt naar ERP-structuren.',
+            'Een herbruikbaar promptsjabloon ontworpen en getest op een echt IT-incidentproces. De resultaten en stories staan op deze website.',
+          links: SHARED_EVIDENCE.userPromptSjabloon.links,
           tag: 'Prototype',
-        },
-        {
-          id: 'ev-lu2-2',
-          title: 'Voorbeeld: Demo Video & Stakeholder Pitch',
-          storyType: 'User',
-          format: 'Video Demo',
-          status: 'Binnenkort',
-          dateOrSprint: 'Sprint 4',
-          summary:
-            'Videopresentatie waarin de doorlooptijdreductie van de procesflow live wordt gedemonstreerd.',
-          tag: 'Screencast',
         },
         {
           id: "ev-lu2-3",
@@ -311,6 +310,19 @@ export const portfolioData: PortfolioData = {
       ],
       evidence: [
         {
+          id: 'ev-lu3-1',
+          title: "Risico's van AI meegenomen in het onderzoek naar de procesmanager",
+          storyType: 'Research',
+          format: 'Document',
+          formats: ['Presentatie', 'Document'],
+          status: 'Afgerond',
+          dateOrSprint: 'Sprint 1',
+          summary:
+            "Bij het onderzoek naar de kerntaken van de procesmanager niet alleen naar de kansen gekeken, maar ook naar de risico's, zoals wie verantwoordelijk blijft en hoe je controle houdt als AI taken overneemt.",
+          links: SHARED_EVIDENCE.researchKerntaken.links,
+          tag: "Risico's",
+        },
+        {
           id: 'ev-lu3-0',
           title: 'Beveiliging & privacy van de DEGIRO-koppeling',
           storyType: 'User',
@@ -321,17 +333,6 @@ export const portfolioData: PortfolioData = {
             'Gecontroleerd of mijn n8n-server veilig genoeg is voor DEGIRO-data: n8n draait op mijn eigen server, zodat de data bij mij blijft, en de beleggingswebsite zit achter een wachtwoord.',
           links: SHARED_EVIDENCE.sprint2Beleggingen.links,
           tag: 'Privacy & veiligheid',
-        },
-        {
-          id: 'ev-lu3-1',
-          title: 'Voorbeeld: Ethische Impact Assessment (EU AI Act & AVG)',
-          storyType: 'Research',
-          format: 'Onderzoeksverslag',
-          status: 'In uitvoering',
-          dateOrSprint: 'Sprint 3',
-          summary:
-            'Toetsingskader opgesteld voor geautomatiseerde besluitvorming in klantorders en facturatieprocessen.',
-          tag: 'Compliance',
         },
         {
           id: "ev-lu3-2",
@@ -523,17 +524,6 @@ export const portfolioData: PortfolioData = {
       ],
       evidence: [
         {
-          id: 'ev-lu5-1',
-          title: 'Sprint Retrospectives & Voortgangslogboek (Sprint 1 t/m 8)',
-          storyType: 'Learning',
-          format: 'Notion Document',
-          status: 'In uitvoering',
-          dateOrSprint: 'Wekelijks',
-          summary:
-            'Overzicht van burn-down, velocity, feedbacknotities en leermomenten per sprintcyclus.',
-          tag: 'Zelfsturing',
-        },
-        {
           id: 'ev-lu5-2',
           title: 'Planmatige werkwijze via Research-, User- en Learning Stories',
           storyType: 'Learning',
@@ -581,6 +571,28 @@ export const portfolioData: PortfolioData = {
             "Zelf de opdracht opgepakt: 45 eisen in een lijst, 27 keuzes met de reden erbij en 19 vragen voor RedPharma over wat ik niet zelf kan beslissen. Afgebakend wat nu klaar is en wat later komt. Uren bijgehouden.",
           tag: "Zelfsturing",
         },
+        {
+          id: 'ev-lu5-6',
+          title: 'RedPharma: zelf keuzes maken en vastleggen waarom',
+          storyType: 'User',
+          format: 'Document',
+          status: 'In uitvoering',
+          dateOrSprint: 'Sprint 5',
+          summary:
+            'Ik maak de keuzes zelf en schrijf op waarom, zodat ik later nog weet waarom iets zo is. Ik houd mijn uren bij. Het lastigste punt: de app moet straks op de eigen server van RedPharma draaien. Daar ben ik in deze sprint nog niet aan toegekomen.',
+          tag: 'Zelfsturing',
+        },
+        {
+          id: 'ev-lu5-1',
+          title: 'Sprint-logboek met planning, zelfevaluatie en reflectie',
+          storyType: 'Learning',
+          format: 'Document',
+          status: 'In uitvoering',
+          dateOrSprint: 'Sprint 1 t/m 5',
+          summary:
+            'Per sprint houd ik in een Excel-logboek bij welke stories ik plan, hoe ik mezelf per leeruitkomst inschat en wat ik heb geleerd. Het logboek lever ik elke sprint in via Canvas.',
+          tag: 'Zelfsturing',
+        },
       ],
     },
   ],
@@ -589,11 +601,11 @@ export const portfolioData: PortfolioData = {
     title:
       'Hoe kan een procesmanager binnen een productie- of dienstverlenende organisatie generatieve en agentische AI verantwoord inzetten om operationele processen te optimaliseren, zonder in te boeten aan controle, transparantie en medewerkersbetrokkenheid?',
     subtitle:
-      'Praktijkgericht afstudeer- en minoronderzoek naar de symbiose van procesoptimalisatie en kunstmatige intelligentie.',
+      'Mijn onderzoek in de minor: hoe zet je AI in om processen te verbeteren, en hoe houd je daarbij de controle?',
     field: 'Procesmanagement & Technische Bedrijfskunde',
     status: 'Onderzoek in voorbereiding',
     summary:
-      'Dit onderzoek maakt inzichtelijk hoe generatieve en agentische AI verantwoord kan worden ingezet binnen MKB-productie- en handelsbedrijven. Centraal staat de omslag tussen traditionele procesautomatisering (RPA/Power Automate) en autonome cognitieve agents, met aandacht voor traceerbaarheid, audit trails en menselijke tussenkomst.',
+      'Ik onderzoek hoe AI verantwoord kan helpen in productie- en handelsbedrijven uit het MKB. Ik vergelijk gewone automatisering (zoals Power Automate) met AI-agents die zelf stappen zetten. Daarbij let ik op drie dingen: kun je terugzien wat er gebeurd is, wordt alles vastgelegd en houdt een mens de controle.',
     subQuestions: [
       {
         number: 'Deelvraag 1',
@@ -615,62 +627,56 @@ export const portfolioData: PortfolioData = {
       },
     ],
     expectedOutcome:
-      'Een integraal onderzoeksrapport inclusief een direct toepasbaar beslismodel voor procesmanagers en een gevalideerd proof-of-concept prototype.',
+      'Een onderzoeksrapport met een beslismodel dat procesmanagers kunnen gebruiken, en een getest prototype.',
     publicationDate: 'Verwachte oplevering: na Sprint 6 (week 12, 2026)',
     reportUrl: undefined, // Wordt actief zodra rapport gepubliceerd is
-    diagramImage: '/images/onderzoek/onderzoeksmodel.webp',
-    diagramImageAlt: 'Schema van het onderzoeksmodel: hoofdvraag, drie deelvragen en verwachte eindrapportage',
   },
 
   projects: [
     {
-      id: 'proj-1',
-      title: 'Beleggingswebsite met automatische DEGIRO-import',
+      id: 'proj-redpharma',
+      title: 'RedPharma e-protocollen',
       status: 'In ontwikkeling',
-      sprint: 'Sprint 1 - 2',
+      sprint: 'Sprint 4 – 5',
       description:
-        'Een eigen beleggingswebsite met een overzicht van mijn transacties per aandeel. Uitgevoerde DEGIRO-orders komen automatisch binnen via Gmail en n8n, en de site zit achter een wachtwoord.',
-      learningOutcomes: ['LU3', 'LU4'],
-      techStack: ['n8n', 'Gmail', 'Vercel', 'AI-assistent'],
+        'Een webapp waarmee productiemedewerkers van RedPharma het verpakkingsprotocol op een tablet invullen en tekenen, in plaats van op papier. Met een eigen code per handtekening, controle door een tweede persoon, vrijgave door QA en een audit trail die niemand kan aanpassen. De app leest de merge-lijst zelf in. Gebouwd met Claude en getest met nepdata. Volgende stap: de app op de eigen server van RedPharma zetten.',
+      learningOutcomes: ['LU2', 'LU3', 'LU4', 'LU5'],
+      techStack: ['Claude', 'Next.js', 'Postgres', 'GitHub', 'Vercel (prototype)'],
+      demoUrl: undefined,
+      githubUrl: undefined,
+      docsUrl: '#documentatie',
+      note: 'Besloten opdracht, daarom geen openbare link naar de app.',
+    },
+    {
+      id: 'proj-beleggingen',
+      title: 'Beleggingswebsite met automatische DEGIRO-import',
+      status: 'On hold',
+      sprint: 'Sprint 2 – 3',
+      description:
+        'Mijn eigen beleggingswebsite. Uitgevoerde DEGIRO-orders komen automatisch binnen via Gmail en n8n. De site toont actuele koersen in euro\'s en elke zondag schrijft een n8n-workflow met Gemini een kort weekrapport. De site zit achter een wachtwoord. Sinds november ligt dit project stil, omdat ik me richt op RedPharma.',
+      learningOutcomes: ['LU3', 'LU4', 'LU5'],
+      techStack: ['n8n', 'Gmail', 'Gemini', 'Supabase', 'Vercel'],
       demoUrl: 'https://beleggingen-seven.vercel.app/',
       githubUrl: undefined,
-      image: '/images/projecten/project-1.webp',
-      imageAlt: 'Screenshot van de beleggingswebsite',
     },
     {
-      id: 'proj-2',
-      title: 'Project 2',
-      status: 'Gepland',
-      sprint: 'Sprint 3 - 4',
+      id: 'proj-scout',
+      title: 'Scout: leads automatisch beoordelen',
+      status: 'Afgerond',
+      sprint: 'Sprint 3',
       description:
-        'Gepland voor sprint 3–4: opschaling en diepere integratie in informatiesystemen. Inhoud volgt zodra de bouw start.',
-      learningOutcomes: [],
-      techStack: [],
+        'Een n8n-workflow die 36 projectaanvragen beoordeelt met vaste labels (GA, TWIJFEL of NIET) en een korte uitleg. Bij GA staat een conceptmail klaar in Gmail. De AI verstuurt zelf niets, een mens houdt de controle. Ik heb ook getest of de AI te misleiden is met een slimme tekst (prompt injection).',
+      learningOutcomes: ['LU3', 'LU4'],
+      techStack: ['n8n', 'Gemini', 'Gmail'],
       demoUrl: undefined,
       githubUrl: undefined,
-      image: '/images/projecten/project-2.webp',
-      imageAlt: 'Screenshot van het prototype van Project 2',
-    },
-    {
-      id: 'proj-3',
-      title: 'Project 3',
-      status: 'Gepland',
-      sprint: 'Sprint 5 - 6',
-      description:
-        'Gepland voor sprint 5–6: validatie van de oplossing met meetbare resultaten. Inhoud volgt zodra de bouw start.',
-      learningOutcomes: [],
-      techStack: [],
-      demoUrl: undefined,
-      githubUrl: undefined,
-      image: '/images/projecten/project-3.webp',
-      imageAlt: 'Screenshot van het prototype van Project 3',
     },
   ],
 
   sprints: [
     {
       sprintNumber: 1,
-      title: 'Kick-off & Probleemverkenning',
+      title: 'Start: onderzoek en portfoliosite',
       period: 'Week 1 - 2',
       theme: 'Prompting & diepgaand onderzoek, vibe coding: van idee naar portfoliowebsite',
       researchStories: {
@@ -764,14 +770,14 @@ export const portfolioData: PortfolioData = {
             status: 'In uitvoering',
             linkedLUs: ['LU5'],
             evidenceNote:
-              'Sprint-logboek wordt bijgehouden en volgt hier zodra gepubliceerd; de planmatige, story-gedreven werkwijze is ondertussen te volgen via de sprint-tijdlijn hierboven.',
+              'Mijn zelfevaluatie en reflectie staan in mijn sprint-logboek, dat ik via Canvas inlever.',
           },
         ],
       },
     },
     {
       sprintNumber: 2,
-      title: 'Architectuur & Datakaders',
+      title: 'Beleggingswebsite en DEGIRO-koppeling',
       period: 'Week 3 - 4',
       theme: 'AI-ondersteund programmeren (IDE, GitHub) & LLM\'s integreren in eigen applicaties',
       researchStories: {
@@ -870,7 +876,7 @@ export const portfolioData: PortfolioData = {
     },
     {
       sprintNumber: 3,
-      title: 'Prototype Iteratie 1 (POC)',
+      title: 'Koersen, weekrapport en Scout',
       period: 'Week 5 - 6',
       theme: 'Procesautomatisering met no-code workflows & machine learning/neurale netwerken',
       researchStories: {
@@ -965,7 +971,7 @@ export const portfolioData: PortfolioData = {
     },
     {
       sprintNumber: 4,
-      title: 'Midterm Review & Verdieping',
+      title: 'Bedrijfsdata in Claude en start RedPharma',
       period: 'Week 7 - 8',
       theme: 'Geavanceerde AI-workflows (n8n, agents) & AI-oplossingen specificeren en afbakenen',
       researchStories: {
@@ -1064,7 +1070,7 @@ export const portfolioData: PortfolioData = {
     },
     {
       sprintNumber: 5,
-      title: 'Start Tweede Oplossing & Opschaling',
+      title: 'RedPharma: merge-lijst en tabletkeuze',
       period: 'Week 9 - 10',
       theme: 'Verantwoord AI-gebruik: ethiek en duurzaamheid & posterpresentatie',
       isCurrent: true,
@@ -1153,7 +1159,7 @@ export const portfolioData: PortfolioData = {
     },
     {
       sprintNumber: 6,
-      title: 'Validatie & Eindrapportage Onderzoek',
+      title: 'Nog te plannen',
       period: 'Week 11 - 12',
       theme: 'AI-agents en multi-agent systemen & design thinking voor AI-oplossingen',
       isUpcoming: true,
@@ -1172,7 +1178,7 @@ export const portfolioData: PortfolioData = {
     },
     {
       sprintNumber: 7,
-      title: 'Eindproduct Polijsten & Portfolio Bouw',
+      title: 'Nog te plannen',
       period: 'Week 13 - 14',
       theme: 'AI en recht (AI Act, AVG) & businesscase: van prototype naar waarde',
       isUpcoming: true,
@@ -1191,7 +1197,7 @@ export const portfolioData: PortfolioData = {
     },
     {
       sprintNumber: 8,
-      title: 'Eindassessment & Exposities',
+      title: 'Nog te plannen',
       period: 'Week 15 - 16',
       theme: 'Kennistoets, eindpresentatie minor, assessmentsessie en afronding portfolio',
       isUpcoming: true,
