@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Verantwoord bouwen: privacy, AI en ethiek · Documentatie · Max de Vries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>
+(function(){try{var s=localStorage.getItem('theme');var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d);}catch(e){}})();
+</script>
+<style>
+/* Documentpagina binnen het portfolio van Max: zelfde letters, kleuren en licht/donker-schakelaar als de site. */
+:root{
+  --bg:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --head:#f8fafc; --accent:#0e7490;
+  --it:#e0ecfb; --max:#ddf3f4; --samen:#ebe7fb;
+  --ok:#047857; --warn:#b45309;
+  --font-body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-display:"Space Grotesk","Plus Jakarta Sans",system-ui,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+html.dark{
+  --bg:#0A1A33; --ink:#e2e8f0; --muted:#94a3b8; --line:#1E3A68; --head:#0F2447; --accent:#22d3ee;
+  --it:#163563; --max:#0f3b4a; --samen:#2b2c5e;
+  --ok:#6ee7b7; --warn:#fcd34d;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6}
+a{color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{max-width:880px;margin:0 auto;padding:36px 20px 72px}
+h1,h2,h3{text-wrap:balance;line-height:1.2;font-family:var(--font-display);letter-spacing:-.02em}
+h1{font-size:clamp(28px,4.4vw,40px);margin:0 0 8px}
+.meta{color:var(--muted);font-size:14px;margin:0 0 20px}
+h2{font-size:24px;margin:56px 0 12px;padding-top:14px;border-top:2px solid var(--accent)}
+h3{font-size:17px;margin:28px 0 6px}
+p{margin:0 0 10px;max-width:70ch}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:3px 0}
+code,.mono{font-family:var(--font-mono);font-size:.88em}
+.muted{color:var(--muted)}
+.toc{border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:24px 0 0;background:var(--head)}
+.toc b{display:block;margin-bottom:4px}
+.toc ol{margin:0;columns:2;column-gap:32px}
+@media (max-width:560px){.toc ol{columns:1}}
+.tablewrap{overflow-x:auto;margin:8px 0 16px;border:1px solid var(--line);border-radius:12px}
+.tablewrap table{border-style:hidden}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--head);font-weight:600}
+table.wide{min-width:640px}
+td.nr{width:40px;text-align:center;font-weight:600}
+.letop{border-left:3px solid var(--accent);padding:4px 0 4px 14px;margin:14px 0 18px}
+.letop p{margin:0}
+.letop b{display:block}
+
+/* Kort antwoord */
+.kort{display:grid;gap:12px;margin:24px 0 0}
+@media (min-width:700px){.kort{grid-template-columns:repeat(3,1fr)}}
+.kort div{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kort b{display:block;font-size:14px;margin-bottom:4px}
+.kort p{font-size:14px;margin:0;color:var(--muted)}
+
+/* Rollen */
+.who{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap;border:1px solid var(--line)}
+.who.it{background:var(--it)} .who.max{background:var(--max)} .who.samen{background:var(--samen)}
+
+/* Stappenplan */
+.fase{margin:26px 0 6px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:stap}
+.steps>li{position:relative;margin:0;padding:0 0 18px 52px;counter-increment:stap}
+.steps>li::before{content:counter(stap);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;border:2px solid var(--accent);display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--bg)}
+.steps>li::after{content:"";position:absolute;left:16px;top:36px;bottom:2px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps .t{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-weight:600;padding-top:5px}
+.steps p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.steps.v{counter-reset:stap 4}
+.steps.w{counter-reset:stap 11}
+
+/* Opties */
+.opties{display:grid;gap:12px;margin:10px 0 14px}
+@media (min-width:700px){.opties.twee{grid-template-columns:1fr 1fr}}
+.optie{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.optie.best{border:2px solid var(--accent)}
+.optie b{display:block;margin-bottom:4px}
+.optie p{margin:0;font-size:15px;color:var(--muted)}
+.optie .lbl{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px}
+
+.checks{list-style:none;padding:0}
+.checks li{position:relative;padding-left:30px;margin:8px 0}
+.checks li::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border:2px solid var(--muted);border-radius:5px}
+.vragen{list-style:none;padding:0;counter-reset:v}
+.vragen li{counter-increment:v;position:relative;padding-left:32px;margin:10px 0}
+.vragen li::before{content:counter(v);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:6px;background:var(--head);border:1px solid var(--line);font-size:13px;font-weight:700;display:grid;place-items:center}
+.vragen .muted{font-size:14px}
+
+.diagram{margin:14px 0 8px;overflow-x:auto}
+.diagram svg{display:block;width:100%;min-width:600px;height:auto}
+.d .box{fill:var(--bg);stroke:var(--ink);stroke-width:1.3}
+.d .srv{fill:var(--head);stroke:var(--accent);stroke-width:2;stroke-dasharray:7 5}
+.d .t{font-family:var(--font-body);font-size:15px;font-weight:600;fill:var(--ink)}
+.d .s{font-family:var(--font-body);font-size:13px;fill:var(--muted)}
+.d .lab{font-family:var(--font-body);font-size:13px;font-weight:700;fill:var(--accent)}
+.d .ln{fill:none;stroke:var(--ink);stroke-width:1.4}
+.d .dash{stroke-dasharray:5 4;stroke:var(--muted)}
+
+.prio td:first-child{width:26%}
+.ok{color:var(--ok);font-weight:600}
+.warn{color:var(--warn);font-weight:600}
+
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:600;color:var(--ink);padding:6px 12px 6px 8px;border-radius:12px;border:1px solid var(--line)}
+.back:hover{border-color:var(--accent)}
+.crumb{font-size:13px;color:var(--muted);display:none}
+@media (min-width:640px){.crumb{display:block}}
+.themebtn{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:12px;border:1px solid var(--line);background:var(--head);color:var(--ink);cursor:pointer}
+.themebtn svg{width:18px;height:18px}
+.themebtn .sun{display:none} html.dark .themebtn .sun{display:block} html.dark .themebtn .moon{display:none}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--head);color:var(--muted);margin-bottom:14px}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+@media print{.topbar{display:none}h2{break-after:avoid}table,.diagram,.steps>li{break-inside:avoid}}
+
+/* Extra voor deze pagina */
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap;border:1px solid var(--line)}
+.badge.zeker{color:var(--ok)} .badge.nagaan{color:var(--warn)} .badge.voorstel{color:var(--accent)} .badge.later{color:var(--muted)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L9,5 L0,9 z" style="fill:var(--ink)"/></marker>
+  </defs>
+</svg>
+<header class="topbar">
+  <div class="in">
+    <a class="back" href="/#documentatie"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Terug naar portfolio</a>
+    <span class="crumb">Documentatie / RedPharma</span>
+    <button class="themebtn" type="button" id="themebtn" aria-label="Wissel tussen licht en donker">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+<span class="kicker"><i></i>Documentatie · RedPharma e-protocollen</span>
+
+<h1>Verantwoord bouwen: privacy, AI en ethiek</h1>
+<p class="meta">Onderzoek · stand 14 december 2026 (bijgewerkt met mijn keuzes) · geen juridisch advies</p>
+
+<p>De e-protocollen-app legt vast wie wat doet in de productie. Dat is nodig voor de kwaliteit, maar het zijn ook gegevens over mensen. En ik bouw de app met hulp van AI (Claude). Op deze pagina staat wat dat betekent voor privacy, bias en transparantie, welke regels gelden, wie er door de app geraakt wordt en wat ik aanraad.</p>
+
+<div class="kort">
+  <div><b>Zit er AI in de app?</b><p>Nee. De app volgt vaste regels die mensen hebben bedacht. AI zit alleen in hoe ik hem bouw.</p></div>
+  <div><b>Wat is het grootste punt?</b><p>Privacy van medewerkers. De app legt elke handeling vast met naam en tijd. Dat mag alleen gebruikt worden voor de kwaliteit.</p></div>
+  <div><b>Hoe ver is het?</b><p>Onderzoek klaar. Zeven van de tien aanbevelingen gekozen en uitgevoerd, twee uitgesteld en één niet nodig.</p></div>
+</div>
+
+<nav class="toc" aria-label="Inhoud">
+  <b>Inhoud</b>
+  <ol>
+    <li><a href="#waarom">Waar gaat dit over?</a></li>
+    <li><a href="#ai">AI in de app of in het bouwen?</a></li>
+    <li><a href="#gegevens">Welke gegevens de app vastlegt</a></li>
+    <li><a href="#regels">Wat de regels zeggen</a></li>
+    <li><a href="#wie">Wie wordt geraakt?</a></li>
+    <li><a href="#drie">Privacy, bias en transparantie</a></li>
+    <li><a href="#advies">Mijn aanbevelingen</a></li>
+    <li><a href="#stand">Wat ik gedaan heb en wat nog moet</a></li>
+    <li><a href="#bronnen">Bronnen</a></li>
+  </ol>
+</nav>
+
+<h2 id="waarom">1. Waar gaat dit over?</h2>
+<p>Een app die vastlegt wie wat doet, en die met hulp van AI is gebouwd, roept vragen op. Wat mag er met die gegevens? Werkt de app voor iedereen? En weten mensen wat er gebeurt? Daarom heb ik zelf onderzocht welke ethische vragen er spelen en welke aanbevelingen ik doe. Ik let op drie dingen:</p>
+<ul>
+  <li><b>Privacy</b>: welke gegevens over mensen worden vastgelegd, wie ziet ze en hoe lang blijven ze bewaard?</li>
+  <li><b>Bias</b>: werkt het voor iedereen even goed, of benadeelt het ontwerp (of de AI) bepaalde mensen?</li>
+  <li><b>Transparantie</b>: weten mensen wat er gebeurt, waarom, en hoe de app gemaakt is?</li>
+</ul>
+<p>Naast de wet (AVG en AI Act) kijk ik ook naar wat wél mag maar toch niet slim of eerlijk is. Daarvoor gebruik ik de zeven eisen voor betrouwbare AI van de EU, zoals menselijke controle, privacy en verantwoordelijkheid.</p>
+<p><span class="badge zeker">Zeker</span> nagekeken in de code, mijn documenten of de officiële bron. <span class="badge nagaan">Na te gaan</span> hangt af van informatie of een besluit van de opdrachtgever.</p>
+
+<h2 id="ai">2. AI in de app of in het bouwen?</h2>
+<div class="diagram"><svg class="d" viewBox="0 0 760 210" role="img" aria-label="AI zit in het bouwen (Claude helpt Max code en testen schrijven), niet in de app zelf, die vaste regels volgt" xmlns="http://www.w3.org/2000/svg">
+  <title>Waar AI zit</title>
+  <rect class="srv" x="14" y="14" width="330" height="180" rx="18"/>
+  <text class="lab" x="34" y="42">Bouwen (met AI)</text>
+  <rect class="box" x="34" y="62" width="130" height="62" rx="10"/>
+  <text class="t" x="99" y="90" text-anchor="middle">Claude</text>
+  <text class="s" x="99" y="110" text-anchor="middle">stelt code voor</text>
+  <rect class="box" x="194" y="62" width="130" height="62" rx="10"/>
+  <text class="t" x="259" y="90" text-anchor="middle">Max</text>
+  <text class="s" x="259" y="110" text-anchor="middle">controleert, kiest</text>
+  <line class="ln" x1="166" y1="93" x2="192" y2="93" marker-end="url(#ah)"/>
+  <text class="s" x="34" y="160">Alleen nepdata. Testen moeten bewijzen</text>
+  <text class="s" x="34" y="178">dat het klopt.</text>
+  <rect class="box" x="416" y="14" width="330" height="180" rx="18"/>
+  <text class="lab" x="436" y="42">De app (geen AI)</text>
+  <text class="s" x="436" y="76">Vaste regels: wie mag tekenen, welke</text>
+  <text class="s" x="436" y="96">volgorde, welke waarden kloppen.</text>
+  <text class="s" x="436" y="126">Beslist niets zelf over mensen.</text>
+  <text class="s" x="436" y="146">QA start en geeft vrij.</text>
+  <line class="ln" x1="346" y1="104" x2="414" y2="104" marker-end="url(#ah)"/>
+  <text class="s" x="380" y="96" text-anchor="middle">code</text>
+</svg></div>
+<p>De app is volgens de AI-verordening <b>geen AI-systeem</b>: hij leert niets en voorspelt niets, hij voert regels uit die mensen hebben vastgelegd. <span class="badge zeker">Zeker</span> voor de huidige app.</p>
+<p>De ethische vragen over AI gaan hier dus vooral over <b>het bouwen</b>: kan ik vertrouwen op wat Claude schrijft, welke informatie deel ik met een AI-tool, en vertel ik eerlijk dat AI heeft meegeholpen? En over <b>de toekomst</b>: als er later AI bij komt, bijvoorbeeld om het logboek te analyseren, gelden er strenge regels.</p>
+
+<h2 id="gegevens">3. Welke gegevens de app vastlegt</h2>
+<p>Nagekeken in de opzet van de database. In het prototype staat alleen nepdata. Op de echte server worden het gegevens over echte medewerkers.</p>
+<div class="tablewrap">
+<table class="wide">
+  <thead><tr><th>Gegeven</th><th>Waarom</th><th>Wat goed is / wat opvalt</th></tr></thead>
+  <tbody>
+    <tr><td>Naam, gebruikersnaam en rol</td><td>Wie mag wat</td><td>Een account wordt nooit verwijderd, alleen uitgezet. Zo blijft altijd duidelijk wie tekende.</td></tr>
+    <tr><td>Wachtwoord en code van 4 cijfers</td><td>Inloggen en tekenen</td><td>Alleen versleuteld opgeslagen. Niemand kan ze teruglezen.</td></tr>
+    <tr><td>Handtekeningen en ingevulde waarden</td><td>Bewijs: wie deed wat en wanneer</td><td>Met naam, tijd en betekenis. Staan op het scherm en in de PDF.</td></tr>
+    <tr><td>Logboek (audit trail)</td><td>Elke handeling vastleggen, ook foute pogingen</td><td>Kan door niemand worden gewijzigd. Laat ook foute codes en geweigerde acties zien, met naam.</td></tr>
+    <tr><td>Foto's van product en etiket</td><td>Bewijs bij een stap</td><td>Worden op de tablet opnieuw opgeslagen, waardoor extra gegevens zoals locatie verdwijnen. Wat er op de foto staat, controleert alleen een mens.</td></tr>
+    <tr><td>IP-adres, apparaat, locatie</td><td>-</td><td>Worden niet opgeslagen.</td></tr>
+    <tr><td>Bewaartermijn</td><td>-</td><td>Nog niet geregeld. De database bewaart alles.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="regels">4. Wat de regels zeggen</h2>
+<h3>AVG (privacywet)</h3>
+<div class="tablewrap">
+<table class="wide">
+  <thead><tr><th>Regel</th><th>Wat het betekent voor de app</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>Persoonsgegevens (art. 4)</td><td>Namen, handtekeningen en het logboek zijn gegevens over medewerkers. Nepdata in het prototype valt er niet onder.</td><td><span class="badge zeker">Zeker</span></td></tr>
+    <tr><td>Grondslag (art. 6)</td><td>Waarschijnlijk een wettelijke plicht: kwaliteitsregels (GMP) vragen dat je vastlegt wie wat deed.</td><td><span class="badge nagaan">Na te gaan</span></td></tr>
+    <tr><td>Doelbinding en minimale gegevens (art. 5)</td><td>Alleen gebruiken voor de kwaliteit, niet om medewerkers te beoordelen. Niet meer vastleggen dan nodig.</td><td><span class="badge zeker">Zeker</span></td></tr>
+    <tr><td>Privacy by design (art. 25)</td><td>Al goed: geen IP-adressen of locatie, versleutelde wachtwoorden, verkleinde foto's.</td><td><span class="badge zeker">Zeker</span></td></tr>
+    <tr><td>Niet te lang bewaren (art. 5) en GMP</td><td>Voor geneesmiddelen moet batchdocumentatie minstens 1 jaar na de vervaldatum of 5 jaar na vrijgave blijven (EU-GMP 4.11). Daarna mag het weg. De app kan nu niets opruimen.</td><td><span class="badge nagaan">Na te gaan</span></td></tr>
+    <tr><td>Recht op verwijderen (art. 17)</td><td>Geldt niet zolang je gegevens wettelijk moet bewaren. "Niets wissen" kan dus, binnen de bewaartermijn.</td><td><span class="badge zeker">Zeker</span></td></tr>
+    <tr><td>Informeren (art. 13)</td><td>Medewerkers moeten weten wat er wordt vastgelegd en waarom. Staat nog nergens.</td><td><span class="badge zeker">Zeker</span></td></tr>
+    <tr><td>Privacy-risicotoets (DPIA, art. 35)</td><td>De Autoriteit Persoonsgegevens noemt het stelselmatig volgen van werknemers als geval waarin een DPIA verplicht is. Een logboek van elke handeling lijkt daarop, al is het doel kwaliteit.</td><td><span class="badge nagaan">Na te gaan</span></td></tr>
+    <tr><td>Ondernemingsraad (WOR art. 27)</td><td>Een systeem waarmee je werk of gedrag van personeel kunt volgen, heeft instemming van de OR nodig, als die er is.</td><td><span class="badge nagaan">Na te gaan</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>AI-verordening (AI Act)</h3>
+<div class="tablewrap">
+<table class="wide">
+  <thead><tr><th>Regel</th><th>Wat het betekent</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>Wat is een AI-systeem (art. 3)</td><td>De app valt er niet onder: alleen vaste regels van mensen.</td><td><span class="badge zeker">Zeker</span></td></tr>
+    <tr><td>Hoog risico: AI op het werk (Bijlage III, punt 4)</td><td>AI die werk of gedrag van medewerkers volgt of beoordeelt, is hoog risico. Dus: nooit AI op het logboek zetten om mensen te beoordelen zonder grondige toets. Deze regels gelden vanaf 2 december 2027 (uitgesteld door de Digital Omnibus).</td><td><span class="badge zeker">Zeker</span></td></tr>
+    <tr><td>AI-geletterdheid (art. 4)</td><td>Wie AI gebruikt voor werk, moet maatregelen nemen zodat mensen leren wat AI kan en wat de risico's zijn. Sinds de Digital Omnibus (2026) hoeft er geen vast niveau gehaald te worden. Voor mij: weten hoe ik AI veilig gebruik, en dat laten zien.</td><td><span class="badge zeker">Zeker</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Mijn AI-tool (Claude)</h3>
+<p>Bij een persoonlijk abonnement mag de maker gesprekken gebruiken om modellen te trainen als je dat aanzet. Dan bewaren ze het 5 jaar, anders 30 dagen. Daarom werk ik alleen met nepdata en hoort die instelling uit te staan. <span class="badge zeker">Zeker</span> (bron: Anthropic).</p>
+
+<h2 id="wie">5. Wie wordt geraakt?</h2>
+<div class="tablewrap">
+<table class="wide">
+  <thead><tr><th>Wie</th><th>Bedoeld gevolg</th><th>Onbedoeld gevolg</th></tr></thead>
+  <tbody>
+    <tr><td>Productiemedewerkers</td><td>Minder papier en fouten, duidelijk wat je moet doen</td><td>Gevoel dat alles wordt bijgehouden. Collega's kunnen foute pogingen zien. Lastiger voor wie minder digitaal vaardig is of minder goed Nederlands leest.</td></tr>
+    <tr><td>Kwaliteitsafdeling</td><td>Sneller en vollediger controleren</td><td>Blind vertrouwen op het systeem in plaats van zelf kijken.</td></tr>
+    <tr><td>Het bedrijf</td><td>Betrouwbaar bewijs, makkelijker audits</td><td>Afhankelijk van een app die een student met AI bouwde. Wie onderhoudt hem straks?</td></tr>
+    <tr><td>Patiënt of klant</td><td>Beter gecontroleerd product</td><td>Een fout in de app die niemand ziet, raakt veel batches tegelijk.</td></tr>
+    <tr><td>IT</td><td>Standaard techniek</td><td>Meer verantwoordelijkheid voor gevoelige gegevens.</td></tr>
+    <tr><td>Ik</td><td>Snel bouwen en leren</td><td>Te veel vertrouwen op wat AI zegt, of per ongeluk bedrijfsinformatie delen.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="drie">6. Privacy, bias en transparantie</h2>
+<div class="opties">
+  <div class="optie"><b>Privacy</b><p>Het logboek is nodig voor de kwaliteit, maar is ook een middel om mensen te volgen. Het risico is dat het later voor iets anders wordt gebruikt, zoals beoordelen wie het traagst werkt. Daarom: doel vastleggen, alleen laten zien aan wie het nodig heeft, medewerkers informeren en een bewaartermijn afspreken.</p></div>
+  <div class="optie"><b>Bias</b><p>De app beslist niets over mensen, dus er is geen AI-bias in de uitkomst. Wel kan het ontwerp mensen benadelen: handschoenen, taal, kleurenblindheid of weinig ervaring met tablets. Dat pak ik aan met eigen eisen voor gebruiksgemak en een gebruikerstest. En er is bias in het bouwen: als dezelfde AI de code én de testen schrijft, kan dezelfde denkfout in beide zitten.</p></div>
+  <div class="optie"><b>Transparantie</b><p>Al goed: elke handtekening zegt wat hij betekent, en alles staat in het logboek. Nog niet goed: medewerkers weten niet wat er over hen wordt vastgelegd, en in de documentatie staat niet dat de app met AI is gebouwd en hoe ik dat heb gecontroleerd.</p></div>
+</div>
+<div class="letop"><p><b>Menselijke controle blijft</b>De app start nooit vanzelf een batch en geeft niets vrij. Dat doet altijd een mens van de kwaliteitsafdeling. Automatisch starten heb ik bewust niet gekozen.</p></div>
+
+<h2 id="advies">7. Mijn aanbevelingen</h2>
+<p>Tien voorstellen. Ik heb zelf gekozen welke ik doe. Mijn keuzes staan met de reden in mijn keuzelogboek.</p>
+<ol class="steps">
+  <li><div class="t">Doel van het logboek vastleggen <span class="badge zeker">Gedaan</span></div><p>"Alleen voor kwaliteit, niet om medewerkers te beoordelen." In het ontwerpdocument en de overdracht.</p></li>
+  <li><div class="t">Logboek alleen voor wie het nodig heeft <span class="badge zeker">Gebouwd en getest</span></div><p>Alleen de kwaliteitsafdeling en beheer kunnen het logboek openen. Met een extra test.</p></li>
+  <li><div class="t">Korte privacy-uitleg voor medewerkers <span class="badge later">Later</span></div><p>Wat legt de app vast, waarom, wie ziet het en hoe lang. Bij de hulp op het aanmeldscherm.</p></li>
+  <li><div class="t">Bewaartermijn afspreken <span class="badge zeker">Vastgelegd</span></div><p>Nu alleen vastleggen. Opruimen na de termijn kan later worden gebouwd.</p></li>
+  <li><div class="t">Foto-regel <span class="badge later">Niet gekozen</span></div><p>"Fotografeer alleen product en etiket, geen mensen." Niet gekozen: de stap zegt al wat je fotografeert, en de kwaliteitsafdeling controleert de foto's.</p></li>
+  <li><div class="t">Eerlijk zijn over AI <span class="badge zeker">Gedaan</span></div><p>In de documentatie en het validatierapport vermelden dat de app met hulp van AI is gebouwd, met alleen nepdata, en hoe het getest is.</p></li>
+  <li><div class="t">Iemand anders laten testen <span class="badge later">Later</span></div><p>De handmatige testen bij de werking (OQ) door een andere tester, zodat ik niet alleen op testen van de AI vertrouw.</p></li>
+  <li><div class="t">Regel voor de toekomst <span class="badge zeker">Vastgelegd</span></div><p>Geen AI-functie toevoegen zonder eerst een AI Act- en privacytoets. Nooit AI om medewerkers te beoordelen.</p></li>
+  <li><div class="t">Instellingen van mijn AI-tool nakijken <span class="badge zeker">Gedaan</span></div><p>Trainen op mijn gesprekken staat nu uit. En ik deel nooit echte bedrijfsinformatie.</p></li>
+  <li><div class="t">Gebruikerstest voor iedereen <span class="badge zeker">In het testplan</span></div><p>Bewust ook iemand met weinig digitale ervaring of Nederlands als tweede taal. En de vraag: "Weet je wat de app over jou vastlegt?"</p></li>
+</ol>
+<p>De eisen van de opdrachtgever (URS) zijn niet veranderd. Wel staan er vier nieuwe risico's en zeven nieuwe keuzes in mijn eisenpakket. Voor het tweede punt kwamen er vier automatische testen bij.</p>
+
+<h2 id="stand">8. Wat ik gedaan heb en wat nog moet</h2>
+<h3>Gedaan</h3>
+<ul>
+  <li>De code nagekeken op welke gegevens de app bewaart en wie ze ziet.</li>
+  <li>AVG, AI-verordening, EU-GMP en de voorwaarden van mijn AI-tool gelezen, met de officiële bronnen.</li>
+  <li>Per punt aangegeven wat zeker is en wat nog moet worden nagegaan.</li>
+  <li>In kaart gebracht wie de app raakt, met bedoelde en onbedoelde gevolgen.</li>
+  <li>Tien aanbevelingen opgesteld en zelf gekozen welke ik doe, met de reden in mijn keuzelogboek.</li>
+  <li>Het logboek is nu alleen te lezen voor de kwaliteitsafdeling en beheer, met vier nieuwe testen.</li>
+  <li>Het doel van het logboek, de bewaartermijn en het gebruik van AI beschreven in het ontwerpdocument en de uitleg van de app.</li>
+  <li>In mijn AI-tool het trainen op mijn gesprekken uitgezet.</li>
+  <li>De gebruikerstest aangepast: bredere groep deelnemers en een vraag over wat de app vastlegt.</li>
+</ul>
+<h3>Nog te doen</h3>
+<ul class="checks">
+  <li>De aanpassing aan het logboek in de app zetten, zodat hij in de echte versie zit.</li>
+  <li>De punten met het label "Na te gaan" (zoals de bewaartermijn) samen met de opdrachtgever uitzoeken.</li>
+</ul>
+
+<h2 id="bronnen">9. Bronnen</h2>
+<ul>
+  <li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">AVG, Verordening (EU) 2016/679</a></li>
+  <li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">AI-verordening, Verordening (EU) 2024/1689</a></li>
+  <li><a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj">Digital Omnibus on AI, Verordening (EU) 2026/1744</a></li>
+  <li><a href="https://zoek.officielebekendmakingen.nl/stcrt-2019-64418.pdf">Autoriteit Persoonsgegevens: lijst van verwerkingen waarvoor een DPIA verplicht is (Staatscourant 2019, 64418)</a></li>
+  <li><a href="https://wetten.overheid.nl/BWBR0002747">Wet op de ondernemingsraden</a></li>
+  <li><a href="https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en">EU-GMP (EudraLex Volume 4), o.a. hoofdstuk 4 en Annex 11</a></li>
+  <li><a href="https://digital-strategy.ec.europa.eu/en/library/ethics-guidelines-trustworthy-ai">EU: Ethics guidelines for trustworthy AI</a></li>
+  <li><a href="https://www.anthropic.com/news/updates-to-our-consumer-terms">Anthropic: updates to our consumer terms</a></li>
+</ul>
+
+<p class="muted" style="margin-top:32px">Zie ook: <a href="/documentatie/redpharma-e-protocollen.html">Zo werken de e-protocollen</a>, <a href="/documentatie/redpharma-validatie.html">Valideren: DQ, IQ, OQ en PQ</a> en <a href="/documentatie/redpharma-naar-de-server.html">Van Vercel naar de server van RedPharma</a>.</p>
+
+</main>
+<script>
+document.getElementById('themebtn').addEventListener('click',function(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('theme',d?'dark':'light');}catch(e){}});
+</script>
+</body>
+</html>

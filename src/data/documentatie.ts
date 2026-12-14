@@ -4,6 +4,17 @@ import { DocumentItem } from '../types.ts';
 // public/documentatie/ en voeg hier een regel toe (nieuwste bovenaan).
 export const documenten: DocumentItem[] = [
   {
+    id: 'redpharma-verantwoord-bouwen',
+    title: 'Verantwoord bouwen: privacy, AI en ethiek',
+    category: 'Onderzoek',
+    project: 'RedPharma e-protocollen',
+    summary:
+      'Welke gegevens de app over medewerkers vastlegt, wat de AVG en de AI-verordening daarvan vinden, wie er door de app geraakt wordt en welke aanbevelingen ik doe voor privacy, bias en transparantie.',
+    updated: '14 december 2026',
+    topics: ['Privacy (AVG)', 'AI Act', 'Bias', 'Transparantie', 'Wie wordt geraakt', 'Aanbevelingen'],
+    href: '/documentatie/redpharma-verantwoord-bouwen.html',
+  },
+  {
     id: 'redpharma-validatie',
     title: 'Valideren: DQ, IQ, OQ en PQ',
     category: 'Uitleg',
