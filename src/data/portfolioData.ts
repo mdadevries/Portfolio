@@ -288,6 +288,17 @@ export const portfolioData: PortfolioData = {
             "De app leest nu zelf de merge-lijst in, zodat QA niets hoeft over te typen. De app past de lijst nooit aan en alleen QA kan een batch starten. Daarna staan de gegevens vast. Ik heb ook uitgezocht welke tablet het beste past op de werkvloer en daar een keuze voor gemaakt met een reden. Alles is getest met nepdata.",
           tag: "Prototype",
         },
+        {
+          id: "ev-lu2-5",
+          title: "RedPharma: IQ-document voor de installatie op de server",
+          storyType: "User",
+          format: "Document",
+          status: "Afgerond",
+          dateOrSprint: 'Sprint 6',
+          summary:
+            "Uit een gesprek met RedPharma bleek dat eerst de validatie moet gebeuren. Daarom heb ik een IQ-document gemaakt: een lijst met controles of de app goed op de server wordt geïnstalleerd. Het formulier van RedPharma zelf is het voorbeeld, maar dan een stuk kleiner, omdat mijn app ook veel kleiner is. Elke controle hoort bij een eis uit de DQ.",
+          tag: "Validatie",
+        },
       ],
     },
     {
@@ -382,6 +393,18 @@ export const portfolioData: PortfolioData = {
           summary:
             "Nagedacht over wat er onbedoeld mis kan gaan met mijn app en wie daar last van kan hebben, zoals collega's die niet zo handig zijn met computers. Ik kies één regel die dit voorkomt en zet die bij de eisen. De app beslist niets zelf en ik werk alleen met nepdata.",
           tag: "Onbedoelde effecten",
+        },
+        {
+          id: "ev-lu3-6",
+          title: "Wat wel en niet openbaar mag: portfolio, IQ en Sonos-app",
+          storyType: "Learning",
+          format: "Document",
+          status: "Afgerond",
+          dateOrSprint: 'Sprint 6',
+          summary:
+            "Mijn portfolio is openbaar, dus ik heb bij de documentatie over RedPharma bewust dingen weggelaten, zoals het adres van de demo, de demo-accounts en mijn vragen aan RedPharma. In de IQ zit een controle dat er geen nepdata meer in de app staat en dat wachtwoorden goed zijn afgeschermd. Bij de Sonos-app mogen alleen mijn huisgenoten en ik inloggen en staan er geen sleutels in de code.",
+          links: [{ label: "Bekijk Documentatie", url: "#documentatie" }],
+          tag: "Openbaar of niet",
         },
       ],
     },
@@ -502,6 +525,18 @@ export const portfolioData: PortfolioData = {
             "Claude onderzoek laten doen naar welke tablet past op de werkvloer, met bronnen. Waar bronnen elkaar tegenspreken staat dat erbij. Eerste keuze is de Samsung Galaxy Tab Active5 Pro, met de Zebra ET401 als reserve.",
           tag: "AI-tool gebruik",
         },
+        {
+          id: "ev-lu4-9",
+          title: "Claude als bouwpartner: IQ, portfolio en Sonos-app",
+          storyType: "User",
+          format: "Website",
+          status: "Afgerond",
+          dateOrSprint: 'Sprint 6',
+          summary:
+            "Claude heeft de IQ opgesteld op basis van het formulier van RedPharma. Daarna liet ik alles nalopen tegen de DQ en de code, en daar kwamen nog een paar fouten uit die we hebben verbeterd. Mijn portfolio heeft via Claude en GitHub een nieuwe layout en een kopje Documentatie gekregen. De Sonos-app heb ik helemaal met Claude gebouwd, met een koppeling naar Spotify en naar de Sonos-cloud. De developeraccounts heb ik zelf aangemaakt en ingesteld.",
+          links: [{ label: "Bekijk Documentatie", url: "#documentatie" }],
+          tag: "AI-tool gebruik",
+        },
       ],
     },
     {
@@ -588,10 +623,22 @@ export const portfolioData: PortfolioData = {
           storyType: 'Learning',
           format: 'Document',
           status: 'Afgerond',
-          dateOrSprint: 'Sprint 1 t/m 5',
+          dateOrSprint: 'Sprint 1 t/m 6',
           summary:
             'Per sprint houd ik in een Excel-logboek bij welke stories ik plan, hoe ik mezelf per leeruitkomst inschat en wat ik heb geleerd. Het logboek lever ik elke sprint in via Canvas.',
           tag: 'Zelfsturing',
+        },
+        {
+          id: "ev-lu5-7",
+          title: "Feedback gebruikt: documentatie van mijn RedPharma-project",
+          storyType: "Learning",
+          format: "Document",
+          status: "Afgerond",
+          dateOrSprint: 'Sprint 6',
+          summary:
+            "Na de vorige sprint kreeg ik als feedback dat ik zelf niet goed wist waar ik het over had binnen mijn RedPharma-project. Dat klopte. Daarom staat er nu op mijn portfolio een kopje Documentatie met alle uitleg en processchema's bij elkaar, zodat ik daarop kan terugvallen. Aan de app zelf heb ik deze sprint minder gedaan. Dat vind ik niet erg, want de volgende stap, de validatie, ligt nu klaar.",
+          links: [{ label: "Bekijk Documentatie", url: "#documentatie" }],
+          tag: "Feedback",
         },
       ],
     },
@@ -602,9 +649,9 @@ export const portfolioData: PortfolioData = {
       id: 'proj-redpharma',
       title: 'RedPharma e-protocollen',
       status: 'In ontwikkeling',
-      sprint: 'Sprint 4 – 5',
+      sprint: 'Sprint 4 – 6',
       description:
-        'Een webapp waarmee productiemedewerkers van RedPharma het verpakkingsprotocol op een tablet invullen en tekenen, in plaats van op papier. Met een eigen code per handtekening, controle door een tweede persoon, vrijgave door QA en een audit trail die niemand kan aanpassen. De app leest de merge-lijst zelf in. Gebouwd met Claude en getest met nepdata. Volgende stap: de app op de eigen server van RedPharma zetten.',
+        'Een webapp waarmee productiemedewerkers van RedPharma het verpakkingsprotocol op een tablet invullen en tekenen, in plaats van op papier. Met een eigen code per handtekening, controle door een tweede persoon, vrijgave door QA en een audit trail die niemand kan aanpassen. De app leest de merge-lijst zelf in. Gebouwd met Claude en getest met nepdata. Voor de overstap naar de eigen server van RedPharma heb ik een IQ-document gemaakt en uitgezocht wat er moet veranderen. Volgende stap: de validatie en de verhuizing zelf.',
       learningOutcomes: ['LU2', 'LU3', 'LU4', 'LU5'],
       techStack: ['Claude', 'Next.js', 'Postgres', 'GitHub', 'Vercel (prototype)'],
       demoUrl: undefined,
@@ -635,6 +682,19 @@ export const portfolioData: PortfolioData = {
       techStack: ['n8n', 'Gemini', 'Gmail'],
       demoUrl: undefined,
       githubUrl: undefined,
+    },
+    {
+      id: 'proj-sonos',
+      title: 'Sonos-app voor in huis',
+      status: 'Afgerond',
+      sprint: 'Sprint 6',
+      description:
+        'Een eigen webapp waarmee mijn huisgenoten en ik al onze Sonos-speakers vanuit één plek bedienen: een kamer kiezen, het volume regelen en muziek starten en stoppen. De app staat online en werkt ook als er thuis geen server aanstaat. Als mijn MacBook open is, komen er extra functies bij, zoals Spotify zoeken en de wachtrij. Helemaal met Claude gebouwd, met een koppeling naar Spotify en de Sonos-cloud. Alleen wij kunnen inloggen.',
+      learningOutcomes: ['LU3', 'LU4'],
+      techStack: ['Claude', 'Spotify API', 'Sonos API', 'GitHub', 'Vercel'],
+      demoUrl: undefined,
+      githubUrl: undefined,
+      note: 'Alleen voor mij en mijn huisgenoten, daarom geen openbare link.',
     },
   ],
 
@@ -1123,21 +1183,95 @@ export const portfolioData: PortfolioData = {
     },
     {
       sprintNumber: 6,
-      title: 'Nog te plannen',
+      title: 'RedPharma: IQ-document, documentatie en Sonos-app',
       period: 'Week 11 - 12',
       theme: 'AI-agents en multi-agent systemen & design thinking voor AI-oplossingen',
-      isCurrent: true,
       researchStories: {
         linkedLUs: ['LU1', 'LU3'],
-        stories: [],
+        stories: [
+          {
+            role: "student",
+            goal: "weten wat er nodig is om mijn app van Vercel naar de server van RedPharma te verhuizen",
+            value: "ik goed voorbereid het gesprek met hun IT in kan.",
+            status: "Afgerond",
+            linkedLUs: ["LU2", "LU4"],
+            evidenceLinks: [{ label: "Bekijk Documentatie", url: "#documentatie" }],
+            acceptanceCriteria: [
+              "Ik kijk zelf op de server welke Windows-versie en welke database erop staan, en hoeveel ruimte er vrij is.",
+              "Ik zet op een rij wat er aan de app moet veranderen, bijvoorbeeld omdat er SQL Server op staat en mijn app nu Postgres gebruikt.",
+              "Ik maak een lijst met wat IT moet regelen en wat ik zelf kan doen.",
+              "De uitleg staat bij Documentatie op mijn portfolio.",
+            ],
+            qualityCriteria: [
+              "Ik verander niets op de server zonder overleg met IT.",
+              "Er gaan geen bestanden van de server naar mijn laptop of naar Claude.",
+            ],
+          },
+        ],
       },
       userStories: {
         linkedLUs: ['LU2', 'LU4'],
-        stories: [],
+        stories: [
+          {
+            role: "QA-medewerker van RedPharma",
+            goal: "een IQ-document voor de e-protocollen-app",
+            value: "we straks kunnen controleren of de app goed op onze server wordt geïnstalleerd.",
+            status: "Afgerond",
+            linkedLUs: ["LU2", "LU3"],
+            evidenceNote: "Besloten opdracht van een bedrijf, daarom geen openbare link.",
+            acceptanceCriteria: [
+              "De IQ gebruikt hetzelfde formulier als de IQ van Blending, maar dan voor mijn app en een stuk kleiner.",
+              "Elke controle in de IQ hoort bij een eis uit de DQ (U001 t/m U045).",
+              "Alles over hoe de app werkt (inloggen, paraferen, vrijgeven) gaat door naar de OQ en PQ.",
+            ],
+            qualityCriteria: [
+              "Ik heb de IQ nagelopen tegen de DQ, het validatieprotocol en de code van de app.",
+              "Ik bespreek de IQ met RedPharma voordat de app op de server komt.",
+            ],
+          },
+          {
+            role: "bewoner van mijn studentenhuis",
+            goal: "al onze Sonos-speakers met één eigen webapp bedienen",
+            value: "mijn huisgenoten en ik de oude en nieuwe speakers vanuit één plek kunnen regelen.",
+            status: "Afgerond",
+            linkedLUs: ["LU4", "LU3"],
+            evidenceNote: "Alleen voor mij en mijn huisgenoten, daarom geen openbare link.",
+            acceptanceCriteria: [
+              "Ik heb een Spotify- en een Sonos-developeraccount aangemaakt en gekoppeld aan de app.",
+              "De app staat online en werkt zonder dat er thuis een server aan hoeft te staan.",
+              "Ik kan een kamer kiezen, het volume regelen en muziek starten en stoppen.",
+              "Als mijn MacBook open is, werkt die als bridge en komen er extra functies bij, zoals Spotify zoeken en de wachtrij.",
+            ],
+            qualityCriteria: [
+              "Alleen mijn huisgenoten en ik kunnen inloggen.",
+              "Er staan geen wachtwoorden of sleutels in de code.",
+              "De app werkt goed op een telefoon.",
+            ],
+          },
+        ],
       },
       learningStories: {
         linkedLUs: ['LU4', 'LU5'],
-        stories: [],
+        stories: [
+          {
+            role: "student",
+            goal: "mijn RedPharma-project zelf goed kunnen uitleggen",
+            value: "ik weet waar ik het over heb en de lijnen in het project voor mij duidelijk zijn.",
+            status: "Afgerond",
+            linkedLUs: ["LU5", "LU3"],
+            evidenceLinks: [{ label: "Bekijk Documentatie", url: "#documentatie" }],
+            acceptanceCriteria: [
+              "Op mijn portfolio staat een kopje Documentatie, met alle uitleg over RedPharma bij elkaar.",
+              "Er staan processchema's in die laten zien hoe het werk in de app loopt voor productie en QA.",
+              "Mijn portfolio heeft een nieuwe layout en alle sprints zijn bijgewerkt, zodat alles makkelijk te vinden is.",
+            ],
+            qualityCriteria: [
+              "Ik heb dit gedaan op basis van de feedback van de vorige sprint.",
+              "Er staat geen bedrijfsinformatie in, want mijn portfolio is openbaar.",
+              "Ik kan het project in mijn eigen woorden uitleggen, met de documentatie erbij.",
+            ],
+          },
+        ],
       },
     },
     {
@@ -1145,7 +1279,7 @@ export const portfolioData: PortfolioData = {
       title: 'Nog te plannen',
       period: 'Week 13 - 14',
       theme: 'AI en recht (AI Act, AVG) & businesscase: van prototype naar waarde',
-      isUpcoming: true,
+      isCurrent: true,
       researchStories: {
         linkedLUs: ['LU1', 'LU3'],
         stories: [],
