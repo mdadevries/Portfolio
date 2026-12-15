@@ -20,9 +20,9 @@ export const documenten: DocumentItem[] = [
     category: 'Uitleg',
     project: 'RedPharma e-protocollen',
     summary:
-      'Wat valideren is, waarom het moet en hoe RedPharma het aanpakt. Per stap (ontwerp, installatie, werking, praktijk) wat het betekent voor mijn app, met een voorbeeld-testscript en waar ik nu sta.',
-    updated: '30 november 2026',
-    topics: ['Waarom', 'DQ', 'IQ', 'OQ', 'PQ', 'Testscript', 'Planning'],
+      'Wat valideren is, waarom het moet en hoe RedPharma het aanpakt. Per stap (ontwerp, installatie, werking, praktijk) wat het betekent voor mijn app, met mijn IQ- en OQ/PQ-document (16 testscripts), van eis naar test en waar ik nu sta.',
+    updated: '15 december 2026',
+    topics: ['Waarom', 'DQ', 'IQ', 'OQ', 'PQ', 'Testscripts', 'Planning'],
     href: '/documentatie/redpharma-validatie.html',
   },
   {

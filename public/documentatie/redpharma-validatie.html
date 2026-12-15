@@ -164,14 +164,14 @@ dl.begrip dd{margin:2px 0 0;color:var(--muted)}
 <span class="kicker"><i></i>Documentatie · RedPharma e-protocollen</span>
 
 <h1>Valideren: DQ, IQ, OQ en PQ</h1>
-<p class="meta">Wat het is, waarom het moet en hoe het werkt voor mijn app · stand 30 november 2026 · op basis van het validatieprotocol, de DQ en de IQ van RedPharma</p>
+<p class="meta">Wat het is, waarom het moet en hoe het werkt voor mijn app · stand 15 december 2026 · op basis van het validatieprotocol, de DQ, mijn IQ-document en mijn OQ/PQ-document</p>
 
 <p>Voordat RedPharma mijn app echt mag gebruiken, moet op papier bewezen zijn dat hij doet wat hij moet doen. Dat heet <b>valideren</b>. Het gebeurt in vaste stappen, en bij elke stap hoort een document dat door de juiste mensen wordt afgetekend. Op deze pagina staat wat die stappen zijn, hoe RedPharma ze aanpakt en wat ze betekenen voor mijn app. Zo weet ik wat ik doe en waarom, in plaats van losse documenten bij elkaar te zoeken.</p>
 
 <div class="kort">
   <div><b>Wat het is</b><p>Gedocumenteerd bewijs dat een systeem goed is ontworpen, goed is geïnstalleerd, goed werkt en geschikt is voor het echte werk.</p></div>
   <div><b>Waarom het moet</b><p>De app vervangt batchrecords. Die bepalen of een batch zalf de deur uit mag. Dan eisen de regels voor geneesmiddelen bewijs.</p></div>
-  <div><b>Waar ik nu sta</b><p>Het ontwerp (DQ) is klaar. De installatie (IQ) is opgesteld en moet nog op de server worden uitgevoerd. Daarna volgen de testen (OQ/PQ).</p></div>
+  <div><b>Waar ik nu sta</b><p>Het ontwerp (DQ) is klaar. Het IQ-document en het OQ/PQ-document met testscripts heb ik opgesteld. Uitvoeren gebeurt in het nieuwe jaar, als de app op de server staat.</p></div>
 </div>
 
 <nav class="toc" aria-label="Inhoud">
@@ -181,7 +181,7 @@ dl.begrip dd{margin:2px 0 0;color:var(--muted)}
     <li><a href="#stappen">De stappen in één beeld</a></li>
     <li><a href="#per-stap">Elke stap uitgelegd</a></li>
     <li><a href="#aanpak">Zo pakt RedPharma het aan</a></li>
-    <li><a href="#mijn-app">Toegepast op mijn app</a></li>
+    <li><a href="#mijn-app">Toegepast op mijn app (mijn documenten)</a></li>
     <li><a href="#testscript">Hoe een testscript eruitziet</a></li>
     <li><a href="#traceability">Van eis naar test</a></li>
     <li><a href="#planning">Waar ik sta en wat er nog komt</a></li>
@@ -201,9 +201,9 @@ dl.begrip dd{margin:2px 0 0;color:var(--muted)}
 <p>Elke stap beantwoordt één vraag. Pas als een stap is afgetekend, begint de volgende.</p>
 <div class="fasen">
   <div class="fs"><span class="k">DQ</span><b>Ontwerp</b><p>Is dit het juiste systeem voor wat we nodig hebben?</p><span class="st klaar">Klaar</span></div>
-  <div class="fs nu"><span class="k">IQ</span><b>Installatie</b><p>Staat het systeem goed op de server?</p><span class="st bezig">Nu bezig</span></div>
-  <div class="fs"><span class="k">OQ</span><b>Werking</b><p>Doet elke functie wat hij moet doen, ook bij fouten?</p><span class="st straks">Hierna</span></div>
-  <div class="fs"><span class="k">PQ</span><b>Praktijk</b><p>Werkt het in het echte werk, van begin tot eind?</p><span class="st straks">Hierna</span></div>
+  <div class="fs nu"><span class="k">IQ</span><b>Installatie</b><p>Staat het systeem goed op de server?</p><span class="st bezig">Opgesteld, nog uitvoeren</span></div>
+  <div class="fs nu"><span class="k">OQ</span><b>Werking</b><p>Doet elke functie wat hij moet doen, ook bij fouten?</p><span class="st bezig">Opgesteld, nog uitvoeren</span></div>
+  <div class="fs"><span class="k">PQ</span><b>Praktijk</b><p>Werkt het in het echte werk, van begin tot eind?</p><span class="st straks">Zit in het OQ-document</span></div>
   <div class="fs"><span class="k">VR</span><b>Rapport en vrijgave</b><p>Alles gedaan? Dan mag het in gebruik.</p><span class="st straks">Laatste stap</span></div>
 </div>
 <div class="vb"><p><b>Vergelijking:</b> een nieuwe koffiemachine op kantoor. <b>DQ</b>: is dit de goede machine voor ons? <b>IQ</b>: staat hij goed aangesloten, is het het juiste model? <b>OQ</b>: werkt elke knop, en stopt hij als het water op is? <b>PQ</b>: zet hij een hele ochtend goede koffie voor het hele team?</p></div>
@@ -234,6 +234,18 @@ dl.begrip dd{margin:2px 0 0;color:var(--muted)}
 </ul>
 
 <h2 id="mijn-app">5. Toegepast op mijn app</h2>
+<p>Voor mijn app heb ik drie documenten gemaakt, in de vaste formulieren van RedPharma. Ik werk vanuit die Word-bestanden: daar staat de echte, actuele inhoud. Deze pagina legt uit wat erin staat. De bestanden zelf staan niet online, omdat er bedrijfsinformatie in staat.</p>
+<div class="tablewrap">
+<table class="wide">
+  <thead><tr><th>Document</th><th>Wat erin staat</th><th>Stand</th><th>Waar het staat</th></tr></thead>
+  <tbody>
+    <tr><td><b>IQ-document</b><br><span class="muted">kwalificatieformulier IQ</span></td><td>21 installatiecontroles, elk gekoppeld aan eisen. Met installatiechecklist en vaste instellingen als bijlagen.</td><td>Opgesteld (versie 2), nog niet uitgevoerd</td><td>Mijn projectmap: <code>RedPharma/IQ-document</code></td></tr>
+    <tr><td><b>OQ-document</b><br><span class="muted">kwalificatieformulier OQ</span></td><td>Het formulier dat de OQ/PQ samenvat: open punten uit de IQ, gebruikte documenten, één regel per testscript, nakijkpunten en het aftekenblok.</td><td>Concept, 15 december</td><td>Mijn projectmap: <code>RedPharma/OQ-document</code></td></tr>
+    <tr><td><b>Scriptdocument</b><br><span class="muted">OQ/PQ-scriptprotocol</span></td><td>De 16 testscripts zelf, stap voor stap, met ruimte voor resultaat, Pass/Fail en paraaf. Achterin de tabel van eis naar test.</td><td>Concept, 15 december</td><td>Mijn projectmap: <code>RedPharma/OQ-document</code></td></tr>
+  </tbody>
+</table>
+</div>
+<div class="letop"><p><b>Waarom bij de OQ twee documenten?</b>Zo doet RedPharma het ook bij hun bedrijfssysteem. Het OQ-formulier is kort en zegt <i>wat</i> er getest wordt en wie tekent. Het scriptdocument zegt <i>hoe</i>: elke klik, wat je moet zien en wat je echt zag. Het formulier verwijst naar het scriptdocument.</p></div>
 <h3>IQ: wat ik heb opgesteld</h3>
 <p>Het IQ-document heeft 21 controles, elk gekoppeld aan eisen (U-nummers). Daarbij twee bijlagen:</p>
 <ul>
@@ -250,12 +262,40 @@ dl.begrip dd{margin:2px 0 0;color:var(--muted)}
   <li><b>Instellingen bevestigen.</b> QA bevestigt de vaste waarden.</li>
 </ul>
 
-<h3>OQ: wat er getest gaat worden</h3>
-<p>Alle eisen over hoe de app werkt, zoals inloggen, rollen, paraferen, volgorde van stappen, correcties, audit trail, vrijgave en uitdraai. Ook de negatieve kant: wat gebeurt er als iemand iets doet wat niet mag?</p>
-<p>Mijn voordeel: de app heeft al 102 automatische testen, elk met het U-nummer in de naam. Die laten al zien dat veel regels werken. In de OQ kunnen ze als bewijs dienen. Met de hand test je dan vooral wat op het scherm en op de tablet gebeurt.</p>
+<h3>OQ: wat ik heb opgesteld</h3>
+<p>Het scriptdocument heeft 16 testscripts. Elk script test een stukje van de app, inclusief de negatieve kant: wat gebeurt er als iemand iets doet wat niet mag? De scripts bouwen op elkaar voort: eerst maak je testaccounts aan, dan start je testbatches, en die gebruik je in de volgende scripts.</p>
+<div class="tablewrap">
+<table class="wide">
+  <thead><tr><th>Script</th><th>Wat wordt getest</th><th>Eisen</th></tr></thead>
+  <tbody>
+    <tr><td>PQ001</td><td>Gebruikers en rollen beheren</td><td>U009, U010</td></tr>
+    <tr><td>PQ002</td><td>Inloggen, blokkeren na 3 fouten, vergrendelen na 15 minuten</td><td>U007, U008, U011, U016</td></tr>
+    <tr><td>PQ003</td><td>Merge-lijst lezen en batch starten door QA</td><td>U001, U002, U004, U028</td></tr>
+    <tr><td>PQ004</td><td>Stappen uitvoeren in de vaste volgorde</td><td>U003, U024, U025</td></tr>
+    <tr><td>PQ005</td><td>Invoercontrole en verkeerde waarden</td><td>U026, U027, U030</td></tr>
+    <tr><td>PQ006</td><td>Elektronische handtekening: wat wordt vastgelegd</td><td>U015, U017, U018</td></tr>
+    <tr><td>PQ007</td><td>Bevoegdheid en vier-ogen-principe</td><td>U020, U021</td></tr>
+    <tr><td>PQ008</td><td>Correctie na tekenen</td><td>U019</td></tr>
+    <tr><td>PQ009</td><td>Foto's bij een stap</td><td>U031</td></tr>
+    <tr><td>PQ010</td><td>Wat staat nog open, is het compleet</td><td>U029, U033</td></tr>
+    <tr><td>PQ011</td><td>Vrijgeven en afwijzen</td><td>U023, U034, U036</td></tr>
+    <tr><td>PQ012</td><td>Na vrijgave niets meer wijzigen</td><td>U035</td></tr>
+    <tr><td>PQ013</td><td>Audit trail en tijdstempels</td><td>U012, U013</td></tr>
+    <tr><td>PQ014</td><td>Uitdraai en PDF</td><td>U022, U032, U037</td></tr>
+    <tr><td>PQ015</td><td>Back-up terugzetten</td><td>U038</td></tr>
+    <tr><td>PQ016</td><td>Een volledige batch door eindgebruikers (het PQ-deel)</td><td>U003, U025, U042</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Daarnaast staan in het OQ-formulier vier nakijkpunten. Training (U042) en afspraken na livegang (U043) kun je niet testen met een klik, alleen nakijken. Zo deed RedPharma dat bij hun bedrijfssysteem ook.</p>
+<ul class="checks">
+  <li><b>Testomgeving met nepdata.</b> De OQ draait op dezelfde versie als de echte app, maar met een eigen testdatabase, testaccounts per rol en een testlijst met verzonnen batches. Zo komt er geen testdata in de echte app.</li>
+  <li><b>Automatische testen.</b> De app heeft ruim 100 automatische testen met het U-nummer in de naam. Die draaien al in de IQ op de server. De OQ test daarom vooral wat je op het scherm en op de tablet ziet.</li>
+  <li><b>Bewijs.</b> Waar "(PS)" staat, maak je een schermafdruk. Wachtwoorden en codes komen nooit in het document of in beeld.</li>
+</ul>
 
 <h3>PQ: het echte werk</h3>
-<p>Een paar complete batches van het tube-protocol, met echte medewerkers in hun eigen rol, op de tablet in de inpakruimte. Daarbij ook terugzetten van een back-up, en kijken of de uitdraai als PDF compleet is.</p>
+<p>OQ en PQ staan in hetzelfde document. Het PQ-deel is script PQ016: getrainde medewerkers van productie, 2e controle, QC en QA doen samen een complete batch op de iPad, zonder hulp van mij. Wat daarna volgt (bijvoorbeeld echte batches naast het papieren protocol) staat in het validatieprotocol van RedPharma.</p>
 
 <h2 id="testscript">6. Hoe een testscript eruitziet</h2>
 <p>Een testscript is een recept: wat doe je, wat moet je zien, wat zag je echt. Wie test, vult het in en tekent. Een voorbeeld voor de eis dat een account na 3 foute wachtwoorden wordt geblokkeerd (U008):</p>
@@ -273,16 +313,18 @@ dl.begrip dd{margin:2px 0 0;color:var(--muted)}
 <p class="muted">Klopt een resultaat niet, dan is dat een afwijking. Die wordt vastgelegd, onderzocht en opgelost volgens de afwijkingsprocedure van RedPharma, en daarna wordt opnieuw getest.</p>
 
 <h2 id="traceability">7. Van eis naar test</h2>
-<p>Elke eis moet ergens getest zijn, en dat moet je kunnen terugvinden. Dat heet een <b>traceability matrix</b>: een tabel van eis naar test en resultaat. Mijn Eisenpakket doet dit al grotendeels. Een paar voorbeelden:</p>
+<p>Elke eis moet ergens getest zijn, en dat moet je kunnen terugvinden. Dat heet een <b>traceability matrix</b>: een tabel van eis naar test en resultaat. Mijn Eisenpakket doet dit al grotendeels, en achterin het scriptdocument staat de volledige tabel voor alle 45 eisen.</p>
+<div class="letop"><p><b>Afspraak met RedPharma (15 december)</b>Een eis die niet in de IQ en niet in de OQ/PQ getest wordt, gaat uit de eisenlijst. Een eis die je niet kunt testen, kun je ook niet aantonen. Uitkomst voor mijn app: alle 45 eisen worden in de IQ of in de OQ/PQ getest of nagekeken. Er hoeft niets uit.</p></div>
+<p>Een paar voorbeelden:</p>
 <div class="tablewrap">
 <table class="wide">
   <thead><tr><th>Eis</th><th>In gewone woorden</th><th>IQ</th><th>OQ/PQ</th></tr></thead>
   <tbody>
     <tr><td>U002</td><td>Batches komen uit de merge-lijst en zijn uniek</td><td>App kan de lijst lezen, alleen leesrecht</td><td>Batch starten, dubbele rij weigeren</td></tr>
-    <tr><td>U008</td><td>Blokkeren na 3 foute wachtwoorden</td><td>Instelling staat op 3</td><td>Testscript hierboven</td></tr>
-    <tr><td>U012</td><td>Audit trail niet te wijzigen</td><td>Beveiliging in de database aanwezig</td><td>Proberen te wijzigen, moet mislukken</td></tr>
-    <tr><td>U013</td><td>Datum en tijd van parafen betrouwbaar</td><td>Servertijd synchroniseert automatisch</td><td>Tijd bij paraaf klopt met de klok</td></tr>
-    <tr><td>U038</td><td>Back-up van alle data</td><td>Database zit in de back-up</td><td>Back-up terugzetten lukt</td></tr>
+    <tr><td>U008</td><td>Blokkeren na 3 foute wachtwoorden</td><td>Instelling staat op 3</td><td>Script PQ002</td></tr>
+    <tr><td>U012</td><td>Audit trail niet te wijzigen</td><td>Beveiliging in de database aanwezig</td><td>Proberen te wijzigen, moet mislukken (PQ013)</td></tr>
+    <tr><td>U013</td><td>Datum en tijd van parafen betrouwbaar</td><td>Servertijd synchroniseert automatisch</td><td>Tijd bij paraaf komt van de server, niet van de tablet (PQ013)</td></tr>
+    <tr><td>U038</td><td>Back-up van alle data</td><td>Database zit in de back-up</td><td>Back-up terugzetten lukt (PQ015)</td></tr>
   </tbody>
 </table>
 </div>
@@ -292,10 +334,10 @@ dl.begrip dd{margin:2px 0 0;color:var(--muted)}
   <li><div class="t">DQ en eisen opgesteld <span class="who samen">RedPharma</span> <span class="ok">Klaar</span></div><p>45 eisen (URS) en de ontwerpreview.</p></li>
   <li><div class="t">Validatieprotocol <span class="who samen">RedPharma</span> <span class="ok">Klaar (concept)</span></div><p>Het plan: wat er gevalideerd wordt, door wie, en welke documenten er komen.</p></li>
   <li><div class="t">IQ-document opgesteld <span class="who max">Max</span> <span class="ok">30 november</span></div><p>21 controles, installatiechecklist en vaste instellingen.</p></li>
-  <li><div class="t">IQ reviewen <span class="who samen">RedPharma</span></div><p>Projectleider en QA lezen het na en vullen de ontbrekende versienummers in.</p></li>
+  <li><div class="t">IQ reviewen <span class="who samen">RedPharma</span> <span class="ok">Besproken 15 december</span></div><p>Projectleider en QA lezen het na. Het formulier is nog niet getekend, dus aanpassen kan nog.</p></li>
   <li><div class="t">Server klaarmaken en databasekeuze <span class="who it">IT</span> <span class="who max">Max</span></div><p>De open punten uit de IQ oplossen, zoals de database en het installeren zonder nepdata.</p></li>
-  <li><div class="t">IQ uitvoeren op de server <span class="who max">Max</span> <span class="who samen">RedPharma</span></div><p>De checklist afwerken, bewijs verzamelen, aftekenen.</p></li>
-  <li><div class="t">OQ/PQ-testscripts schrijven <span class="who max">Max</span></div><p>Per eis een script, met de automatische testen als extra bewijs. Laten goedkeuren vóór het testen.</p></li>
+  <li><div class="t">OQ/PQ-document en testscripts schrijven <span class="who max">Max</span> <span class="ok">Concept 15 december</span></div><p>OQ-formulier en scriptdocument met 16 scripts. Nu laten reviewen en goedkeuren vóór het testen.</p></li>
+  <li><div class="t">IQ uitvoeren op de server <span class="who max">Max</span> <span class="who samen">RedPharma</span></div><p>In het nieuwe jaar, samen met de IT-partner. De checklist afwerken, bewijs verzamelen, aftekenen.</p></li>
   <li><div class="t">OQ/PQ uitvoeren en rapporteren <span class="who samen">Samen</span></div><p>Testen, afwijkingen oplossen, korte rapportage.</p></li>
   <li><div class="t">Validatierapport, training en vrijgave <span class="who samen">RedPharma</span></div><p>Gebruikers getraind, systeem op de lijst van geautomatiseerde systemen, vrijgave door QA en overdracht.</p></li>
 </ol>
